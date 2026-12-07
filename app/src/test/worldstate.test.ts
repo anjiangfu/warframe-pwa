@@ -224,4 +224,36 @@ describe('WFCD worldstate parser & cache', () => {
       await db.delete();
     }
   });
+
+  it('automatically falls back to CDN mirror when direct WFCD fetch fails on mobile networks', async () => {
+    const dbName = 'ws-mirror-test-' + crypto.randomUUID();
+    const db = await openDatabase(dbName);
+    const mirrorTimestamp = '2026-12-07T05:00:00.000Z';
+    const attempted: string[] = [];
+    const mockFetch: typeof fetch = async input => {
+      const url = String(input);
+      attempted.push(url);
+      if (url.includes('api.warframestat.us')) {
+        throw new TypeError('Failed to fetch');
+      }
+      return new Response(
+        JSON.stringify({...samplePayload, _mirrorFetchedAt: mirrorTimestamp}),
+        {status: 200, headers: {'Content-Type': 'application/json'}},
+      );
+    };
+
+    try {
+      const saved = await fetchAndCacheWorldState(db, {
+        fetcher: mockFetch,
+        now: () => new Date('2026-12-07T05:08:00.000Z'),
+      });
+      expect(attempted[0]).toContain('api.warframestat.us/pc/?language=zh');
+      expect(attempted[1]).toContain('cdn.jsdelivr.net/gh/anjiangfu/warframe-pwa@worldstate-data/worldstate.json');
+      expect(saved.meta.fetchedAt).toBe(mirrorTimestamp);
+      expect(saved.meta.sourceUrl).toContain('cdn.jsdelivr.net');
+    } finally {
+      db.close();
+      await db.delete();
+    }
+  });
 });

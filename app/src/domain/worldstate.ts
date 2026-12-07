@@ -2,7 +2,13 @@ import type {OnlineCacheMeta} from './model';
 
 export const WFCD_PC_ENDPOINT = 'https://api.warframestat.us/pc/?language=zh';
 export const WFCD_PC_FALLBACK_ENDPOINT = 'https://api.warframestat.us/pc/';
+export const WFCD_MIRROR_ENDPOINTS = [
+  'https://cdn.jsdelivr.net/gh/anjiangfu/warframe-pwa@worldstate-data/worldstate.json',
+  'https://fastly.jsdelivr.net/gh/anjiangfu/warframe-pwa@worldstate-data/worldstate.json',
+  'https://raw.githubusercontent.com/anjiangfu/warframe-pwa/worldstate-data/worldstate.json',
+] as const;
 export const DEFAULT_WORLDSTATE_TTL_MS = 5 * 60 * 1000;
+export const MIRROR_WORLDSTATE_TTL_MS = 15 * 60 * 1000;
 
 export interface CycleSummary {
   id: 'cetus' | 'vallis' | 'cambion' | 'zariman' | 'duviri';
@@ -567,9 +573,12 @@ export function parseWorldStatePayload(
   const root = asObject(raw);
   if (!root) throw new Error('WFCD 世界状态返回格式无效（非 JSON 对象）');
 
-  const fetchedMs = Date.parse(fetchedAt);
+  const mirrorFetchedAt = asIsoDate(root._mirrorFetchedAt);
+  const effectiveFetchedStr = mirrorFetchedAt ?? fetchedAt;
+  const fetchedMs = Date.parse(effectiveFetchedStr);
   const safeFetchedAt = Number.isFinite(fetchedMs) ? new Date(fetchedMs).toISOString() : new Date().toISOString();
-  const expiresAt = new Date((Number.isFinite(fetchedMs) ? fetchedMs : Date.now()) + ttlMs).toISOString();
+  const effectiveTtl = mirrorFetchedAt && ttlMs === DEFAULT_WORLDSTATE_TTL_MS ? MIRROR_WORLDSTATE_TTL_MS : ttlMs;
+  const expiresAt = new Date((Number.isFinite(fetchedMs) ? fetchedMs : Date.now()) + effectiveTtl).toISOString();
 
   const cycles = [
     parseCycle('cetus', '夜灵平野（Plains of Eidolon）', root.cetusCycle, 'isDay'),

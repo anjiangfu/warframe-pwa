@@ -1,0 +1,45 @@
+name: Sync WFCD WorldState Mirror
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: worldstate-mirror
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch WFCD PC worldstate (zh)
+        shell: bash
+        run: |
+          mkdir -p out
+          curl -fsSL --retry 2 --max-time 20 "https://api.warframestat.us/pc/?language=zh" -o out/worldstate.json \
+            || curl -fsSL --retry 2 --max-time 20 "https://api.warframestat.us/pc/" -o out/worldstate.json
+          node -e "
+            const fs = require('node:fs');
+            const data = JSON.parse(fs.readFileSync('out/worldstate.json', 'utf8'));
+            if (!data || typeof data !== 'object' || !data.cetusCycle) {
+              throw new Error('Invalid WFCD worldstate payload');
+            }
+            data._mirrorFetchedAt = new Date().toISOString();
+            fs.writeFileSync('out/worldstate.json', JSON.stringify(data));
+          "
+
+      - name: Publish single-commit orphan branch worldstate-data
+        shell: bash
+        run: |
+          cd out
+          git init
+          git checkout -b worldstate-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add worldstate.json
+          git commit -m "chore(mirror): update WFCD PC worldstate snapshot"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" worldstate-data

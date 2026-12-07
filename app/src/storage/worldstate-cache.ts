@@ -1,6 +1,7 @@
 import type {PlannerDB} from './db';
 import {
   DEFAULT_WORLDSTATE_TTL_MS,
+  WFCD_MIRROR_ENDPOINTS,
   WFCD_PC_ENDPOINT,
   WFCD_PC_FALLBACK_ENDPOINT,
   parseWorldStatePayload,
@@ -45,12 +46,12 @@ async function fetchJsonOnce(url: string, fetcher: typeof fetch, timeoutMs: numb
       signal: controller.signal,
     });
     if (!response.ok) {
-      throw new Error(`WFCD 世界状态请求失败（HTTP ${response.status}）`);
+      throw new Error(`HTTP ${response.status}`);
     }
     return await response.json();
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error('WFCD 世界状态同步超时，已保留上次缓存。', {cause: error});
+      throw new Error('请求超时', {cause: error});
     }
     throw error;
   } finally {
@@ -62,28 +63,43 @@ export async function fetchAndCacheWorldState(
   db?: PlannerDB,
   options: FetchWorldStateOptions = {},
 ): Promise<WorldStateSnapshot> {
-  const endpoint = options.endpoint ?? WFCD_PC_ENDPOINT;
   const fetcher = options.fetcher ?? globalThis.fetch;
-  const timeoutMs = options.timeoutMs ?? 18000;
   const ttlMs = options.ttlMs ?? DEFAULT_WORLDSTATE_TTL_MS;
-  const nowIso = (options.now?.() ?? new Date()).toISOString();
+  const nowDate = options.now?.() ?? new Date();
+  const nowIso = nowDate.toISOString();
+  // Minute-bucket cache buster keeps CDN mirrors fresh without defeating short-term caching.
+  const bust = Math.floor(nowDate.getTime() / 60000);
 
-  let usedEndpoint = endpoint;
-  let json: unknown;
-  try {
-    json = await fetchJsonOnce(endpoint, fetcher, timeoutMs);
-  } catch (firstError) {
-    if (!options.endpoint && endpoint !== WFCD_PC_FALLBACK_ENDPOINT) {
-      usedEndpoint = WFCD_PC_FALLBACK_ENDPOINT;
-      json = await fetchJsonOnce(WFCD_PC_FALLBACK_ENDPOINT, fetcher, timeoutMs);
-    } else {
-      throw firstError;
+  const candidates: {url: string; sourceUrl: string; timeout: number}[] = options.endpoint
+    ? [{url: options.endpoint, sourceUrl: options.endpoint, timeout: options.timeoutMs ?? 12000}]
+    : [
+        {url: WFCD_PC_ENDPOINT, sourceUrl: WFCD_PC_ENDPOINT, timeout: options.timeoutMs ?? 6000},
+        ...WFCD_MIRROR_ENDPOINTS.map(base => ({
+          url: `${base}?t=${bust}`,
+          sourceUrl: base,
+          timeout: options.timeoutMs ?? 8000,
+        })),
+        {
+          url: WFCD_PC_FALLBACK_ENDPOINT,
+          sourceUrl: WFCD_PC_FALLBACK_ENDPOINT,
+          timeout: options.timeoutMs ?? 8000,
+        },
+      ];
+
+  let lastError: unknown;
+  for (const target of candidates) {
+    try {
+      const json = await fetchJsonOnce(target.url, fetcher, target.timeout);
+      const snapshot = parseWorldStatePayload(json, nowIso, target.sourceUrl, ttlMs);
+      if (db && !db.unavailable) {
+        await saveWorldStateCache(db, snapshot);
+      }
+      return snapshot;
+    } catch (error) {
+      lastError = error;
     }
   }
 
-  const snapshot = parseWorldStatePayload(json, nowIso, usedEndpoint, ttlMs);
-  if (db && !db.unavailable) {
-    await saveWorldStateCache(db, snapshot);
-  }
-  return snapshot;
+  const reason = lastError instanceof Error ? lastError.message : String(lastError);
+  throw new Error(`直连 WFCD 与加速镜像均未成功（${reason}），已保留上次缓存。`);
 }
