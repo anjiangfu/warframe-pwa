@@ -43,3 +43,4 @@ jobs:
           git add worldstate.json
           git commit -m "chore(mirror): update WFCD PC worldstate snapshot"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" worldstate-data
+          curl -fsSL "https://purge.jsdelivr.net/gh/${{ github.repository }}@worldstate-data/worldstate.json" || true
