@@ -45,7 +45,7 @@ interface Props {
   busy?: boolean;
   pinnedTargets?: PinnedWikiTarget[];
   onRemovePinnedTarget?: (id: string) => void;
-  onOpenWiki?: () => void;
+  onOpenWiki?: (target?: PinnedWikiTarget) => void;
   onBumpMasteryRank?: () => void;
   onSyncWorldState: () => void;
   onNavigate: (target: ConsoleNavTarget) => void;
@@ -299,7 +299,7 @@ export function SessionConsolePage({
             </button>
           )}
           {onOpenWiki && (
-            <button type="button" onClick={onOpenWiki} data-testid="console-open-wiki">
+            <button type="button" onClick={() => onOpenWiki()} data-testid="console-open-wiki">
               ⌕ 全能速查
             </button>
           )}
@@ -335,7 +335,7 @@ export function SessionConsolePage({
 
         <p className="microcopy" data-testid="worldstate-meta">
           {worldState
-            ? `上次同步：${formatClock(worldState.meta.fetchedAt)} · 有效期至 ${formatClock(worldState.meta.expiresAt)} · 来源：WFCD PC API`
+            ? `上次同步：${formatClock(worldState.meta.fetchedAt)} · 有效期至 ${formatClock(worldState.meta.expiresAt)} · 来源：${/jsdelivr|githubusercontent/i.test(worldState.meta.sourceUrl) ? '定时加速镜像（免代理兜底）' : 'WFCD PC 实时直连'}`
             : '尚未从 WFCD 拉取世界状态。点击右上角「同步 WFCD 世界状态」获取开放世界周期、虚空商人、裂缝、突击与活动摘要。'}
         </p>
 
@@ -608,6 +608,11 @@ export function SessionConsolePage({
                     </span>
                   </label>
                   <div className="console-bucket-controls">
+                    {candidate?.pinnedId && onOpenWiki && (
+                      <button type="button" onClick={() => onOpenWiki(pinnedTargets.find(t => t.id === candidate.pinnedId))}>
+                        全能速查 ↗
+                      </button>
+                    )}
                     {candidate?.navTarget && (
                       <button
                         type="button"
@@ -711,7 +716,11 @@ export function SessionConsolePage({
                     {pref !== 'normal' && <span className="tag-pref">{PREF_LABELS[pref]}</span>}
                   </div>
 
-                  <h4>{candidate.title}</h4>
+                  <h4>{candidate.pinnedId && onOpenWiki ? (
+                    <button type="button" onClick={() => onOpenWiki(pinnedTargets.find(t => t.id === candidate.pinnedId))}>
+                      {candidate.title} · 全能速查 ↗
+                    </button>
+                  ) : candidate.title}</h4>
                   <p className="candidate-where">
                     <b>在哪里：</b>
                     {candidate.where}

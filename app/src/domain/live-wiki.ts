@@ -50,6 +50,9 @@ export interface LiveWikiItem {
   buildTimeHours: number | null;
   tradable: boolean;
   isPrime: boolean;
+  disposition: number | null;
+  omegaAttenuation: number | null;
+  parents: string[];
   wikiaUrl: string | null;
   components: LiveComponentRow[];
   drops: LiveDropRow[];
@@ -270,6 +273,9 @@ export function parseLiveItemsPayload(raw: unknown, limit = 25): LiveWikiItem[] 
 
     const buildTimeSec = asNum(obj.buildTime);
     const helminth = category === 'Warframes' ? findHelminthByWarframe(name, englishName) : undefined;
+    const parents = Array.isArray(obj.parents)
+      ? obj.parents.filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
+      : [];
 
     items.push({
       id,
@@ -284,6 +290,9 @@ export function parseLiveItemsPayload(raw: unknown, limit = 25): LiveWikiItem[] 
       buildTimeHours: buildTimeSec !== null && buildTimeSec > 0 ? Number((buildTimeSec / 3600).toFixed(1)) : null,
       tradable: Boolean(obj.tradable),
       isPrime: Boolean(obj.isPrime) || /\bPrime\b/i.test(name) || /\bPrime\b/i.test(englishName ?? ''),
+      disposition: asNum(obj.disposition),
+      omegaAttenuation: asNum(obj.omegaAttenuation),
+      parents,
       wikiaUrl,
       components,
       drops: parseDropsList(obj.drops, name).slice(0, 20),

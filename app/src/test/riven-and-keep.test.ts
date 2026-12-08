@@ -1,0 +1,139 @@
+import 'fake-indexeddb/auto';
+import {describe,expect,it} from 'vitest';
+import {
+  buildWarframeMarketRivenUrl,
+  evaluateRivenRoll,
+  findRivenMarketByWeapon,
+  parseWeeklyRivensText,
+} from '../domain/riven-evaluator';
+import {evaluateWeaponKeep,getKeepReferenceRows} from '../domain/weapon-keep';
+import {openDatabase} from '../storage/db';
+import {fetchAndCacheRivenMarket,loadRivenMarketCache} from '../storage/riven-market-cache';
+
+const sampleDeJsLiteral = `[
+  {
+    itemType: 'Rifle Riven Mod',
+    compatibility: 'TORID',
+    rerolled: false,
+    avg: 520.5,
+    stddev: 120,
+    min: 350,
+    max: 900,
+    pop: 14.2,
+    median: 500
+  },
+  {
+    itemType: 'Rifle Riven Mod',
+    compatibility: 'TORID',
+    rerolled: true,
+    avg: 890,
+    stddev: 400,
+    min: 400,
+    max: 2500,
+    pop: 25.8,
+    median: 750
+  },
+  {
+    itemType: 'Melee Riven Mod',
+    compatibility: 'Nami\\'s Edge',
+    rerolled: false,
+    avg: 40,
+    stddev: 10,
+    min: 20,
+    max: 60,
+    pop: 0.4,
+    median: 35
+  }
+]`;
+
+describe('Riven evaluator & DE weekly market parser', () => {
+  it('safely parses DE non-strict single-quote JSON and evaluates S-tier vs fatal-negative rolls', () => {
+    const snap = parseWeeklyRivensText(sampleDeJsLiteral, '2026-12-08T13:00:00.000Z');
+    expect(snap.totalWeapons).toBe(2);
+    expect(snap.weapons["nami's edge"]?.unrolled?.median).toBe(35);
+
+    const toridMarket = findRivenMarketByWeapon(snap, 'Torid');
+    expect(toridMarket?.unrolled?.median).toBe(500);
+    expect(toridMarket?.rolled?.median).toBe(750);
+
+    const godRoll = evaluateRivenRoll({
+      weaponName: 'Torid',
+      weaponKind: 'gun',
+      positiveIds: ['multishot', 'crit_chance', 'crit_damage'],
+      negativeId: 'zoom',
+      disposition: 4,
+      market: toridMarket,
+    });
+    expect(godRoll.grade).toBe('S');
+    expect(godRoll.marketNote).toContain('500');
+    expect(godRoll.wmUrl).toContain('weapon_url_name=torid');
+    expect(godRoll.wmUrl).toContain('positive_stats=multishot%2Ccritical_chance%2Ccritical_damage');
+    expect(godRoll.wmUrl).toContain('negative_stats=zoom');
+
+    const ruinedRoll = evaluateRivenRoll({
+      weaponName: 'Torid',
+      weaponKind: 'gun',
+      positiveIds: ['crit_chance', 'crit_damage'],
+      negativeId: 'multishot',
+      disposition: 4,
+      market: toridMarket,
+    });
+    expect(ruinedRoll.grade).toBe('C');
+    expect(ruinedRoll.negativeNote).toContain('毁卡');
+
+    expect(buildWarframeMarketRivenUrl('Burston Prime', ['multishot'])).toContain('weapon_url_name=burston');
+  });
+
+  it('fetches and caches DE weekly riven market in IndexedDB meta without touching profiles', async () => {
+    const dbName = 'riven-cache-test-' + crypto.randomUUID();
+    const db = await openDatabase(dbName);
+    let calls = 0;
+    const mockFetch: typeof fetch = async () => {
+      calls += 1;
+      return new Response(sampleDeJsLiteral, {status: 200});
+    };
+    try {
+      const first = await fetchAndCacheRivenMarket(db, {fetcher: mockFetch});
+      expect(first.fromCache).toBe(false);
+      expect(first.snapshot.totalWeapons).toBe(2);
+
+      const second = await fetchAndCacheRivenMarket(db, {fetcher: mockFetch});
+      expect(second.fromCache).toBe(true);
+      expect(calls).toBe(1);
+
+      const reloaded = await loadRivenMarketCache(db);
+      expect(reloaded?.totalWeapons).toBe(2);
+      expect(await db.profiles.count()).toBe(0);
+    } finally {
+      db.close();
+      await db.delete();
+    }
+  });
+});
+
+describe('Weapon keep/sell anti-regret evaluator', () => {
+  it('flags crafting ingredients, quest rares, incarnons, variants, and sellable base weapons accurately', () => {
+    const brokenWar = evaluateWeaponKeep('断骨剑', 'Broken War');
+    expect(brokenWar.verdict).toBe('keep-critical');
+    expect(brokenWar.reasons.some(r => r.includes('战争之剑'))).toBe(true);
+
+    const latron = evaluateWeaponKeep('拉特昂', 'Latron');
+    expect(latron.verdict).toBe('keep-critical');
+    expect(latron.reasons.some(r => r.includes('提伯隆'))).toBe(true);
+
+    const torid = evaluateWeaponKeep('托里德', 'Torid');
+    expect(torid.verdict).toBe('keep-incarnon');
+
+    const burstonPrime = evaluateWeaponKeep('伯斯顿 Prime', 'Burston Prime', {isPrime: true});
+    expect(burstonPrime.verdict).toBe('keep-incarnon');
+
+    const randomPrime = evaluateWeaponKeep('Accels Prime', 'Accels Prime', {isPrime: true});
+    expect(randomPrime.verdict).toBe('keep-variant');
+
+    const stug = evaluateWeaponKeep('Stug', 'Stug');
+    expect(stug.verdict).toBe('sellable-after-max');
+
+    expect(getKeepReferenceRows('断骨剑', 'ingredients').length).toBeGreaterThan(0);
+    expect(getKeepReferenceRows('托里德', 'incarnons').length).toBeGreaterThan(0);
+  });
+});

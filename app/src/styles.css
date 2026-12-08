@@ -255,5 +255,49 @@
   .sidebar-more-list button{justify-content:center;padding:5px 4px;font-size:10px;min-height:36px;border:1px solid #23384d}
   .sidebar-more-list button span,.sidebar-more-list button i{display:none}
   .wiki-search-form button{width:100%}
-  .live-wiki-page,.wiki-search-box,.wiki-results-col,.wiki-detail-col,.helminth-panel{min-width:0;max-width:100%}
+  .live-wiki-page,.wiki-search-box,.wiki-results-col,.wiki-detail-col,.helminth-panel,.riven-panel,.weapon-keep-panel{min-width:0;max-width:100%}
 }
+
+/* Riven evaluator & Weapon keep/sell checker */
+.riven-panel,.weapon-keep-panel{display:grid;gap:16px;min-width:0}
+.riven-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.riven-form-grid label{margin:0;min-width:0}
+.riven-form-grid input,.riven-form-grid select{width:100%}
+.riven-stat-picker{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.riven-stat-picker h4{margin:0;font-size:14px;color:var(--cyan)}
+.riven-stat-chips button[aria-pressed=true]{border-color:var(--cyan);color:#082329;background:#64d9d0;font-weight:700}
+.riven-neg-select{margin:4px 0 0;max-width:460px}
+.riven-neg-select select{width:100%}
+.riven-result-card{background:#0b1929;border:1px solid #305068;border-left:4px solid var(--cyan);border-radius:10px;padding:16px;display:grid;gap:10px;line-height:1.75}
+.riven-result-card.grade-S{border-left-color:#8ee5c9;background:linear-gradient(120deg,#102b30,#0b1929)}
+.riven-result-card.grade-A{border-left-color:#b8df75}
+.riven-result-card.grade-B{border-left-color:#ecc88d}
+.riven-result-card.grade-C{border-left-color:#e27a66}
+.riven-result-card h4{margin:6px 0 0;font-size:18px;color:#eaf6ff}
+.riven-grade-badge{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #35586d;background:#102336;color:#dceef5}
+.riven-grade-badge.grade-S{border-color:#5ec9a8;color:#9ef5d8;background:#113634}
+.riven-grade-badge.grade-A{border-color:#8db653;color:#d6f5a3}
+.riven-grade-badge.grade-B{border-color:#c69f56;color:#f7d99c}
+.riven-grade-badge.grade-C{border-color:#b85b4c;color:#ffc4b8}
+.riven-summary{margin:0;font-size:13px;color:#e0f1fc}
+.riven-detail-box{background:#081322;border:1px solid #22384c;border-radius:8px;padding:12px;display:grid;gap:8px;font-size:12px;color:#b8cedf;overflow-wrap:anywhere}
+.riven-detail-box p{margin:0}
+.riven-detail-box b{color:#dceef5}
+.riven-detail-box ul{margin:4px 0 0;padding-left:18px}
+.riven-wm-link{display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;border-radius:7px;background:#64d9d0;color:#082329;font-weight:700;text-decoration:none;font-size:12px}
+.riven-wm-link:hover{background:#a1f0df}
+.keep-verdict-card{background:#0b1929;border:1px solid #2e4b62;border-left:4px solid var(--cyan);border-radius:10px;padding:14px 16px;display:grid;gap:8px;line-height:1.7;overflow-wrap:anywhere}
+.keep-verdict-card.verdict-keep-critical{border-left-color:#e27a66;background:#23161b}
+.keep-verdict-card.verdict-keep-incarnon{border-left-color:#e8c474;background:#211f16}
+.keep-verdict-card.verdict-keep-variant{border-left-color:#8db5ff;background:#131f33}
+.keep-verdict-card.verdict-sellable-after-max{border-left-color:#7ce0b8;background:#102624}
+.keep-verdict-card h4{margin:6px 0 0;font-size:16px;color:#eaf6ff}
+.keep-verdict-card ul{margin:0;padding-left:18px;font-size:12px;color:#c7dbe8}
+.keep-verdict-card small{font-size:11px;color:var(--muted)}
+.keep-badge{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid #3a566b;background:#122538;color:#dceef5}
+.keep-badge.verdict-keep-critical{border-color:#c66556;color:#ffc4b8;background:#3a1e24}
+.keep-badge.verdict-keep-incarnon{border-color:#b89748;color:#f9dfa0;background:#332b17}
+.keep-badge.verdict-sellable-after-max{border-color:#4fa989;color:#a5f5d5;background:#14362e}
+.keep-headline{margin:0;font-size:13px;color:#e4f3fc}
+@media(max-width:900px){.riven-form-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.riven-result-card,.keep-verdict-card,.riven-panel,.weapon-keep-panel{padding:14px}.riven-wm-link{width:100%;justify-content:center}}

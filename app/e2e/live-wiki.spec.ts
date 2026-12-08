@@ -95,7 +95,34 @@ test('default route opens console with quick MR bump, live wiki searches items/m
 
   // Return to console and verify pinned Rhino target appears in candidates
   await page.getByRole('button', {name: '行动台·世界'}).click();
-  await expect(page.getByTestId('candidate:wiki:/Lotus/Powersuits/Rhino/Rhino')).toBeVisible();
+  const pinnedCard = page.getByTestId('candidate:wiki:/Lotus/Powersuits/Rhino/Rhino');
+  await expect(pinnedCard).toBeVisible();
+  await pinnedCard.getByRole('button', {name: '加入今日清单'}).click();
+  await pinnedCard.getByRole('button', {name: 'Rhino · 全能速查'}).click();
+  await expect(page.getByTestId('live-wiki-input')).toHaveValue('Rhino');
+  await expect(page.getByTestId('live-wiki-detail')).toContainText('Rhino');
+  await expect(page.getByTestId('wiki-pin-btn')).toContainText('已加入行动台');
+  await expect(page.getByRole('status').filter({hasText: '已置顶到行动台'})).toBeVisible();
+  await page.getByRole('button', {name: '返回行动台'}).click();
+
+  // The same target also opens from today's checklist, using the existing cache offline.
+  await page.context().setOffline(true);
+  await page.getByTestId('bucket:wiki:/Lotus/Powersuits/Rhino/Rhino').getByRole('button', {name: '全能速查'}).click();
+  await expect(page.getByTestId('live-wiki-detail')).toContainText('Rhino');
+  await page.getByTestId('wiki-pin-btn').click();
+  await expect(page.getByTestId('wiki-pin-btn')).toContainText('加入今日行动台');
+  await expect(page.getByRole('status').filter({hasText: '已置顶到行动台'})).toHaveCount(0);
+  await page.getByRole('button', {name: '返回行动台'}).click();
+  await expect(pinnedCard).toHaveCount(0);
+  await page.context().setOffline(false);
+
+  // Global search can send its query to the live wiki without retyping it.
+  await page.getByTestId('global-search-trigger').click();
+  await page.getByTestId('global-search-input').fill('Rhino');
+  await page.getByRole('button', {name: '在全能速查查询「Rhino」'}).click();
+  await expect(page.getByTestId('global-search-modal')).toHaveCount(0);
+  await expect(page.getByTestId('live-wiki-input')).toHaveValue('Rhino');
+  await expect(page.getByTestId('live-wiki-detail')).toContainText('Rhino');
 
   // Verify zero horizontal overflow on 360px and 412px mobile viewports
   for (const width of [360, 412]) {

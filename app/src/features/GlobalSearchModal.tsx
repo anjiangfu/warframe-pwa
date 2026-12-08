@@ -13,6 +13,7 @@ interface Props {
   sources: SearchSources;
   onClose: () => void;
   onSelect: (target: GlobalSearchTarget) => void;
+  onOpenWiki?: (query: string) => void;
 }
 
 const CATEGORIES: Array<SearchCategory | 'all'> = [
@@ -28,7 +29,7 @@ const CATEGORIES: Array<SearchCategory | 'all'> = [
 
 const QUICK_TERMS = ['托里德', '毒囊双枪', '福马', '六人组', '伯斯顿', '夜灵平野'];
 
-export function GlobalSearchModal({open, sources, onClose, onSelect}: Props) {
+export function GlobalSearchModal({open, sources, onClose, onSelect, onOpenWiki}: Props) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<SearchCategory | 'all'>('all');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -122,6 +123,11 @@ export function GlobalSearchModal({open, sources, onClose, onSelect}: Props) {
         </div>
 
         <div className="global-search-body">
+          {query.trim() && onOpenWiki && (
+            <button type="button" onClick={() => {onOpenWiki(query.trim());onClose();}}>
+              在全能速查查询「{query.trim()}」↗
+            </button>
+          )}
           {!query.trim() ? (
             <div className="global-search-empty">
               <p>输入中文名、英文名或遗物编号（支持空格多词组合，如“后纪”或“福马 蓝图”）。</p>

@@ -1,4 +1,5 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useCallback,useEffect,useMemo,useState} from 'react';
+import {selectWikiItemId,type WikiFocus} from '../domain/wiki-navigation';
 import {
   HELMINTH_CATALOG,
   buildExternalGuideLinks,
@@ -7,6 +8,7 @@ import {
   type LiveSearchResult,
   type LiveWikiItem,
 } from '../domain/live-wiki';
+import {evaluateWeaponKeep} from '../domain/weapon-keep';
 import type {PlannerDB} from '../storage/db';
 import {
   loadRecentWikiEntries,
@@ -14,8 +16,11 @@ import {
   searchLiveItems,
 } from '../storage/live-wiki-cache';
 import type {PinnedWikiTarget} from '../storage/pinned-targets-store';
+import {RivenEvaluatorPanel,type RivenPrefill} from './RivenEvaluatorPanel';
+import {WeaponKeepPanel} from './WeaponKeepPanel';
 
 interface Props {
+  initialFocus?: WikiFocus;
   db?: PlannerDB;
   online: boolean;
   pinnedIds: Set<string>;
@@ -28,6 +33,7 @@ const QUICK_QUERIES = ['托里德', 'Rhino', 'Grendel', 'Orokin Cell', 'Burston 
 const HELMINTH_TAGS = ['all', '增伤', '回蓝', '剥甲', '聚怪', '生存', '控场', '清图', '工具'];
 
 export function LiveWikiPage({
+  initialFocus,
   db,
   online,
   pinnedIds,
@@ -35,8 +41,9 @@ export function LiveWikiPage({
   onUnpinTarget,
   onOpenConsole,
 }: Props) {
-  const [tab, setTab] = useState<'items' | 'helminth'>('items');
-  const [query, setQuery] = useState('');
+  const [tab, setTab] = useState<'items' | 'riven' | 'keep' | 'helminth'>('items');
+  const [rivenPrefill, setRivenPrefill] = useState<RivenPrefill | null>(null);
+  const [query, setQuery] = useState(initialFocus?.query ?? '');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<LiveSearchResult | null>(null);
@@ -73,7 +80,7 @@ export function LiveWikiPage({
     [helminthQuery, helminthTag],
   );
 
-  async function runSearch(input: string, forceRefresh = false) {
+  const runSearch = useCallback(async (input: string, forceRefresh = false, preferredId?: string) => {
     const trimmed = input.trim();
     if (!trimmed) {
       setError('请输入战甲、武器、材料、MOD 或遗物名称');
@@ -83,6 +90,8 @@ export function LiveWikiPage({
     setQuery(trimmed);
     setLoading(true);
     setError('');
+    setResult(null);
+    setStatusNote('');
     setExtraDrops(null);
     setDropsError('');
     try {
@@ -90,7 +99,7 @@ export function LiveWikiPage({
         forceRefresh,
       });
       setResult(res);
-      setSelectedId(res.items[0]?.id ?? '');
+      setSelectedId(selectWikiItemId(res.items, preferredId));
       if (staleFallback) {
         setStatusNote('当前离线或网络波动，已展示本地历史缓存（可能已过期）。');
       } else if (fromCache) {
@@ -111,7 +120,11 @@ export function LiveWikiPage({
     } finally {
       setLoading(false);
     }
-  }
+  }, [db, online]);
+
+  useEffect(() => {
+    if (initialFocus) void runSearch(initialFocus.query, false, initialFocus.itemId);
+  }, [initialFocus, runSearch]);
 
   async function loadFullDropTable(item: LiveWikiItem) {
     const lookupTerm = item.englishName ?? item.name;
@@ -163,8 +176,14 @@ export function LiveWikiPage({
         <div>
           <p className="eyebrow">LIVE COMPANION WIKI · 全游戏实时速查 &amp; 大嘴移植</p>
           <h2>全能速查</h2>
+          <button type="button" onClick={onOpenConsole}>← 返回行动台</button>
+          {initialFocus?.itemId && query === initialFocus.query &&
+            (!selectedItem || selectedItem.id === initialFocus.itemId) &&
+            pinnedIds.has('wiki:' + initialFocus.itemId) && (
+            <p role="status">✓ 已置顶到行动台</p>
+          )}
           <p>
-            直连 WFCD 开源全游戏数据库（中英文通搜）：查任意战甲、武器、制作材料、部件掉落与大嘴移植技能；搜到后可一键加入「今日行动台」或直达 B站/维基查配卡。
+            直连 WFCD 开源全游戏数据库（中英文通搜）：查任意战甲、武器、制作材料、部件掉落、紫卡鉴别、清仓防误卖与大嘴移植技能；搜到后可一键加入「今日行动台」或直达 B站/维基查配卡。
           </p>
         </div>
         <div className="wiki-mode-tabs" role="tablist">
@@ -180,11 +199,29 @@ export function LiveWikiPage({
           <button
             type="button"
             role="tab"
+            aria-selected={tab === 'riven'}
+            onClick={() => setTab('riven')}
+            data-testid="wiki-tab-riven"
+          >
+            紫卡鉴别
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'keep'}
+            onClick={() => setTab('keep')}
+            data-testid="wiki-tab-keep"
+          >
+            清仓防误卖
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={tab === 'helminth'}
             onClick={() => setTab('helminth')}
             data-testid="wiki-tab-helminth"
           >
-            大嘴移植速查 ({HELMINTH_CATALOG.entries.length})
+            大嘴移植 ({HELMINTH_CATALOG.entries.length})
           </button>
         </div>
       </header>
@@ -219,7 +256,7 @@ export function LiveWikiPage({
                 <button
                   type="button"
                   disabled={loading || !online}
-                  onClick={() => void runSearch(result.query, true)}
+                  onClick={() => void runSearch(result.query, true, selectedItem?.id)}
                 >
                   ↻ 强制刷新
                 </button>
@@ -331,7 +368,9 @@ export function LiveWikiPage({
 
                   {selectedItem.description && <p className="wiki-desc">{selectedItem.description}</p>}
 
-                  {(selectedItem.buildPrice !== null || selectedItem.buildTimeHours !== null) && (
+                  {(selectedItem.buildPrice !== null ||
+                    selectedItem.buildTimeHours !== null ||
+                    selectedItem.disposition !== null) && (
                     <div className="chips wiki-meta-chips">
                       {selectedItem.buildPrice !== null && (
                         <span>
@@ -343,8 +382,66 @@ export function LiveWikiPage({
                           铸造耗时 <b>{selectedItem.buildTimeHours} 小时</b>
                         </span>
                       )}
+                      {selectedItem.disposition !== null && (
+                        <span>
+                          紫卡倾向{' '}
+                          <b>
+                            {selectedItem.disposition}/5 星
+                            {selectedItem.omegaAttenuation !== null
+                              ? ` (${selectedItem.omegaAttenuation.toFixed(2)})`
+                              : ''}
+                          </b>
+                        </span>
+                      )}
                     </div>
                   )}
+
+                  {/* 武器详情页自动联动：清仓防误卖红绿灯 + 一键紫卡鉴别 */}
+                  {['Primary', 'Secondary', 'Melee', 'Arch-Gun', 'Arch-Melee'].includes(
+                    selectedItem.category,
+                  ) && (() => {
+                    const keep = evaluateWeaponKeep(selectedItem.name, selectedItem.englishName, {
+                      isPrime: selectedItem.isPrime,
+                      category: selectedItem.category,
+                      parentsFromApi: selectedItem.parents,
+                    });
+                    return (
+                      <div
+                        className={`keep-verdict-card verdict-${keep.verdict}`}
+                        data-testid="wiki-weapon-keep-card"
+                      >
+                        <div className="console-card-head">
+                          <span className={`keep-badge verdict-${keep.verdict}`}>{keep.badge}</span>
+                          <button
+                            type="button"
+                            data-testid="wiki-open-riven-btn"
+                            onClick={() => {
+                              setRivenPrefill({
+                                weaponName: selectedItem.englishName ?? selectedItem.name,
+                                weaponKind:
+                                  selectedItem.category === 'Melee' ||
+                                  selectedItem.category === 'Arch-Melee'
+                                    ? 'melee'
+                                    : 'gun',
+                                disposition: selectedItem.disposition,
+                              });
+                              setTab('riven');
+                            }}
+                          >
+                            紫卡鉴别与行情 ↗
+                          </button>
+                        </div>
+                        <p className="keep-headline">{keep.headline}</p>
+                        {keep.reasons.length > 0 && (
+                          <ul>
+                            {keep.reasons.map((reason, idx) => (
+                              <li key={idx}>{reason}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {/* 一键外部查配卡与深度攻略 */}
                   <div className="wiki-ext-bar">
@@ -497,6 +594,18 @@ export function LiveWikiPage({
           )}
         </>
       )}
+
+      {tab === 'riven' && (
+        <RivenEvaluatorPanel
+          key={rivenPrefill ? `${rivenPrefill.weaponName}:${rivenPrefill.weaponKind}:${rivenPrefill.disposition}` : 'default'}
+          db={db}
+          online={online}
+          prefill={rivenPrefill}
+          onLookupWeapon={term => void runSearch(term)}
+        />
+      )}
+
+      {tab === 'keep' && <WeaponKeepPanel onLookupWeapon={term => void runSearch(term)} />}
 
       {tab === 'helminth' && (
         <section className="panel helminth-panel" data-testid="helminth-panel">
