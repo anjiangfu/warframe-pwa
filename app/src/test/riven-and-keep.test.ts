@@ -154,7 +154,7 @@ describe('Riven vision OCR parser & API adapter', () => {
     expect(parsed.negativeId).toBeNull();
     expect(parsed.rolls).toBe(15);
 
-    expect(isSafeApiEndpoint('https://open.bigmodel.cn/api/paas/v4')).toBe(true);
+    expect(isSafeApiEndpoint('https://api.siliconflow.cn/v1')).toBe(true);
     expect(isSafeApiEndpoint('http://evil.example.com/v1')).toBe(false);
     expect(isSafeApiEndpoint('javascript:alert(1)')).toBe(false);
   });
@@ -164,7 +164,7 @@ describe('Riven vision OCR parser & API adapter', () => {
     let seenCreds: RequestCredentials | undefined;
     let seenAuth = '';
 
-    const mockZhipu: typeof fetch = async (_url, init) => {
+    const mockOpenAiCompat: typeof fetch = async (_url, init) => {
       seenCreds = init?.credentials;
       seenAuth = String((init?.headers as Record<string, string>)?.Authorization ?? '');
       return new Response(
@@ -191,16 +191,16 @@ describe('Riven vision OCR parser & API adapter', () => {
 
     const res1 = await callVisionRivenApi(
       {
-        provider: 'zhipu',
-        apiKey: 'test-zhipu-key',
-        model: VISION_PRESETS.zhipu.defaultModel,
-        baseUrl: VISION_PRESETS.zhipu.defaultBaseUrl,
+        provider: 'siliconflow',
+        apiKey: 'test-sf-key',
+        model: VISION_PRESETS.siliconflow.defaultModel,
+        baseUrl: VISION_PRESETS.siliconflow.defaultBaseUrl,
       },
       tinyPng,
-      {fetcher: mockZhipu},
+      {fetcher: mockOpenAiCompat},
     );
     expect(seenCreds).toBe('omit');
-    expect(seenAuth).toBe('Bearer test-zhipu-key');
+    expect(seenAuth).toBe('Bearer test-sf-key');
     expect(res1.weaponEnglish).toBe('Burston');
     expect(res1.negativeId).toBe('zoom');
 

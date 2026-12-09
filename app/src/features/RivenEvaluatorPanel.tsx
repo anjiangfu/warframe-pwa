@@ -110,7 +110,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
     async (dataUrl: string, activeConfig: VisionConfig) => {
       if (!activeConfig.apiKey.trim()) {
         setShowKeyConfig(true);
-        setVisionError('已载入紫卡截图！请先在下方填写免费视觉模型 API Key（仅存本机），或点右上角免费去 Arbi 工作台识图。');
+        setVisionError('已载入紫卡截图！请先在下方填写免费视觉模型 API Key（仅存本机），即可直接识别游戏卡片或 WF助手 截图。');
         return;
       }
       if (!online) {
@@ -263,7 +263,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
           <p className="eyebrow">RIVEN EVALUATOR · 拍照/贴图识卡 × DE 官方行情 × 词条鉴别</p>
           <h3>紫卡鉴别系统</h3>
           <p className="microcopy">
-            手机支持直接拍照/相册选图，电脑支持游戏内截图后直接按 Ctrl+V 粘贴识图；也可免 Key 直接跳转 Arbi 紫卡工作台精评。
+            支持手机直接拍照/相册选图（兼容游戏卡片、WF助手、微信小程序截图），电脑截图后按 Ctrl+V 直接粘贴识别并自动填词条。
           </p>
         </div>
         <div className="wiki-detail-actions">
@@ -272,9 +272,10 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
             href={ARBI_RIVEN_URL}
             target="_blank"
             rel="noreferrer"
+            title="外部参考：主要适配电脑游戏内原生紫卡截图；WF助手等小程序截图请直接用下方 AI 识图"
             data-testid="riven-arbi-link"
           >
-            免 Key 精评（Arbi 紫卡工作台 ↗）
+            外部参考：Arbi 工作台 ↗
           </a>
           <button
             type="button"

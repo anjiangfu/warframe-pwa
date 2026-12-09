@@ -1,6 +1,6 @@
 import {RIVEN_STATS,type RivenWeaponKind} from './riven-evaluator';
 
-export type VisionProviderKind = 'gemini' | 'zhipu' | 'openai-compatible';
+export type VisionProviderKind = 'siliconflow' | 'gemini' | 'openai-compatible';
 
 export interface VisionConfig {
   provider: VisionProviderKind;
@@ -21,26 +21,26 @@ export interface VisionPreset {
 export const VISION_PRESETS: Record<VisionProviderKind, VisionPreset> = {
   gemini: {
     id: 'gemini',
-    label: 'Google Gemini（免费额度高 · 需代理）',
+    label: 'Google Gemini 2.5 Flash（推荐 · 免费日额度高 · 需代理）',
     defaultModel: 'gemini-2.5-flash',
     defaultBaseUrl: 'https://generativelanguage.googleapis.com/v1beta',
-    note: '免费档每天数百次，适合已开代理的手机/电脑。',
+    note: '已实测浏览器直连 CORS，免费档每天数百次，中文与 WF助手/小程序/拍屏截图识别最稳（需开代理）。',
     keyUrl: 'https://aistudio.google.com/apikey',
   },
-  zhipu: {
-    id: 'zhipu',
-    label: '智谱开放平台 GLM-4V-Flash（免费 · 国内免代理）',
-    defaultModel: 'glm-4v-flash',
-    defaultBaseUrl: 'https://open.bigmodel.cn/api/paas/v4',
-    note: '国内手机不开代理也能直连，免费视觉模型足够日常识图。',
-    keyUrl: 'https://open.bigmodel.cn/usercenter/apikeys',
+  siliconflow: {
+    id: 'siliconflow',
+    label: '硅基流动 SiliconFlow（国内免代理 · 注册送体验额度）',
+    defaultModel: 'Qwen/Qwen2.5-VL-7B-Instruct',
+    defaultBaseUrl: 'https://api.siliconflow.cn/v1',
+    note: '已实测浏览器直连 CORS，国内免代理；新用户注册送体验额度足够看几千张紫卡截图。登录后在左侧「API 密钥」新建 Key。',
+    keyUrl: 'https://cloud.siliconflow.cn/',
   },
   'openai-compatible': {
     id: 'openai-compatible',
-    label: '自定义 OpenAI 兼容视觉接口（硅基流动 / 百炼等）',
+    label: '自定义 OpenAI 兼容视觉接口（需支持浏览器 CORS）',
     defaultModel: 'Qwen/Qwen2.5-VL-7B-Instruct',
     defaultBaseUrl: 'https://api.siliconflow.cn/v1',
-    note: '支持任意兼容 /chat/completions 图片输入的视觉模型端点。',
+    note: '支持任意开启浏览器 CORS 且兼容 /chat/completions 图片输入的视觉模型端点。',
     keyUrl: 'https://cloud.siliconflow.cn/',
   },
 };
@@ -68,10 +68,11 @@ export function buildRivenVisionPrompt(): string {
   const statList = RIVEN_STATS.map(s => `- ${s.id}: ${s.labelZh}`).join('\n');
   return [
     '你是一个 Warframe（星际战甲）紫卡（裂罅 MOD / Riven Mod）识别助手。',
-    '请识别图片中的紫卡信息，并**严格只输出一段纯 JSON**（不要输出多余解释）：',
+    '图片可能来自游戏内紫卡界面、手机拍屏幕，或第三方工具（如 WF助手 / 微信小程序 / 交易帖 / 聊天列表）的紫卡文字截图。请忽略无关按钮、价格、水印、电量栏和导航栏，只提取紫卡本体信息。',
+    '请**严格只输出一段纯 JSON**（不要输出多余解释）：',
     '{',
-    '  "weaponEnglish": "武器英文基础名，如 Torid / Burston / Dual Toxocyst / Glaive（不含 Prime 或后缀词缀）",',
-    '  "weaponZh": "武器中文名（如果图上是中文）",',
+    '  "weaponEnglish": "武器英文基础名，如 Torid / Burston / Dual Toxocyst / Glaive（请将中文武器名准确翻译为英文基础名，不含 Prime/Kuva/Tenet/Wraith/Vandal 或紫卡后缀词缀）",',
+    '  "weaponZh": "武器中文名（不含紫卡后缀词缀）",',
     '  "weaponKind": "gun 或 melee",',
     '  "positiveIds": ["从下方合法词条ID列表中选出2到3个正词条ID"],',
     '  "negativeId": "从下方合法词条ID列表中选出1个负词条ID，没有则填 null",',
@@ -80,7 +81,9 @@ export function buildRivenVisionPrompt(): string {
     '  "notes": "如有看不清或无法精确映射的词条，在此简短说明"',
     '}',
     '',
-    '注意：后坐力数值为正号（如 +75% 武器后坐力）对枪械来说是负面效果，属于 negativeId: "recoil"；负号（-武器后坐力）才是正面效果。',
+    '映射规则：',
+    '- 常见简称对应：基伤/伤害→damage，多重→multishot，暴率/暴击几率→crit_chance，暴伤/暴击伤害→crit_damage，触发率/触发几率→status_chance，射速→fire_rate，攻速→attack_speed，弹容/弹匣→magazine，装填→reload，变焦→zoom，范围/攻击范围→range，滑暴→slide_crit，初连→initial_combo，连击时间→combo_duration，重击效率→heavy_efficiency，对G/Grineer→faction_grineer，对C/Corpus→faction_corpus，对I/Infested→faction_infested。',
+    '- 后坐力方向相反：正号（如 +75% 武器后坐力）对枪械是负面效果，属于 negativeId: "recoil"；负号（-武器后坐力）才是正面效果。',
     '合法词条 ID 列表：',
     statList,
   ].join('\n');
@@ -209,7 +212,7 @@ export async function callVisionRivenApi(
       return parseVisionRivenResponse(text);
     }
 
-    // OpenAI-compatible (Zhipu GLM-4V-Flash, SiliconFlow, Qwen-VL, etc.)
+    // OpenAI-compatible (SiliconFlow Qwen-VL or custom CORS-enabled vision endpoints)
     const url = `${baseUrl}/chat/completions`;
     const res = await fetcher(url, {
       method: 'POST',

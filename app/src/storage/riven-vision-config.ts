@@ -2,7 +2,7 @@ import {VISION_PRESETS,type VisionConfig,type VisionProviderKind} from '../domai
 
 export const RIVEN_VISION_CONFIG_KEY = 'tenno-riven-vision-config:v1';
 
-export function defaultVisionConfig(provider: VisionProviderKind = 'zhipu'): VisionConfig {
+export function defaultVisionConfig(provider: VisionProviderKind = 'gemini'): VisionConfig {
   const preset = VISION_PRESETS[provider];
   return {
     provider,
@@ -21,17 +21,18 @@ export function loadVisionConfig(): VisionConfig {
     if (typeof localStorage === 'undefined') return defaultVisionConfig();
     const raw = localStorage.getItem(RIVEN_VISION_CONFIG_KEY);
     if (!raw) return defaultVisionConfig();
-    const parsed = JSON.parse(raw) as Partial<VisionConfig>;
+    const parsed = JSON.parse(raw) as Partial<Omit<VisionConfig, 'provider'>> & {provider?: string};
+    const migratedFromLegacy = parsed.provider === 'zhipu';
     const provider: VisionProviderKind =
-      parsed.provider === 'gemini' || parsed.provider === 'zhipu' || parsed.provider === 'openai-compatible'
+      parsed.provider === 'gemini' || parsed.provider === 'siliconflow' || parsed.provider === 'openai-compatible'
         ? parsed.provider
-        : 'zhipu';
+        : 'gemini';
     const preset = VISION_PRESETS[provider];
     return {
       provider,
-      apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
-      model: typeof parsed.model === 'string' && parsed.model.trim() ? parsed.model : preset.defaultModel,
-      baseUrl: typeof parsed.baseUrl === 'string' && parsed.baseUrl.trim() ? parsed.baseUrl : preset.defaultBaseUrl,
+      apiKey: migratedFromLegacy ? '' : typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
+      model: !migratedFromLegacy && typeof parsed.model === 'string' && parsed.model.trim() ? parsed.model : preset.defaultModel,
+      baseUrl: !migratedFromLegacy && typeof parsed.baseUrl === 'string' && parsed.baseUrl.trim() ? parsed.baseUrl : preset.defaultBaseUrl,
     };
   } catch {
     return defaultVisionConfig();
