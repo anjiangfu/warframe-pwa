@@ -1,0 +1,259 @@
+import {RIVEN_STATS,type RivenWeaponKind} from './riven-evaluator';
+
+export type VisionProviderKind = 'gemini' | 'zhipu' | 'openai-compatible';
+
+export interface VisionConfig {
+  provider: VisionProviderKind;
+  apiKey: string;
+  model: string;
+  baseUrl: string;
+}
+
+export interface VisionPreset {
+  id: VisionProviderKind;
+  label: string;
+  defaultModel: string;
+  defaultBaseUrl: string;
+  note: string;
+  keyUrl: string;
+}
+
+export const VISION_PRESETS: Record<VisionProviderKind, VisionPreset> = {
+  gemini: {
+    id: 'gemini',
+    label: 'Google Gemini（免费额度高 · 需代理）',
+    defaultModel: 'gemini-2.5-flash',
+    defaultBaseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+    note: '免费档每天数百次，适合已开代理的手机/电脑。',
+    keyUrl: 'https://aistudio.google.com/apikey',
+  },
+  zhipu: {
+    id: 'zhipu',
+    label: '智谱开放平台 GLM-4V-Flash（免费 · 国内免代理）',
+    defaultModel: 'glm-4v-flash',
+    defaultBaseUrl: 'https://open.bigmodel.cn/api/paas/v4',
+    note: '国内手机不开代理也能直连，免费视觉模型足够日常识图。',
+    keyUrl: 'https://open.bigmodel.cn/usercenter/apikeys',
+  },
+  'openai-compatible': {
+    id: 'openai-compatible',
+    label: '自定义 OpenAI 兼容视觉接口（硅基流动 / 百炼等）',
+    defaultModel: 'Qwen/Qwen2.5-VL-7B-Instruct',
+    defaultBaseUrl: 'https://api.siliconflow.cn/v1',
+    note: '支持任意兼容 /chat/completions 图片输入的视觉模型端点。',
+    keyUrl: 'https://cloud.siliconflow.cn/',
+  },
+};
+
+export interface ParsedRivenVision {
+  weaponEnglish: string;
+  weaponZh: string;
+  weaponKind: RivenWeaponKind;
+  positiveIds: string[];
+  negativeId: string | null;
+  rolls: number | null;
+  rawLines: string[];
+  notes: string;
+}
+
+const VALID_STAT_IDS = new Set(RIVEN_STATS.map(s => s.id));
+
+export function isSafeApiEndpoint(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+  return /^https:\/\/\S+$/i.test(trimmed) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/\S*)?$/i.test(trimmed);
+}
+
+export function buildRivenVisionPrompt(): string {
+  const statList = RIVEN_STATS.map(s => `- ${s.id}: ${s.labelZh}`).join('\n');
+  return [
+    '你是一个 Warframe（星际战甲）紫卡（裂罅 MOD / Riven Mod）识别助手。',
+    '请识别图片中的紫卡信息，并**严格只输出一段纯 JSON**（不要输出多余解释）：',
+    '{',
+    '  "weaponEnglish": "武器英文基础名，如 Torid / Burston / Dual Toxocyst / Glaive（不含 Prime 或后缀词缀）",',
+    '  "weaponZh": "武器中文名（如果图上是中文）",',
+    '  "weaponKind": "gun 或 melee",',
+    '  "positiveIds": ["从下方合法词条ID列表中选出2到3个正词条ID"],',
+    '  "negativeId": "从下方合法词条ID列表中选出1个负词条ID，没有则填 null",',
+    '  "rolls": 洗卡次数整数或 null,',
+    '  "rawLines": ["逐行抄录图片里看到的每条属性原文，如 +128.4% 多重射击"],',
+    '  "notes": "如有看不清或无法精确映射的词条，在此简短说明"',
+    '}',
+    '',
+    '注意：后坐力数值为正号（如 +75% 武器后坐力）对枪械来说是负面效果，属于 negativeId: "recoil"；负号（-武器后坐力）才是正面效果。',
+    '合法词条 ID 列表：',
+    statList,
+  ].join('\n');
+}
+
+function extractJsonBlock(text: string): string {
+  const trimmed = text.trim();
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenced) return fenced[1].trim();
+  const firstBrace = trimmed.indexOf('{');
+  const lastBrace = trimmed.lastIndexOf('}');
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    return trimmed.slice(firstBrace, lastBrace + 1);
+  }
+  return trimmed;
+}
+
+export function parseVisionRivenResponse(rawText: string): ParsedRivenVision {
+  let obj: Record<string, unknown>;
+  try {
+    const parsed: unknown = JSON.parse(extractJsonBlock(rawText));
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('返回结果不是 JSON 对象');
+    }
+    obj = parsed as Record<string, unknown>;
+  } catch (error) {
+    throw new Error('视觉模型返回的内容无法解析为紫卡结构，请重试或换一张更清晰的图。', {cause: error});
+  }
+
+  const weaponEnglish = typeof obj.weaponEnglish === 'string' ? obj.weaponEnglish.trim() : '';
+  const weaponZh = typeof obj.weaponZh === 'string' ? obj.weaponZh.trim() : '';
+  const weaponKind: RivenWeaponKind = obj.weaponKind === 'melee' ? 'melee' : 'gun';
+
+  const rawPos = Array.isArray(obj.positiveIds) ? obj.positiveIds : [];
+  const positiveIds: string[] = [];
+  for (const id of rawPos) {
+    if (typeof id === 'string' && VALID_STAT_IDS.has(id) && !positiveIds.includes(id)) {
+      positiveIds.push(id);
+      if (positiveIds.length >= 3) break;
+    }
+  }
+
+  let negativeId: string | null =
+    typeof obj.negativeId === 'string' && VALID_STAT_IDS.has(obj.negativeId) ? obj.negativeId : null;
+  if (negativeId && positiveIds.includes(negativeId)) {
+    negativeId = null;
+  }
+
+  const rolls =
+    typeof obj.rolls === 'number' && Number.isFinite(obj.rolls) && obj.rolls >= 0
+      ? Math.round(obj.rolls)
+      : null;
+
+  const rawLines = Array.isArray(obj.rawLines)
+    ? obj.rawLines.filter((l): l is string => typeof l === 'string' && l.trim().length > 0).slice(0, 8)
+    : [];
+
+  const notes = typeof obj.notes === 'string' ? obj.notes.trim() : '';
+
+  return {
+    weaponEnglish,
+    weaponZh,
+    weaponKind,
+    positiveIds,
+    negativeId,
+    rolls,
+    rawLines,
+    notes,
+  };
+}
+
+export async function callVisionRivenApi(
+  config: VisionConfig,
+  imageDataUrl: string,
+  options: {fetcher?: typeof fetch; timeoutMs?: number} = {},
+): Promise<ParsedRivenVision> {
+  const apiKey = config.apiKey.trim();
+  const baseUrl = config.baseUrl.trim().replace(/\/+$/, '');
+  const model = config.model.trim();
+  if (!apiKey) throw new Error('请先填写你的视觉模型 API Key（仅保存在本机浏览器）');
+  if (!isSafeApiEndpoint(baseUrl)) throw new Error('API 地址必须为 https:// 开头');
+  if (!model) throw new Error('请填写模型名称');
+
+  const dataMatch = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+  if (!dataMatch) throw new Error('图片格式无效，请重新选择或粘贴截图');
+  const mimeType = dataMatch[1];
+  const base64Data = dataMatch[2];
+
+  const fetcher = options.fetcher ?? globalThis.fetch;
+  const timeoutMs = options.timeoutMs ?? 25000;
+  const prompt = buildRivenVisionPrompt();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    if (config.provider === 'gemini') {
+      const url = `${baseUrl}/models/${encodeURIComponent(model)}:generateContent`;
+      const res = await fetcher(url, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                {text: prompt},
+                {inline_data: {mime_type: mimeType, data: base64Data}},
+              ],
+            },
+          ],
+          generationConfig: {temperature: 0.1},
+        }),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        throw new Error(`Gemini 识图请求失败（HTTP ${res.status}），请检查 API Key 或网络代理`);
+      }
+      const json = (await res.json()) as {
+        candidates?: Array<{content?: {parts?: Array<{text?: string}>}}>;
+      };
+      const text = json.candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('\n') ?? '';
+      if (!text.trim()) throw new Error('Gemini 未返回有效识别文字，请换更清晰的截图重试');
+      return parseVisionRivenResponse(text);
+    }
+
+    // OpenAI-compatible (Zhipu GLM-4V-Flash, SiliconFlow, Qwen-VL, etc.)
+    const url = `${baseUrl}/chat/completions`;
+    const res = await fetcher(url, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.1,
+        messages: [
+          {
+            role: 'user',
+            content: [
+              {type: 'text', text: prompt},
+              {type: 'image_url', image_url: {url: imageDataUrl}},
+            ],
+          },
+        ],
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      throw new Error(`视觉 API 请求失败（HTTP ${res.status}），请检查 API Key、模型名或端点跨域支持`);
+    }
+    const json = (await res.json()) as {
+      choices?: Array<{message?: {content?: string | Array<{text?: string}>}}>;
+    };
+    const rawContent = json.choices?.[0]?.message?.content;
+    const text =
+      typeof rawContent === 'string'
+        ? rawContent
+        : Array.isArray(rawContent)
+          ? rawContent.map(p => p.text ?? '').join('\n')
+          : '';
+    if (!text.trim()) throw new Error('视觉模型未返回有效内容，请重试');
+    return parseVisionRivenResponse(text);
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new Error('图片识别超时（25秒），请检查网络后重试。', {cause: error});
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}

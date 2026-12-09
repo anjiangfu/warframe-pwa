@@ -48,6 +48,30 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await page.route('https://www-static.warframe.com/repos/weeklyRivensPC.json', async route => {
     await route.fulfill({status: 200, contentType: 'text/plain', body: mockDeWeekly});
   });
+  await page.route('https://open.bigmodel.cn/api/paas/v4/chat/completions', async route => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                weaponEnglish: 'Dual Toxocyst',
+                weaponZh: '毒囊双枪',
+                weaponKind: 'gun',
+                positiveIds: ['multishot', 'crit_chance', 'crit_damage'],
+                negativeId: 'zoom',
+                rolls: 12,
+                rawLines: ['+112% 多重射击', '+145% 暴击几率', '+98% 暴击伤害', '-42% 变焦'],
+                notes: '清晰识别',
+              }),
+            },
+          },
+        ],
+      }),
+    });
+  });
 
   await page.goto('/#wiki');
   await page.getByTestId('live-wiki-input').fill('托里德');
@@ -72,6 +96,25 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await page.getByTestId('riven-neg-select').selectOption('damage');
   await expect(page.getByTestId('riven-grade')).toContainText('C');
   await expect(page.getByTestId('riven-neg-note')).toContainText('毁卡');
+
+  // Verify Arbi quick link and image upload auto-fill via vision API
+  await expect(page.getByTestId('riven-arbi-link')).toHaveAttribute('href', 'https://arbi.wfspeed.run/rivens/');
+  await page.getByTestId('riven-config-toggle').click();
+  await page.getByTestId('vision-apikey-input').fill('demo-zhipu-key');
+  await page.getByTestId('vision-save-config-btn').click();
+  const tinyPngBuffer = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+    'base64',
+  );
+  await page.getByTestId('riven-image-input').setInputFiles({
+    name: 'riven-card.png',
+    mimeType: 'image/png',
+    buffer: tinyPngBuffer,
+  });
+  await expect(page.getByTestId('riven-vision-result')).toContainText('毒囊双枪');
+  await expect(page.getByTestId('riven-vision-result')).toContainText('洗次 12');
+  await expect(page.getByTestId('riven-weapon-input')).toHaveValue('Dual Toxocyst');
+  await expect(page.getByTestId('riven-grade')).toContainText('S');
 
   // Verify Arsenal Cleanup / Weapon Keep tab
   await page.getByTestId('wiki-tab-keep').click();

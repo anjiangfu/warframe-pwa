@@ -7,6 +7,12 @@ import {
   parseWeeklyRivensText,
 } from '../domain/riven-evaluator';
 import {evaluateWeaponKeep,getKeepReferenceRows} from '../domain/weapon-keep';
+import {
+  VISION_PRESETS,
+  callVisionRivenApi,
+  isSafeApiEndpoint,
+  parseVisionRivenResponse,
+} from '../domain/riven-vision';
 import {openDatabase} from '../storage/db';
 import {fetchAndCacheRivenMarket,loadRivenMarketCache} from '../storage/riven-market-cache';
 
@@ -135,5 +141,110 @@ describe('Weapon keep/sell anti-regret evaluator', () => {
 
     expect(getKeepReferenceRows('断骨剑', 'ingredients').length).toBeGreaterThan(0);
     expect(getKeepReferenceRows('托里德', 'incarnons').length).toBeGreaterThan(0);
+  });
+});
+
+describe('Riven vision OCR parser & API adapter', () => {
+  it('parses fenced JSON, strips invalid/duplicate stat IDs, and validates endpoints', () => {
+    const raw = '```json\n{"weaponEnglish":"Dual Toxocyst","weaponZh":"毒囊双枪","weaponKind":"gun","positiveIds":["multishot","crit_damage","fake_stat","crit_chance"],"negativeId":"multishot","rolls":15,"rawLines":["+110% 多重射击"],"notes":"清晰"}\n```';
+    const parsed = parseVisionRivenResponse(raw);
+    expect(parsed.weaponEnglish).toBe('Dual Toxocyst');
+    expect(parsed.positiveIds).toEqual(['multishot', 'crit_damage', 'crit_chance']);
+    // Duplicate negative matching a positive is safely cleared
+    expect(parsed.negativeId).toBeNull();
+    expect(parsed.rolls).toBe(15);
+
+    expect(isSafeApiEndpoint('https://open.bigmodel.cn/api/paas/v4')).toBe(true);
+    expect(isSafeApiEndpoint('http://evil.example.com/v1')).toBe(false);
+    expect(isSafeApiEndpoint('javascript:alert(1)')).toBe(false);
+  });
+
+  it('calls Gemini and OpenAI-compatible endpoints with credentials: omit and parses responses', async () => {
+    const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+    let seenCreds: RequestCredentials | undefined;
+    let seenAuth = '';
+
+    const mockZhipu: typeof fetch = async (_url, init) => {
+      seenCreds = init?.credentials;
+      seenAuth = String((init?.headers as Record<string, string>)?.Authorization ?? '');
+      return new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  weaponEnglish: 'Burston',
+                  weaponZh: '伯斯顿',
+                  weaponKind: 'gun',
+                  positiveIds: ['multishot', 'crit_chance'],
+                  negativeId: 'zoom',
+                  rolls: 4,
+                  rawLines: ['+120% 多重射击', '-40% 变焦'],
+                }),
+              },
+            },
+          ],
+        }),
+        {status: 200},
+      );
+    };
+
+    const res1 = await callVisionRivenApi(
+      {
+        provider: 'zhipu',
+        apiKey: 'test-zhipu-key',
+        model: VISION_PRESETS.zhipu.defaultModel,
+        baseUrl: VISION_PRESETS.zhipu.defaultBaseUrl,
+      },
+      tinyPng,
+      {fetcher: mockZhipu},
+    );
+    expect(seenCreds).toBe('omit');
+    expect(seenAuth).toBe('Bearer test-zhipu-key');
+    expect(res1.weaponEnglish).toBe('Burston');
+    expect(res1.negativeId).toBe('zoom');
+
+    let seenGeminiHeader = '';
+    const mockGemini: typeof fetch = async (_url, init) => {
+      seenGeminiHeader = String((init?.headers as Record<string, string>)?.['x-goog-api-key'] ?? '');
+      return new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      weaponEnglish: 'Glaive',
+                      weaponZh: '战刃',
+                      weaponKind: 'melee',
+                      positiveIds: ['crit_chance', 'crit_damage'],
+                      negativeId: 'finisher',
+                      rolls: 0,
+                      rawLines: ['+200% 暴击几率'],
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        {status: 200},
+      );
+    };
+
+    const res2 = await callVisionRivenApi(
+      {
+        provider: 'gemini',
+        apiKey: 'test-gem-key',
+        model: VISION_PRESETS.gemini.defaultModel,
+        baseUrl: VISION_PRESETS.gemini.defaultBaseUrl,
+      },
+      tinyPng,
+      {fetcher: mockGemini},
+    );
+    expect(seenGeminiHeader).toBe('test-gem-key');
+    expect(res2.weaponKind).toBe('melee');
+    expect(res2.negativeId).toBe('finisher');
   });
 });

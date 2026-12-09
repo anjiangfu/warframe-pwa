@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {
   RIVEN_STATS,
   evaluateRivenRoll,
@@ -6,11 +6,23 @@ import {
   type RivenMarketSnapshot,
   type RivenWeaponKind,
 } from '../domain/riven-evaluator';
+import {
+  VISION_PRESETS,
+  callVisionRivenApi,
+  type ParsedRivenVision,
+  type VisionConfig,
+  type VisionProviderKind,
+} from '../domain/riven-vision';
 import type {PlannerDB} from '../storage/db';
 import {
   fetchAndCacheRivenMarket,
   loadRivenMarketCache,
 } from '../storage/riven-market-cache';
+import {
+  clearVisionConfig,
+  loadVisionConfig,
+  saveVisionConfig,
+} from '../storage/riven-vision-config';
 
 export interface RivenPrefill {
   weaponName: string;
@@ -25,6 +37,44 @@ interface Props {
   onLookupWeapon?: (query: string) => void;
 }
 
+const ARBI_RIVEN_URL = 'https://arbi.wfspeed.run/rivens/';
+
+async function compressImageFile(file: Blob, maxSide = 1024): Promise<string> {
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('图片读取失败'));
+    reader.readAsDataURL(file);
+  });
+
+  if (typeof Image === 'undefined' || typeof document === 'undefined') return dataUrl;
+
+  return new Promise<string>(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.84));
+      } catch {
+        resolve(dataUrl);
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
+
 export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props) {
   const [weaponName, setWeaponName] = useState(prefill?.weaponName ?? 'Torid');
   const [weaponKind, setWeaponKind] = useState<RivenWeaponKind>(prefill?.weaponKind ?? 'gun');
@@ -37,6 +87,15 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
   const [error, setError] = useState('');
   const [statusNote, setStatusNote] = useState('');
 
+  // Vision OCR state (mobile camera/album + desktop Ctrl+V paste)
+  const [visionConfig, setVisionConfig] = useState<VisionConfig>(() => loadVisionConfig());
+  const [showKeyConfig, setShowKeyConfig] = useState(false);
+  const [previewDataUrl, setPreviewDataUrl] = useState<string | null>(null);
+  const [visionLoading, setVisionLoading] = useState(false);
+  const [visionError, setVisionError] = useState('');
+  const [visionResult, setVisionResult] = useState<ParsedRivenVision | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     let active = true;
     void loadRivenMarketCache(db).then(saved => {
@@ -46,6 +105,71 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
       active = false;
     };
   }, [db]);
+
+  const runVisionRecognition = useCallback(
+    async (dataUrl: string, activeConfig: VisionConfig) => {
+      if (!activeConfig.apiKey.trim()) {
+        setShowKeyConfig(true);
+        setVisionError('已载入紫卡截图！请先在下方填写免费视觉模型 API Key（仅存本机），或点右上角免费去 Arbi 工作台识图。');
+        return;
+      }
+      if (!online) {
+        setVisionError('当前处于离线状态，无法调用在线视觉模型识图。');
+        return;
+      }
+      setVisionLoading(true);
+      setVisionError('');
+      try {
+        const parsed = await callVisionRivenApi(activeConfig, dataUrl);
+        setVisionResult(parsed);
+        if (parsed.weaponEnglish) setWeaponName(parsed.weaponEnglish);
+        else if (parsed.weaponZh) setWeaponName(parsed.weaponZh);
+        setWeaponKind(parsed.weaponKind);
+        if (parsed.positiveIds.length > 0) setPositiveIds(parsed.positiveIds);
+        setNegativeId(parsed.negativeId);
+      } catch (e) {
+        setVisionError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setVisionLoading(false);
+      }
+    },
+    [online],
+  );
+
+  const handleImageBlob = useCallback(
+    async (blob: Blob) => {
+      setVisionError('');
+      setVisionResult(null);
+      try {
+        const compressed = await compressImageFile(blob, 1024);
+        setPreviewDataUrl(compressed);
+        await runVisionRecognition(compressed, visionConfig);
+      } catch (e) {
+        setVisionError(e instanceof Error ? e.message : String(e));
+      }
+    },
+    [runVisionRecognition, visionConfig],
+  );
+
+  // Desktop fast flow: Win+Shift+S then Ctrl+V directly inside the Riven tab
+  useEffect(() => {
+    const onPaste = (event: ClipboardEvent) => {
+      const items = event.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            event.preventDefault();
+            void handleImageBlob(file);
+            return;
+          }
+        }
+      }
+    };
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, [handleImageBlob]);
 
   const availableStats = useMemo(
     () => RIVEN_STATS.filter(s => s.kind === 'both' || s.kind === weaponKind),
@@ -119,25 +243,251 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
     if (negativeId === id) setNegativeId(null);
   }
 
+  function switchVisionProvider(provider: VisionProviderKind) {
+    const preset = VISION_PRESETS[provider];
+    const next: VisionConfig = {
+      ...visionConfig,
+      provider,
+      model: preset.defaultModel,
+      baseUrl: preset.defaultBaseUrl,
+    };
+    setVisionConfig(next);
+  }
+
+  const activePreset = VISION_PRESETS[visionConfig.provider];
+
   return (
     <section className="panel riven-panel" aria-label="紫卡鉴别系统" data-testid="riven-panel">
       <div className="console-card-head">
         <div>
-          <p className="eyebrow">RIVEN EVALUATOR · DE 官方周成交行情 × 词条方向鉴别</p>
+          <p className="eyebrow">RIVEN EVALUATOR · 拍照/贴图识卡 × DE 官方行情 × 词条鉴别</p>
           <h3>紫卡鉴别系统</h3>
           <p className="microcopy">
-            结合 DE 官方 PC 每周真实成交统计（未洗/已洗区间）、词条核心度与无伤负判定，快速给出留/洗/出方向，并一键带词条跳 Warframe.Market 比价。不虚构精确一口价。
+            手机支持直接拍照/相册选图，电脑支持游戏内截图后直接按 Ctrl+V 粘贴识图；也可免 Key 直接跳转 Arbi 紫卡工作台精评。
           </p>
         </div>
-        <button
-          type="button"
-          className="primary"
-          disabled={loading || !online}
-          onClick={() => void syncMarket(true)}
-          data-testid="sync-riven-market-btn"
-        >
-          {loading ? '同步行情中…' : market ? '↻ 刷新 DE 官方紫卡行情' : '↻ 同步 DE 官方紫卡行情'}
-        </button>
+        <div className="wiki-detail-actions">
+          <a
+            className="riven-arbi-link"
+            href={ARBI_RIVEN_URL}
+            target="_blank"
+            rel="noreferrer"
+            data-testid="riven-arbi-link"
+          >
+            免 Key 精评（Arbi 紫卡工作台 ↗）
+          </a>
+          <button
+            type="button"
+            className="primary"
+            disabled={loading || !online}
+            onClick={() => void syncMarket(true)}
+            data-testid="sync-riven-market-btn"
+          >
+            {loading ? '同步行情中…' : market ? '↻ 刷新 DE 官方紫卡行情' : '↻ 同步 DE 官方紫卡行情'}
+          </button>
+        </div>
+      </div>
+
+      {/* 手机拍照 / 电脑 Ctrl+V 贴图识别区块 */}
+      <div
+        className="riven-vision-box"
+        onDragOver={e => e.preventDefault()}
+        onDrop={e => {
+          e.preventDefault();
+          const file = e.dataTransfer.files?.[0];
+          if (file && file.type.startsWith('image/')) void handleImageBlob(file);
+        }}
+        data-testid="riven-vision-box"
+      >
+        <div className="console-card-head">
+          <div>
+            <strong>📷 传图 / 拍照 / Ctrl+V 识别紫卡</strong>
+            <small className="riven-vision-sub">
+              {visionConfig.apiKey.trim()
+                ? `已配置本机 Key（${activePreset.label.split('（')[0]} · ${visionConfig.model}），电脑按 Ctrl+V 贴图即识`
+                : '配置免费视觉 Key 后支持手机直拍与电脑 Ctrl+V 贴图自动填词条（Key 仅存本机，不随备份导出）'}
+            </small>
+          </div>
+          <div className="wiki-detail-actions">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              hidden
+              data-testid="riven-image-input"
+              onChange={e => {
+                const file = e.target.files?.[0];
+                if (file) void handleImageBlob(file);
+                e.target.value = '';
+              }}
+            />
+            <button
+              type="button"
+              className="primary"
+              disabled={visionLoading}
+              onClick={() => fileInputRef.current?.click()}
+              data-testid="riven-upload-btn"
+            >
+              {visionLoading ? '正在识图解析…' : '📷 拍照 / 选图识别'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowKeyConfig(v => !v)}
+              data-testid="riven-config-toggle"
+            >
+              {showKeyConfig ? '收起识图设置' : visionConfig.apiKey.trim() ? '⚙ 识图设置' : '⚙ 填免费 API Key'}
+            </button>
+          </div>
+        </div>
+
+        {showKeyConfig && (
+          <div className="riven-key-panel" data-testid="riven-key-panel">
+            <div className="riven-form-grid">
+              <label>
+                视觉模型服务商
+                <select
+                  aria-label="视觉模型服务商"
+                  value={visionConfig.provider}
+                  onChange={e => switchVisionProvider(e.target.value as VisionProviderKind)}
+                  data-testid="vision-provider-select"
+                >
+                  {Object.values(VISION_PRESETS).map(p => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                API Key（仅保存在当前设备 localStorage）
+                <input
+                  type="password"
+                  autoComplete="off"
+                  value={visionConfig.apiKey}
+                  placeholder="粘贴你的免费 API Key"
+                  onChange={e => setVisionConfig({...visionConfig, apiKey: e.target.value})}
+                  data-testid="vision-apikey-input"
+                />
+              </label>
+
+              <label>
+                模型名称
+                <input
+                  type="text"
+                  value={visionConfig.model}
+                  onChange={e => setVisionConfig({...visionConfig, model: e.target.value})}
+                  data-testid="vision-model-input"
+                />
+              </label>
+            </div>
+
+            {visionConfig.provider === 'openai-compatible' && (
+              <label>
+                接口 Base URL（需支持 HTTPS）
+                <input
+                  type="url"
+                  value={visionConfig.baseUrl}
+                  onChange={e => setVisionConfig({...visionConfig, baseUrl: e.target.value})}
+                />
+              </label>
+            )}
+
+            <p className="microcopy">
+              {activePreset.note}{' '}
+              <a href={activePreset.keyUrl} target="_blank" rel="noreferrer">
+                前往获取免费 Key ↗
+              </a>
+              。安全提示：Key 仅保存在此设备，不会上传到 GitHub，也不会包含在档案备份文件中。
+            </p>
+
+            <div className="wiki-detail-actions">
+              <button
+                type="button"
+                className="primary"
+                data-testid="vision-save-config-btn"
+                onClick={() => {
+                  saveVisionConfig(visionConfig);
+                  setShowKeyConfig(false);
+                  setVisionError('');
+                  if (previewDataUrl && visionConfig.apiKey.trim()) {
+                    void runVisionRecognition(previewDataUrl, visionConfig);
+                  }
+                }}
+              >
+                保存设置{previewDataUrl && visionConfig.apiKey.trim() ? '并立即识别' : ''}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setVisionConfig(clearVisionConfig());
+                  setVisionError('');
+                }}
+              >
+                清除本机 Key
+              </button>
+            </div>
+          </div>
+        )}
+
+        {visionError && (
+          <p className="warning" role="alert" data-testid="riven-vision-error">
+            {visionError}
+          </p>
+        )}
+
+        {(previewDataUrl || visionResult) && (
+          <div className="riven-vision-preview" data-testid="riven-vision-result">
+            {previewDataUrl && (
+              <img src={previewDataUrl} alt="已上传的紫卡截图预览" className="riven-thumb" />
+            )}
+            <div className="riven-vision-meta">
+              {visionResult ? (
+                <>
+                  <strong>
+                    已自动填入：{visionResult.weaponZh || visionResult.weaponEnglish || '未识别武器名'}
+                    {visionResult.weaponEnglish && visionResult.weaponZh && visionResult.weaponZh !== visionResult.weaponEnglish
+                      ? `（${visionResult.weaponEnglish}）`
+                      : ''}
+                    {visionResult.rolls !== null ? ` · 洗次 ${visionResult.rolls}` : ''}
+                  </strong>
+                  {visionResult.rawLines.length > 0 && (
+                    <ul>
+                      {visionResult.rawLines.map((line, i) => (
+                        <li key={i}>{line}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {visionResult.notes && <small>模型提示：{visionResult.notes}</small>}
+                  <small>请核对下方自动勾选的词条，如有偏差可直接点选微调。</small>
+                </>
+              ) : (
+                <small>{visionLoading ? '正在识别图片中的紫卡武器与词条…' : '已载入图片，填写 Key 后即可识别。'}</small>
+              )}
+              <div className="wiki-detail-actions">
+                {previewDataUrl && (
+                  <button
+                    type="button"
+                    disabled={visionLoading}
+                    onClick={() => void runVisionRecognition(previewDataUrl, visionConfig)}
+                  >
+                    重新识别
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPreviewDataUrl(null);
+                    setVisionResult(null);
+                    setVisionError('');
+                  }}
+                >
+                  清除图片
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {statusNote && <p className="microcopy" data-testid="riven-market-status">{statusNote}</p>}

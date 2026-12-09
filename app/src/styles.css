@@ -300,4 +300,18 @@
 .keep-badge.verdict-sellable-after-max{border-color:#4fa989;color:#a5f5d5;background:#14362e}
 .keep-headline{margin:0;font-size:13px;color:#e4f3fc}
 @media(max-width:900px){.riven-form-grid{grid-template-columns:1fr}}
-@media(max-width:700px){.riven-result-card,.keep-verdict-card,.riven-panel,.weapon-keep-panel{padding:14px}.riven-wm-link{width:100%;justify-content:center}}
+@media(max-width:700px){.riven-result-card,.keep-verdict-card,.riven-panel,.weapon-keep-panel{padding:14px}.riven-wm-link,.riven-arbi-link{width:100%;justify-content:center}}
+
+/* Riven image upload / paste vision box */
+.riven-arbi-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:7px;border:1px solid #3c657c;background:#102536;color:var(--cyan);font-size:12px;text-decoration:none}
+.riven-arbi-link:hover{border-color:var(--cyan);background:#173347}
+.riven-vision-box{background:#091726;border:1px dashed #3d637b;border-radius:10px;padding:14px;display:grid;gap:12px}
+.riven-vision-sub{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.6}
+.riven-key-panel{background:#0d1e31;border:1px solid #2b475e;border-radius:8px;padding:14px;display:grid;gap:10px}
+.riven-key-panel a{color:var(--cyan)}
+.riven-vision-preview{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;background:#0c1c2e;border:1px solid #274258;border-radius:8px;padding:12px}
+.riven-thumb{width:110px;max-height:160px;object-fit:contain;border-radius:6px;border:1px solid #35546c;background:#07111c;flex-shrink:0}
+.riven-vision-meta{flex:1 1 200px;min-width:0;display:grid;gap:6px;font-size:12px;color:#c3d8e8;line-height:1.6;overflow-wrap:anywhere}
+.riven-vision-meta strong{color:#e8f6ff;font-size:13px}
+.riven-vision-meta ul{margin:0;padding-left:18px}
+.riven-vision-meta small{color:var(--muted)}
