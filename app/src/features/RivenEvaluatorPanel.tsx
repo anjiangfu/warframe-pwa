@@ -158,6 +158,26 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
     setNegativeId(prev => (prev && allowed.has(prev) ? prev : null));
   }, []);
 
+  const applyWeaponChange = useCallback(
+    (nextName: string, nextCategory?: RivenCategory) => {
+      const prevBase = (findRivenWeapon(weaponName)?.baseEn ?? weaponName).trim().toLowerCase();
+      const nextHit = findRivenWeapon(nextName);
+      const nextBase = (nextHit?.baseEn ?? nextName).trim().toLowerCase();
+      setWeaponName(nextName);
+      if (nextBase && prevBase && nextBase !== prevBase) {
+        // Clear previous weapon's exact omegaAttenuation / star disposition so it never leaks onto another weapon
+        setOmegaInput('');
+        setDisposition(null);
+      }
+      if (nextCategory) {
+        switchCategory(nextCategory);
+      } else if (nextHit && nextHit.score >= 950) {
+        switchCategory(nextHit.type);
+      }
+    },
+    [weaponName, switchCategory],
+  );
+
   const runVisionRecognition = useCallback(
     async (dataUrl: string, activeConfig: VisionConfig) => {
       if (!activeConfig.apiKey.trim()) {
@@ -174,12 +194,13 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
       try {
         const parsed = await callVisionRivenApi(activeConfig, dataUrl);
         setVisionResult(parsed);
-        if (parsed.weaponEnglish) setWeaponName(parsed.weaponEnglish);
-        else if (parsed.weaponZh) setWeaponName(parsed.weaponZh);
-        if (parsed.rivenCategory) {
-          switchCategory(parsed.rivenCategory);
+        const recognizedName = parsed.weaponEnglish || parsed.weaponZh;
+        const targetCategory =
+          parsed.rivenCategory ?? (parsed.weaponKind === 'melee' ? 'melee' : 'rifle');
+        if (recognizedName) {
+          applyWeaponChange(recognizedName, targetCategory);
         } else {
-          switchCategory(parsed.weaponKind === 'melee' ? 'melee' : 'rifle');
+          switchCategory(targetCategory);
         }
         if (parsed.rank !== null) setRivenRank(parsed.rank);
         if (parsed.positiveIds.length > 0) setPositiveIds(parsed.positiveIds);
@@ -199,7 +220,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
         setVisionLoading(false);
       }
     },
-    [online, switchCategory],
+    [online, applyWeaponChange, switchCategory],
   );
 
   const handleImageBlob = useCallback(
@@ -277,7 +298,8 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
   );
 
   const statRangeRows = useMemo<ObservedStatRollEvaluation[]>(() => {
-    const buffs = Math.max(2, Math.min(3, positiveIds.length || 2));
+    if (positiveIds.length < 2) return [];
+    const buffs = Math.min(3, positiveIds.length);
     const curses = negativeId ? 1 : 0;
     const rows: ObservedStatRollEvaluation[] = [];
     for (const id of positiveIds) {
@@ -628,14 +650,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
             type="text"
             value={weaponName}
             placeholder="例如：托里德 / Torid、毒囊双枪 / Dual Toxocyst、战刃 / Glaive"
-            onChange={e => {
-              const nextVal = e.target.value;
-              setWeaponName(nextVal);
-              const hit = findRivenWeapon(nextVal);
-              if (hit && hit.score >= 950) {
-                switchCategory(hit.type);
-              }
-            }}
+            onChange={e => applyWeaponChange(e.target.value)}
             data-testid="riven-weapon-input"
           />
         </label>
@@ -723,10 +738,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
               <button
                 key={`${w.en}:${w.type}`}
                 type="button"
-                onClick={() => {
-                  setWeaponName(w.baseEn);
-                  switchCategory(w.type);
-                }}
+                onClick={() => applyWeaponChange(w.baseEn, w.type)}
               >
                 {w.zh}（{w.en} · {RIVEN_CATEGORY_LABELS[w.type].split('（')[0]}
                 {med ? ` · 中位 ${med}p` : ''}）

@@ -346,6 +346,41 @@ describe('Official bilingual weapon dictionary & Riven theoretical stat ranges',
     expect(oor.inRange).toBe(false);
     expect(oor.qualityGrade).toBe('OOR');
 
+    // Explicit wrong sign must be rejected instead of silently flipped
+    const wrongSignPos = evaluateObservedStatRoll('multishot', -100, {
+      category: 'rifle',
+      rank: 8,
+      buffs: 3,
+      curses: 1,
+      disposition: 1.2,
+      negative: false,
+    });
+    expect(wrongSignPos.inRange).toBe(false);
+    expect(wrongSignPos.qualityGrade).toBe('OOR');
+
+    const wrongSignNegRecoil = evaluateObservedStatRoll('recoil', -75, {
+      category: 'rifle',
+      rank: 8,
+      buffs: 3,
+      curses: 1,
+      disposition: 1.2,
+      negative: true,
+    });
+    expect(wrongSignNegRecoil.inRange).toBe(false);
+    expect(wrongSignNegRecoil.qualityGrade).toBe('OOR');
+
+    // Tight display bound rejects values outside [91.1%, 111.4%]
+    const slightlyOver = evaluateObservedStatRoll('multishot', 112.5, {
+      category: 'rifle',
+      rank: 8,
+      buffs: 3,
+      curses: 1,
+      disposition: 1.2,
+      negative: false,
+    });
+    expect(slightlyOver.inRange).toBe(false);
+    expect(slightlyOver.qualityGrade).toBe('OOR');
+
     // Recoil sign: negative curse has positive +recoil%
     const recoilNeg = computeRivenStatRange('recoil', {
       category: 'rifle',

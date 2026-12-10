@@ -371,11 +371,17 @@ export function evaluateObservedStatRoll(
   }
 
   const meta = STAT_VALUE_META[statId] ?? {kind: 'percent', decimals: 1, canBeNegative: true};
-  // Convert user/OCR display number back to raw scale, tolerating omitted negative signs on curses
+  const rawStr = typeof observedInput === 'string' ? observedInput.trim() : '';
+  const hasExplicitSign =
+    typeof observedInput === 'number'
+      ? observedInput < 0
+      : /^[+-]/.test(rawStr);
+
+  // Convert user/OCR display number back to raw scale
   let observedRaw: number;
   if (meta.kind === 'multiplier') {
-    // Handle both "x1.45" / "1.45" and percentage style "+45%" or "-18%"
-    if (Math.abs(parsed) > 2.5) {
+    // Handle both "x1.45" / "1.45" and explicit percentage style "+45%" or "-18%"
+    if (Math.abs(parsed) > 2.5 || /[%％]/.test(rawStr)) {
       observedRaw = parsed / 100;
     } else {
       observedRaw = parsed - 1;
@@ -386,14 +392,29 @@ export function evaluateObservedStatRoll(
     observedRaw = parsed;
   }
 
-  // If user typed magnitude without sign (e.g. "42" for -42% zoom), align sign with expected avgRaw
+  // Reject explicit wrong signs (e.g. -110% on positive stat or -75% on negative recoil),
+  // while still letting mobile users type unsigned magnitudes like "42" for -42% zoom.
   if (range.avgRaw !== 0 && Math.sign(observedRaw) !== Math.sign(range.avgRaw)) {
+    if (meta.kind === 'multiplier' || hasExplicitSign || (meta.kind === 'recoil' && opts.negative)) {
+      return {
+        ...range,
+        observedDisplay: parsed,
+        rollFactor: null,
+        qualityPercent: null,
+        qualityGrade: 'OOR',
+        qualityLabel: '正负号方向与该词条相反，请核对',
+        inRange: false,
+      };
+    }
     observedRaw = Math.abs(observedRaw) * Math.sign(range.avgRaw);
   }
 
   const rollFactor = range.avgRaw !== 0 ? observedRaw / range.avgRaw : 0;
-  const tolerance = meta.kind === 'meters' ? 0.05 : 0.025;
-  const inRange = rollFactor >= 0.9 - tolerance && rollFactor <= 1.1 + tolerance;
+  const observedDisplayVal = rawToDisplayNumber(statId, observedRaw);
+  const roundingStep = 10 ** -meta.decimals;
+  const minBound = Math.min(range.minDisplay, range.maxDisplay) - roundingStep;
+  const maxBound = Math.max(range.minDisplay, range.maxDisplay) + roundingStep;
+  const inRange = observedDisplayVal >= minBound && observedDisplayVal <= maxBound;
 
   const normalized = Math.min(1, Math.max(0, (rollFactor - 0.9) / 0.2));
   const qualityPercent = Math.round((opts.negative ? 1 - normalized : normalized) * 100);
@@ -424,7 +445,7 @@ export function evaluateObservedStatRoll(
     ...range,
     observedDisplay: parsed,
     rollFactor: Number(rollFactor.toFixed(3)),
-    qualityPercent,
+    qualityPercent: inRange ? qualityPercent : null,
     qualityGrade,
     qualityLabel,
     inRange,

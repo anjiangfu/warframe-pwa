@@ -64,11 +64,11 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
                     weaponKind: 'gun',
                     rank: 8,
                     positiveIds: ['multishot', 'crit_chance', 'crit_damage'],
-                    positiveValues: {multishot: 150.2, crit_chance: 185.0, crit_damage: 108.5},
+                    positiveValues: {multishot: 138.0, crit_chance: 170.0, crit_damage: 102.0},
                     negativeId: 'zoom',
-                    negativeValue: -68.5,
+                    negativeValue: -70.0,
                     rolls: 12,
-                    rawLines: ['+150.2% 多重射击', '+185.0% 暴击几率', '+108.5% 暴击伤害', '-68.5% 变焦'],
+                    rawLines: ['+138.0% 多重射击', '+170.0% 暴击几率', '+102.0% 暴击伤害', '-70.0% 变焦'],
                     notes: '清晰识别 WF助手截图',
                   }),
                 },
@@ -123,8 +123,9 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('riven-vision-result')).toContainText('毒囊双枪');
   await expect(page.getByTestId('riven-vision-result')).toContainText('洗次 12');
   await expect(page.getByTestId('riven-weapon-input')).toHaveValue('Dual Toxocyst');
+  await expect(page.getByTestId('riven-omega-input')).toHaveValue('');
   await expect(page.getByTestId('riven-category-select')).toHaveValue('pistol');
-  await expect(page.getByTestId('riven-val:multishot')).toHaveValue('150.2');
+  await expect(page.getByTestId('riven-val:multishot')).toHaveValue('138');
   await expect(page.getByTestId('riven-roll-summary')).toBeVisible();
   await expect(page.getByTestId('riven-grade')).toContainText('S');
 
