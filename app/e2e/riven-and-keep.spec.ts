@@ -62,10 +62,13 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
                     weaponEnglish: 'Dual Toxocyst',
                     weaponZh: '毒囊双枪',
                     weaponKind: 'gun',
+                    rank: 8,
                     positiveIds: ['multishot', 'crit_chance', 'crit_damage'],
+                    positiveValues: {multishot: 150.2, crit_chance: 185.0, crit_damage: 108.5},
                     negativeId: 'zoom',
+                    negativeValue: -68.5,
                     rolls: 12,
-                    rawLines: ['+112% 多重射击', '+145% 暴击几率', '+98% 暴击伤害', '-42% 变焦'],
+                    rawLines: ['+150.2% 多重射击', '+185.0% 暴击几率', '+108.5% 暴击伤害', '-68.5% 变焦'],
                     notes: '清晰识别 WF助手截图',
                   }),
                 },
@@ -85,10 +88,12 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('wiki-weapon-keep-card')).toContainText('有灵化之源');
   await expect(page.getByTestId('live-wiki-detail')).toContainText('4/5 星');
 
-  // Jump straight to Riven evaluator with Torid prefilled
+  // Jump straight to Riven evaluator with Torid prefilled (including exact omegaAttenuation 1.25)
   await page.getByTestId('wiki-open-riven-btn').click();
   await expect(page.getByTestId('riven-panel')).toBeVisible();
   await expect(page.getByTestId('riven-weapon-input')).toHaveValue('Torid');
+  await expect(page.getByTestId('riven-omega-input')).toHaveValue('1.25');
+  await expect(page.getByTestId('riven-ranges-box')).toBeVisible();
   await expect(page.getByTestId('riven-grade')).toContainText('S');
 
   // Sync DE official weekly market prices
@@ -118,6 +123,9 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('riven-vision-result')).toContainText('毒囊双枪');
   await expect(page.getByTestId('riven-vision-result')).toContainText('洗次 12');
   await expect(page.getByTestId('riven-weapon-input')).toHaveValue('Dual Toxocyst');
+  await expect(page.getByTestId('riven-category-select')).toHaveValue('pistol');
+  await expect(page.getByTestId('riven-val:multishot')).toHaveValue('150.2');
+  await expect(page.getByTestId('riven-roll-summary')).toBeVisible();
   await expect(page.getByTestId('riven-grade')).toContainText('S');
 
   // Verify Arsenal Cleanup / Weapon Keep tab

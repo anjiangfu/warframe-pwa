@@ -1,4 +1,6 @@
 import {RIVEN_STATS,type RivenWeaponKind} from './riven-evaluator';
+import {parseObservedNumber} from './riven-ranges';
+import {findRivenWeapon,rivenCategoryToKind,type RivenCategory} from './riven-weapons';
 
 export type VisionProviderKind = 'siliconflow' | 'gemini' | 'openai-compatible';
 
@@ -49,8 +51,12 @@ export interface ParsedRivenVision {
   weaponEnglish: string;
   weaponZh: string;
   weaponKind: RivenWeaponKind;
+  rivenCategory: RivenCategory | null;
   positiveIds: string[];
+  positiveValues: Record<string, number>;
   negativeId: string | null;
+  negativeValue: number | null;
+  rank: number | null;
   rolls: number | null;
   rawLines: string[];
   notes: string;
@@ -74,8 +80,11 @@ export function buildRivenVisionPrompt(): string {
     '  "weaponEnglish": "武器英文基础名，如 Torid / Burston / Dual Toxocyst / Glaive（请将中文武器名准确翻译为英文基础名，不含 Prime/Kuva/Tenet/Wraith/Vandal 或紫卡后缀词缀）",',
     '  "weaponZh": "武器中文名（不含紫卡后缀词缀）",',
     '  "weaponKind": "gun 或 melee",',
+    '  "rank": 0到8的紫卡等级整数或 null（满级为 8，看不清填 null）,',
     '  "positiveIds": ["从下方合法词条ID列表中选出2到3个正词条ID"],',
+    '  "positiveValues": {"词条ID": 实测数字（如百分比 +112.4% 填 112.4，阵营倍率 x1.45 填 1.45，米/秒直接填数字）},',
     '  "negativeId": "从下方合法词条ID列表中选出1个负词条ID，没有则填 null",',
+    '  "negativeValue": 负词条实测数字或 null（如 -42.1% 填 -42.1，+75% 后坐力填 75，阵营 x0.82 填 0.82）,',
     '  "rolls": 洗卡次数整数或 null,',
     '  "rawLines": ["逐行抄录图片里看到的每条属性原文，如 +128.4% 多重射击"],',
     '  "notes": "如有看不清或无法精确映射的词条，在此简短说明"',
@@ -113,9 +122,23 @@ export function parseVisionRivenResponse(rawText: string): ParsedRivenVision {
     throw new Error('视觉模型返回的内容无法解析为紫卡结构，请重试或换一张更清晰的图。', {cause: error});
   }
 
-  const weaponEnglish = typeof obj.weaponEnglish === 'string' ? obj.weaponEnglish.trim() : '';
-  const weaponZh = typeof obj.weaponZh === 'string' ? obj.weaponZh.trim() : '';
-  const weaponKind: RivenWeaponKind = obj.weaponKind === 'melee' ? 'melee' : 'gun';
+  let weaponEnglish = typeof obj.weaponEnglish === 'string' ? obj.weaponEnglish.trim() : '';
+  let weaponZh = typeof obj.weaponZh === 'string' ? obj.weaponZh.trim() : '';
+  const dictMatch = findRivenWeapon(weaponZh) ?? findRivenWeapon(weaponEnglish);
+  if (dictMatch) {
+    if (!weaponEnglish) weaponEnglish = dictMatch.baseEn || dictMatch.en;
+    if (!weaponZh) weaponZh = dictMatch.zh;
+  }
+
+  const rivenCategory: RivenCategory | null = dictMatch ? dictMatch.type : null;
+  const weaponKind: RivenWeaponKind =
+    obj.weaponKind === 'melee'
+      ? 'melee'
+      : obj.weaponKind === 'gun'
+        ? 'gun'
+        : rivenCategory
+          ? rivenCategoryToKind(rivenCategory)
+          : 'gun';
 
   const rawPos = Array.isArray(obj.positiveIds) ? obj.positiveIds : [];
   const positiveIds: string[] = [];
@@ -126,11 +149,30 @@ export function parseVisionRivenResponse(rawText: string): ParsedRivenVision {
     }
   }
 
+  const positiveValues: Record<string, number> = {};
+  if (obj.positiveValues && typeof obj.positiveValues === 'object' && !Array.isArray(obj.positiveValues)) {
+    for (const [k, v] of Object.entries(obj.positiveValues as Record<string, unknown>)) {
+      if (!positiveIds.includes(k)) continue;
+      const parsedNum = parseObservedNumber(typeof v === 'number' || typeof v === 'string' ? v : null);
+      if (parsedNum !== null) positiveValues[k] = parsedNum;
+    }
+  }
+
   let negativeId: string | null =
     typeof obj.negativeId === 'string' && VALID_STAT_IDS.has(obj.negativeId) ? obj.negativeId : null;
   if (negativeId && positiveIds.includes(negativeId)) {
     negativeId = null;
   }
+
+  const negativeValue =
+    negativeId !== null
+      ? parseObservedNumber(typeof obj.negativeValue === 'number' || typeof obj.negativeValue === 'string' ? obj.negativeValue : null)
+      : null;
+
+  const rank =
+    typeof obj.rank === 'number' && Number.isFinite(obj.rank) && obj.rank >= 0 && obj.rank <= 8
+      ? Math.round(obj.rank)
+      : null;
 
   const rolls =
     typeof obj.rolls === 'number' && Number.isFinite(obj.rolls) && obj.rolls >= 0
@@ -147,8 +189,12 @@ export function parseVisionRivenResponse(rawText: string): ParsedRivenVision {
     weaponEnglish,
     weaponZh,
     weaponKind,
+    rivenCategory,
     positiveIds,
+    positiveValues,
     negativeId,
+    negativeValue,
+    rank,
     rolls,
     rawLines,
     notes,

@@ -1,3 +1,4 @@
+import {resolveChineseWeaponToEnglish} from '../domain/riven-weapons';
 import type {PlannerDB} from './db';
 import {
   LIVE_WIKI_CACHE_TTL_MS,
@@ -112,8 +113,12 @@ export async function searchLiveItems(
 
     if (items.length === 0) {
       const fallbackLang: 'zh' | 'en' = primaryLang === 'zh' ? 'en' : 'zh';
+      const mappedEn = preferZh ? resolveChineseWeaponToEnglish(query) : null;
+      const fallbackEncoded = mappedEn && fallbackLang === 'en' ? encodeURIComponent(mappedEn) : encoded;
       const fallbackUrl =
-        fallbackLang === 'zh' ? `${WFCD_ITEMS_BASE}${encoded}?language=zh` : `${WFCD_ITEMS_BASE}${encoded}`;
+        fallbackLang === 'zh'
+          ? `${WFCD_ITEMS_BASE}${fallbackEncoded}?language=zh`
+          : `${WFCD_ITEMS_BASE}${fallbackEncoded}`;
       const fallbackItems = parseLiveItemsPayload(await fetchJson(fallbackUrl, fetcher, timeoutMs));
       if (fallbackItems.length > 0) {
         items = fallbackItems;

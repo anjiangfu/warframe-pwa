@@ -8,6 +8,7 @@ import {
   type LiveSearchResult,
   type LiveWikiItem,
 } from '../domain/live-wiki';
+import {findRivenWeapon} from '../domain/riven-weapons';
 import {evaluateWeaponKeep} from '../domain/weapon-keep';
 import type {PlannerDB} from '../storage/db';
 import {
@@ -416,6 +417,17 @@ export function LiveWikiPage({
                             type="button"
                             data-testid="wiki-open-riven-btn"
                             onClick={() => {
+                              const dictHit =
+                                findRivenWeapon(selectedItem.englishName ?? '') ??
+                                findRivenWeapon(selectedItem.name);
+                              const fallbackCat =
+                                selectedItem.category === 'Melee' || selectedItem.category === 'Arch-Melee'
+                                  ? 'melee'
+                                  : selectedItem.category === 'Secondary'
+                                    ? 'pistol'
+                                    : selectedItem.category === 'Arch-Gun'
+                                      ? 'archgun'
+                                      : 'rifle';
                               setRivenPrefill({
                                 weaponName: selectedItem.englishName ?? selectedItem.name,
                                 weaponKind:
@@ -423,7 +435,9 @@ export function LiveWikiPage({
                                   selectedItem.category === 'Arch-Melee'
                                     ? 'melee'
                                     : 'gun',
+                                rivenCategory: dictHit?.type ?? fallbackCat,
                                 disposition: selectedItem.disposition,
+                                omegaAttenuation: selectedItem.omegaAttenuation,
                               });
                               setTab('riven');
                             }}

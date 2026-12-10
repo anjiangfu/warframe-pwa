@@ -6,6 +6,11 @@ import {
   findRivenMarketByWeapon,
   parseWeeklyRivensText,
 } from '../domain/riven-evaluator';
+import {
+  computeRivenStatRange,
+  evaluateObservedStatRoll,
+  resolveDispositionMultiplier,
+} from '../domain/riven-ranges';
 import {evaluateWeaponKeep,getKeepReferenceRows} from '../domain/weapon-keep';
 import {
   VISION_PRESETS,
@@ -13,6 +18,11 @@ import {
   isSafeApiEndpoint,
   parseVisionRivenResponse,
 } from '../domain/riven-vision';
+import {
+  findRivenWeapon,
+  resolveChineseWeaponToEnglish,
+  searchRivenWeapons,
+} from '../domain/riven-weapons';
 import {openDatabase} from '../storage/db';
 import {fetchAndCacheRivenMarket,loadRivenMarketCache} from '../storage/riven-market-cache';
 
@@ -246,5 +256,109 @@ describe('Riven vision OCR parser & API adapter', () => {
     expect(seenGeminiHeader).toBe('test-gem-key');
     expect(res2.weaponKind).toBe('melee');
     expect(res2.negativeId).toBe('finisher');
+  });
+
+  it('extracts observed stat values, rank, and auto-resolves Chinese weapon names via official dictionary', () => {
+    const parsed = parseVisionRivenResponse(
+      JSON.stringify({
+        weaponEnglish: '',
+        weaponZh: '毒囊双枪',
+        weaponKind: 'gun',
+        rank: 8,
+        positiveIds: ['multishot', 'crit_chance'],
+        positiveValues: {multishot: 155.2, crit_chance: 192.4},
+        negativeId: 'zoom',
+        negativeValue: -48.5,
+        rolls: 7,
+        rawLines: ['+155.2% 多重射击', '+192.4% 暴击几率', '-48.5% 变焦'],
+      }),
+    );
+    expect(parsed.weaponEnglish).toBe('Dual Toxocyst');
+    expect(parsed.rivenCategory).toBe('pistol');
+    expect(parsed.rank).toBe(8);
+    expect(parsed.positiveValues).toEqual({multishot: 155.2, crit_chance: 192.4});
+    expect(parsed.negativeValue).toBe(-48.5);
+  });
+});
+
+describe('Official bilingual weapon dictionary & Riven theoretical stat ranges', () => {
+  it('resolves Chinese and English weapons accurately and bridges DE market / WM URLs', () => {
+    const torid = findRivenWeapon('托里德');
+    expect(torid?.en).toBe('Torid');
+    expect(torid?.type).toBe('rifle');
+
+    const boarHits = searchRivenWeapons('野猪');
+    expect(boarHits.some(w => w.en === 'Boar' && w.type === 'shotgun')).toBe(true);
+    expect(resolveChineseWeaponToEnglish('螺钉步枪')).toBe('Boltor');
+
+    const wmUrl = buildWarframeMarketRivenUrl('毒囊双枪', ['multishot', 'crit_damage'], 'zoom');
+    expect(wmUrl).toContain('weapon_url_name=dual_toxocyst');
+  });
+
+  it('computes exact official stat ranges and evaluates positive/negative/recoil roll quality', () => {
+    // Rifle, rank 8 (level 9), 3+1, disposition 1.20x:
+    // Multishot base 0.01 -> avg = 0.01 * (1.5 * 1.2 * 10) * 1.25 * 0.5 * 9 = 1.0125 (+101.25%), range [91.1%, 111.4%]
+    const range = computeRivenStatRange('multishot', {
+      category: 'rifle',
+      rank: 8,
+      buffs: 3,
+      curses: 1,
+      disposition: 1.2,
+      negative: false,
+    });
+    expect(range.supported).toBe(true);
+    expect(range.minDisplay).toBeCloseTo(91.125, 1);
+    expect(range.maxDisplay).toBeCloseTo(111.375, 1);
+
+    const highRoll = evaluateObservedStatRoll('multishot', 110.5, {
+      category: 'rifle',
+      rank: 8,
+      buffs: 3,
+      curses: 1,
+      disposition: 1.2,
+      negative: false,
+    });
+    expect(highRoll.inRange).toBe(true);
+    expect(highRoll.qualityGrade).toBe('S+');
+    expect(highRoll.qualityPercent).toBeGreaterThanOrEqual(90);
+
+    // Negative zoom: smaller penalty magnitude = higher quality!
+    const mildNeg = evaluateObservedStatRoll('zoom', -49.0, {
+      category: 'rifle',
+      rank: 8,
+      buffs: 3,
+      curses: 1,
+      disposition: 1.2,
+      negative: true,
+    });
+    expect(mildNeg.inRange).toBe(true);
+    expect(mildNeg.qualityPercent).toBeGreaterThanOrEqual(80);
+
+    // Out-of-range detection when value cannot fit disposition
+    const oor = evaluateObservedStatRoll('multishot', 250, {
+      category: 'rifle',
+      rank: 8,
+      buffs: 3,
+      curses: 1,
+      disposition: 1.2,
+      negative: false,
+    });
+    expect(oor.inRange).toBe(false);
+    expect(oor.qualityGrade).toBe('OOR');
+
+    // Recoil sign: negative curse has positive +recoil%
+    const recoilNeg = computeRivenStatRange('recoil', {
+      category: 'rifle',
+      rank: 8,
+      buffs: 3,
+      curses: 1,
+      disposition: 1.2,
+      negative: true,
+    });
+    expect(recoilNeg.avgDisplay).toBeGreaterThan(0);
+
+    // Exact omegaAttenuation vs star estimate labeling
+    expect(resolveDispositionMultiplier(1.25, 4).isEstimated).toBe(false);
+    expect(resolveDispositionMultiplier(null, 4).isEstimated).toBe(true);
   });
 });

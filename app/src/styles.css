@@ -315,3 +315,27 @@
 .riven-vision-meta strong{color:#e8f6ff;font-size:13px}
 .riven-vision-meta ul{margin:0;padding-left:18px}
 .riven-vision-meta small{color:var(--muted)}
+.riven-meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.riven-meta-grid label{margin:0;min-width:0}
+.riven-meta-grid input,.riven-meta-grid select{width:100%}
+.riven-ranges-box{background:#091726;border:1px solid #254056;border-radius:10px;padding:14px;display:grid;gap:10px}
+.riven-ranges-box h4{margin:0;font-size:14px;color:var(--cyan)}
+.riven-range-list{display:grid;gap:8px}
+.riven-range-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 118px minmax(0,1.15fr);gap:8px;align-items:center;background:#0d1e31;border:1px solid #223b50;border-radius:8px;padding:9px 10px;font-size:12px}
+.riven-range-row.is-neg{border-color:#53363b;background:#1a1520}
+.riven-range-stat{min-width:0;overflow-wrap:anywhere}
+.riven-range-stat strong{display:block;color:#e8f6ff;font-size:12px}
+.riven-range-stat small{color:var(--muted);font-size:11px}
+.riven-range-bounds{color:#a8c8dc;font-variant-numeric:tabular-nums;font-size:12px}
+.riven-range-input{display:flex;align-items:center;gap:4px;min-width:0}
+.riven-range-input input{width:100%;min-width:0;min-height:36px;padding:5px 8px;font-size:12px}
+.riven-range-input span{color:var(--muted);font-size:11px;flex-shrink:0}
+.riven-roll-badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid #35586d;background:#102336;color:#c7deee;justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.riven-roll-badge.roll-Splus{border-color:#5ec9a8;color:#9ef5d8;background:#113634}
+.riven-roll-badge.roll-S{border-color:#78d29a;color:#c5f7d4;background:#123128}
+.riven-roll-badge.roll-A{border-color:#8db653;color:#d6f5a3}
+.riven-roll-badge.roll-B{border-color:#c69f56;color:#f7d99c}
+.riven-roll-badge.roll-C{border-color:#b85b4c;color:#ffc4b8}
+.riven-roll-badge.roll-OOR{border-color:#d88d52;color:#ffd8b5;background:#2b1e14}
+@media(max-width:900px){.riven-meta-grid{grid-template-columns:1fr}.riven-range-row{grid-template-columns:1fr 1fr;gap:6px}}
+@media(max-width:520px){.riven-range-row{grid-template-columns:1fr}}

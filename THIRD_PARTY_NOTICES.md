@@ -49,3 +49,36 @@ React运行时还含scheduler（MIT）；运行时完整许可和适用NOTICE保
 ## Prime 装备部件导航 v0（2026-10-26）
 
 从固定 @wfcd/items@1.1276.31 同ID父实体字段选取35组父名和115条本目录组件身份，独立编写派生索引及界面。沿用 MIT、Copyright (c) 2017 Kaptard，完整许可保留于 app/licenses/THIRD_PARTY_LICENSES.txt 和 app/public/THIRD_PARTY_LICENSES.txt。未复制第三方实现、整套源文件、图像、攻略或译名加工表；NadavNV 与 WalkmanOfWar 的固定MIT仓库仅提供抽象导航思路，未取代码。来源与hash见 docs/Prime_Equipment_Nav_v0_Sources.md，9个父装备中文专名仍待核。所有分组均为有限奖励种类关联，不是完整配方、制作数量或当前获取结论。
+
+
+## 紫卡数值区间与官方双语武器字典（P0，2026-12-10）
+
+采用开源项目 **Warframe Nexus**（`https://github.com/zjm960929/warframe-nexus`，v1.0.0，MIT License，Copyright (c) 2026 ZJM）中的两项核心静态数据与公式，独立适配为本项目 TypeScript 模块与静态 JSON 目录：
+- `app/src/catalog/riven-weapons.v1.json` 与 `app/src/domain/riven-weapons.ts`：769 条官方 Warframe Public Export 中英双语武器名及紫卡武器类别索引；
+- `app/src/domain/riven-ranges.ts`：紫卡各武器类别基础系数表与官方理论数值区间 / Roll 成色测算公式（上游注释注明源自 `warframe-riven-info` / `RivenParser.js` 并以 MIT 协议随 Warframe Nexus 发布）。
+
+未引入新的运行时第三方 npm 依赖或 OCR 二进制包。以下保留 Warframe Nexus 原 MIT 许可全文：
+
+```text
+MIT License
+
+Copyright (c) 2026 ZJM
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

@@ -7,12 +7,24 @@ import {
   type RivenWeaponKind,
 } from '../domain/riven-evaluator';
 import {
+  evaluateObservedStatRoll,
+  resolveDispositionMultiplier,
+  type ObservedStatRollEvaluation,
+} from '../domain/riven-ranges';
+import {
   VISION_PRESETS,
   callVisionRivenApi,
   type ParsedRivenVision,
   type VisionConfig,
   type VisionProviderKind,
 } from '../domain/riven-vision';
+import {
+  RIVEN_CATEGORY_LABELS,
+  findRivenWeapon,
+  rivenCategoryToKind,
+  searchRivenWeapons,
+  type RivenCategory,
+} from '../domain/riven-weapons';
 import type {PlannerDB} from '../storage/db';
 import {
   fetchAndCacheRivenMarket,
@@ -27,7 +39,9 @@ import {
 export interface RivenPrefill {
   weaponName: string;
   weaponKind: RivenWeaponKind;
+  rivenCategory?: RivenCategory;
   disposition: number | null;
+  omegaAttenuation?: number | null;
 }
 
 interface Props {
@@ -75,12 +89,30 @@ async function compressImageFile(file: Blob, maxSide = 1024): Promise<string> {
   });
 }
 
+function initialCategoryFromPrefill(prefill?: RivenPrefill | null): RivenCategory {
+  if (prefill?.rivenCategory) return prefill.rivenCategory;
+  if (prefill?.weaponName) {
+    const matched = findRivenWeapon(prefill.weaponName);
+    if (matched) return matched.type;
+  }
+  return prefill?.weaponKind === 'melee' ? 'melee' : 'rifle';
+}
+
 export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props) {
   const [weaponName, setWeaponName] = useState(prefill?.weaponName ?? 'Torid');
-  const [weaponKind, setWeaponKind] = useState<RivenWeaponKind>(prefill?.weaponKind ?? 'gun');
+  const [rivenCategory, setRivenCategory] = useState<RivenCategory>(() =>
+    initialCategoryFromPrefill(prefill),
+  );
+  const [rivenRank, setRivenRank] = useState<number>(8);
   const [disposition, setDisposition] = useState<number | null>(prefill?.disposition ?? null);
+  const [omegaInput, setOmegaInput] = useState<string>(
+    typeof prefill?.omegaAttenuation === 'number' ? prefill.omegaAttenuation.toFixed(2) : '',
+  );
   const [positiveIds, setPositiveIds] = useState<string[]>(['multishot', 'crit_chance', 'crit_damage']);
   const [negativeId, setNegativeId] = useState<string | null>('zoom');
+  const [observedValues, setObservedValues] = useState<Record<string, string>>({});
+
+  const weaponKind: RivenWeaponKind = rivenCategoryToKind(rivenCategory);
 
   const [market, setMarket] = useState<RivenMarketSnapshot | null>(null);
   const [loading, setLoading] = useState(false);
@@ -97,6 +129,16 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    if (!prefill) return;
+    setWeaponName(prefill.weaponName);
+    setRivenCategory(initialCategoryFromPrefill(prefill));
+    setDisposition(prefill.disposition);
+    setOmegaInput(
+      typeof prefill.omegaAttenuation === 'number' ? prefill.omegaAttenuation.toFixed(2) : '',
+    );
+  }, [prefill]);
+
+  useEffect(() => {
     let active = true;
     void loadRivenMarketCache(db).then(saved => {
       if (active && saved) setMarket(saved);
@@ -105,6 +147,16 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
       active = false;
     };
   }, [db]);
+
+  const switchCategory = useCallback((nextCategory: RivenCategory) => {
+    setRivenCategory(nextCategory);
+    const nextKind = rivenCategoryToKind(nextCategory);
+    const allowed = new Set(
+      RIVEN_STATS.filter(s => s.kind === 'both' || s.kind === nextKind).map(s => s.id),
+    );
+    setPositiveIds(prev => prev.filter(id => allowed.has(id)));
+    setNegativeId(prev => (prev && allowed.has(prev) ? prev : null));
+  }, []);
 
   const runVisionRecognition = useCallback(
     async (dataUrl: string, activeConfig: VisionConfig) => {
@@ -124,16 +176,30 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
         setVisionResult(parsed);
         if (parsed.weaponEnglish) setWeaponName(parsed.weaponEnglish);
         else if (parsed.weaponZh) setWeaponName(parsed.weaponZh);
-        setWeaponKind(parsed.weaponKind);
+        if (parsed.rivenCategory) {
+          switchCategory(parsed.rivenCategory);
+        } else {
+          switchCategory(parsed.weaponKind === 'melee' ? 'melee' : 'rifle');
+        }
+        if (parsed.rank !== null) setRivenRank(parsed.rank);
         if (parsed.positiveIds.length > 0) setPositiveIds(parsed.positiveIds);
         setNegativeId(parsed.negativeId);
+
+        const nextValues: Record<string, string> = {};
+        for (const [statId, num] of Object.entries(parsed.positiveValues)) {
+          nextValues[statId] = String(num);
+        }
+        if (parsed.negativeId && parsed.negativeValue !== null) {
+          nextValues[parsed.negativeId] = String(parsed.negativeValue);
+        }
+        setObservedValues(nextValues);
       } catch (e) {
         setVisionError(e instanceof Error ? e.message : String(e));
       } finally {
         setVisionLoading(false);
       }
     },
-    [online],
+    [online, switchCategory],
   );
 
   const handleImageBlob = useCallback(
@@ -176,31 +242,101 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
     [weaponKind],
   );
 
+  const dictWeapon = useMemo(() => findRivenWeapon(weaponName), [weaponName]);
+
   const matchedMarket = useMemo(
-    () => findRivenMarketByWeapon(market, weaponName),
-    [market, weaponName],
+    () => findRivenMarketByWeapon(market, dictWeapon?.baseEn ?? weaponName),
+    [market, dictWeapon, weaponName],
   );
 
-  const suggestions = useMemo(() => {
-    if (!market) return [];
-    const q = weaponName.trim().toLowerCase();
-    if (!q || matchedMarket?.weaponName.toLowerCase() === q) return [];
-    return Object.values(market.weapons)
-      .filter(w => w.weaponName.toLowerCase().includes(q))
-      .slice(0, 8);
-  }, [market, weaponName, matchedMarket]);
+  const dictSuggestions = useMemo(() => {
+    const q = weaponName.trim();
+    if (!q) return [];
+    const results = searchRivenWeapons(q, 8);
+    if (
+      results.length === 1 &&
+      (results[0].en.toLowerCase() === q.toLowerCase() ||
+        results[0].baseEn.toLowerCase() === q.toLowerCase() ||
+        results[0].zh === q)
+    ) {
+      return [];
+    }
+    return results;
+  }, [weaponName]);
+
+  const parsedOmega = useMemo(() => {
+    const trimmed = omegaInput.trim();
+    if (!trimmed) return null;
+    const n = Number(trimmed);
+    return Number.isFinite(n) && n >= 0.4 && n <= 1.7 ? n : null;
+  }, [omegaInput]);
+
+  const dispResolution = useMemo(
+    () => resolveDispositionMultiplier(parsedOmega, disposition),
+    [parsedOmega, disposition],
+  );
+
+  const statRangeRows = useMemo<ObservedStatRollEvaluation[]>(() => {
+    const buffs = Math.max(2, Math.min(3, positiveIds.length || 2));
+    const curses = negativeId ? 1 : 0;
+    const rows: ObservedStatRollEvaluation[] = [];
+    for (const id of positiveIds) {
+      rows.push(
+        evaluateObservedStatRoll(id, observedValues[id], {
+          category: rivenCategory,
+          rank: rivenRank,
+          buffs,
+          curses,
+          disposition: dispResolution.value,
+          negative: false,
+        }),
+      );
+    }
+    if (negativeId) {
+      rows.push(
+        evaluateObservedStatRoll(negativeId, observedValues[negativeId], {
+          category: rivenCategory,
+          rank: rivenRank,
+          buffs,
+          curses,
+          disposition: dispResolution.value,
+          negative: true,
+        }),
+      );
+    }
+    return rows;
+  }, [positiveIds, negativeId, observedValues, rivenCategory, rivenRank, dispResolution.value]);
+
+  const rollQualitySummary = useMemo(() => {
+    const valid = statRangeRows.filter(r => r.inRange === true && r.qualityPercent !== null);
+    if (valid.length === 0) return null;
+    const avg = Math.round(valid.reduce((acc, r) => acc + (r.qualityPercent ?? 0), 0) / valid.length);
+    return {
+      count: valid.length,
+      total: statRangeRows.length,
+      avgPercent: avg,
+      label:
+        avg >= 85
+          ? `极高 Roll 均值 ${avg}%`
+          : avg >= 65
+            ? `中上 Roll 均值 ${avg}%`
+            : avg >= 40
+              ? `中等 Roll 均值 ${avg}%`
+              : `偏低 Roll 均值 ${avg}%`,
+    };
+  }, [statRangeRows]);
 
   const evaluation = useMemo(
     () =>
       evaluateRivenRoll({
-        weaponName: matchedMarket?.weaponName ?? weaponName,
+        weaponName: matchedMarket?.weaponName ?? dictWeapon?.baseEn ?? weaponName,
         weaponKind,
         positiveIds,
         negativeId,
         disposition,
         market: matchedMarket,
       }),
-    [matchedMarket, weaponName, weaponKind, positiveIds, negativeId, disposition],
+    [matchedMarket, dictWeapon, weaponName, weaponKind, positiveIds, negativeId, disposition],
   );
 
   async function syncMarket(forceRefresh = false) {
@@ -223,15 +359,6 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
     } finally {
       setLoading(false);
     }
-  }
-
-  function switchKind(nextKind: RivenWeaponKind) {
-    setWeaponKind(nextKind);
-    const allowed = new Set(
-      RIVEN_STATS.filter(s => s.kind === 'both' || s.kind === nextKind).map(s => s.id),
-    );
-    setPositiveIds(prev => prev.filter(id => allowed.has(id)));
-    setNegativeId(prev => (prev && allowed.has(prev) ? prev : null));
   }
 
   function togglePositive(id: string) {
@@ -496,31 +623,59 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
 
       <div className="riven-form-grid">
         <label>
-          武器名称（英文名可直接匹配 DE 官方周成交与 WM 拍卖）
+          武器名称（支持中文或英文，自动匹配官方 769 把武器字典）
           <input
             type="text"
             value={weaponName}
-            placeholder="例如：Torid、Burston、Dual Toxocyst、Glaive"
-            onChange={e => setWeaponName(e.target.value)}
+            placeholder="例如：托里德 / Torid、毒囊双枪 / Dual Toxocyst、战刃 / Glaive"
+            onChange={e => {
+              const nextVal = e.target.value;
+              setWeaponName(nextVal);
+              const hit = findRivenWeapon(nextVal);
+              if (hit && hit.score >= 950) {
+                switchCategory(hit.type);
+              }
+            }}
             data-testid="riven-weapon-input"
           />
         </label>
 
         <label>
-          武器大类
+          紫卡武器类别（决定官方理论数值基准）
           <select
-            aria-label="紫卡武器大类"
-            value={weaponKind}
-            onChange={e => switchKind(e.target.value as RivenWeaponKind)}
-            data-testid="riven-kind-select"
+            aria-label="紫卡武器类别"
+            value={rivenCategory}
+            onChange={e => switchCategory(e.target.value as RivenCategory)}
+            data-testid="riven-category-select"
           >
-            <option value="gun">枪械（主武器 / 副武器 / 弓 / 霰弹）</option>
-            <option value="melee">近战武器（Melee）</option>
+            {(Object.keys(RIVEN_CATEGORY_LABELS) as RivenCategory[]).map(cat => (
+              <option key={cat} value={cat}>
+                {RIVEN_CATEGORY_LABELS[cat]}
+              </option>
+            ))}
           </select>
         </label>
 
         <label>
-          紫卡倾向星级（选填，从全能速查跳入会自动带入）
+          紫卡等级（0~8，默认满级 8）
+          <select
+            aria-label="紫卡等级"
+            value={String(rivenRank)}
+            onChange={e => setRivenRank(Number(e.target.value))}
+            data-testid="riven-rank-select"
+          >
+            {[8, 7, 6, 5, 4, 3, 2, 1, 0].map(r => (
+              <option key={r} value={String(r)}>
+                {r === 8 ? '8 级（满级）' : `${r} 级`}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className="riven-meta-grid">
+        <label>
+          紫卡倾向星级（选填）
           <select
             aria-label="紫卡倾向星级"
             value={disposition === null ? '' : String(disposition)}
@@ -534,19 +689,50 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
             <option value="1">1 / 5 星（最低倾向）</option>
           </select>
         </label>
+
+        <label>
+          精确倾向系数（如 1.25，从速查跳入自动带入）
+          <input
+            type="number"
+            step="0.05"
+            min="0.5"
+            max="1.55"
+            value={omegaInput}
+            placeholder="留空按星级或 1.20 参考估算"
+            onChange={e => setOmegaInput(e.target.value)}
+            data-testid="riven-omega-input"
+          />
+        </label>
+
+        <div className="riven-detail-box" style={{alignSelf: 'end'}}>
+          <p>
+            <b>当前字典匹配：</b>
+            {dictWeapon
+              ? `${dictWeapon.zh}（${dictWeapon.en} · ${RIVEN_CATEGORY_LABELS[dictWeapon.type]}）`
+              : '未命中字典（可输入中文或英文完整武器名）'}
+          </p>
+        </div>
       </div>
 
-      {suggestions.length > 0 && (
-        <div className="chips riven-suggestions">
-          {suggestions.map(w => (
-            <button
-              key={w.weaponName}
-              type="button"
-              onClick={() => setWeaponName(w.weaponName)}
-            >
-              {w.weaponName}（中位 {w.unrolled?.median ?? w.rolled?.median ?? '?'}p）
-            </button>
-          ))}
+      {dictSuggestions.length > 0 && (
+        <div className="chips riven-suggestions" data-testid="riven-weapon-suggestions">
+          {dictSuggestions.map(w => {
+            const m = findRivenMarketByWeapon(market, w.baseEn);
+            const med = m?.unrolled?.median ?? m?.rolled?.median;
+            return (
+              <button
+                key={`${w.en}:${w.type}`}
+                type="button"
+                onClick={() => {
+                  setWeaponName(w.baseEn);
+                  switchCategory(w.type);
+                }}
+              >
+                {w.zh}（{w.en} · {RIVEN_CATEGORY_LABELS[w.type].split('（')[0]}
+                {med ? ` · 中位 ${med}p` : ''}）
+              </button>
+            );
+          })}
         </div>
       )}
 
@@ -602,6 +788,74 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
         </label>
       </div>
 
+      {/* 官方理论数值区间与 Roll 成色分析（MIT 借鉴 Warframe Nexus） */}
+      {statRangeRows.length > 0 && (
+        <div className="riven-ranges-box" data-testid="riven-ranges-box">
+          <div className="console-card-head">
+            <div>
+              <h4>📊 词条理论数值区间与成色（{RIVEN_CATEGORY_LABELS[rivenCategory].split('（')[0]} · {rivenRank} 级 · {positiveIds.length}+{negativeId ? 1 : 0}）</h4>
+              <small className="riven-vision-sub">
+                当前按「{dispResolution.label}」测算；拍照识图自动带入实测值，也可手动微调查看每条 Roll 成色。
+              </small>
+            </div>
+            {rollQualitySummary && (
+              <span className="riven-roll-badge roll-S" data-testid="riven-roll-summary">
+                {rollQualitySummary.label}（已核 {rollQualitySummary.count}/{rollQualitySummary.total} 条）
+              </span>
+            )}
+          </div>
+
+          <div className="riven-range-list">
+            {statRangeRows.map(row => {
+              const badgeClass =
+                row.qualityGrade === 'S+'
+                  ? 'roll-Splus'
+                  : row.qualityGrade
+                    ? `roll-${row.qualityGrade}`
+                    : '';
+              return (
+                <div
+                  key={`${row.statId}:${row.negative ? 'neg' : 'pos'}`}
+                  className={`riven-range-row${row.negative ? ' is-neg' : ''}`}
+                  data-testid={'riven-range-row:' + row.statId}
+                >
+                  <div className="riven-range-stat">
+                    <strong>
+                      {row.negative ? '【负】' : '【正】'}
+                      {row.labelZh}
+                    </strong>
+                    <small>均值 {row.avgFormatted}</small>
+                  </div>
+                  <div className="riven-range-bounds">
+                    区间 {row.minFormatted} ~ {row.maxFormatted}
+                  </div>
+                  <div className="riven-range-input">
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      aria-label={`${row.labelZh}实测数值`}
+                      placeholder="实测值"
+                      value={observedValues[row.statId] ?? ''}
+                      onChange={e =>
+                        setObservedValues(prev => ({...prev, [row.statId]: e.target.value}))
+                      }
+                      data-testid={'riven-val:' + row.statId}
+                    />
+                    {row.unitSuffix && <span>{row.unitSuffix}</span>}
+                  </div>
+                  <span
+                    className={`riven-roll-badge ${badgeClass}`}
+                    data-testid={'riven-roll:' + row.statId}
+                  >
+                    {row.qualityLabel}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* 鉴别结论卡片 */}
       <article className={`riven-result-card grade-${evaluation.grade}`} data-testid="riven-result-card">
         <div className="console-card-head">
@@ -610,7 +864,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
               {evaluation.gradeLabel}
             </span>
             <h4>
-              {matchedMarket?.weaponName ?? (weaponName.trim() || '未命名武器')} · 鉴别参考
+              {dictWeapon ? `${dictWeapon.zh}（${matchedMarket?.weaponName ?? dictWeapon.baseEn}）` : matchedMarket?.weaponName ?? (weaponName.trim() || '未命名武器')} · 鉴别参考
             </h4>
           </div>
           <div className="wiki-detail-actions">

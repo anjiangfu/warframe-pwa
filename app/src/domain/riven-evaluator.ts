@@ -1,3 +1,5 @@
+import {resolveChineseWeaponToEnglish,stripWeaponVariant} from './riven-weapons';
+
 export const DE_WEEKLY_RIVENS_URL = 'https://www-static.warframe.com/repos/weeklyRivensPC.json';
 export const RIVEN_MARKET_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -33,6 +35,7 @@ export const RIVEN_STATS: RivenStatDef[] = [
   {id:'faction_grineer',labelZh:'对 Grineer 伤害（Bane Grineer）',wmSlug:'damage_vs_grineer',kind:'both',positiveTier:'A',negativeImpact:'harmful',posNote:'独立歧视乘区（异常双算），高难钢铁之路收益高。',negNote:'较伤负：日常 Grineer 敌人占比高，扣伤害很亏。'},
   {id:'punch_through',labelZh:'穿透（Punch Through）',wmSlug:'punch_through',kind:'gun',positiveTier:'B',negativeImpact:'mild',posNote:'非爆炸步枪清走廊群怪非常好用。',negNote:'轻微负：多数爆炸/范围武器无影响。'},
   {id:'reload',labelZh:'装填速度（Reload Speed）',wmSlug:'reload_speed',kind:'gun',positiveTier:'B',negativeImpact:'mild',posNote:'改善短弹匣或慢换弹武器手感。',negNote:'轻微负：长弹匣/电池武器基本无伤，短弹匣略卡手。'},
+  {id:'magazine',labelZh:'弹匣容量（Magazine Capacity）',wmSlug:'magazine_capacity',kind:'gun',positiveTier:'B',negativeImpact:'mild',posNote:'提升续航与连射舒适度，对短弹匣或灵化充能武器较实用。',negNote:'轻微负：大弹匣或单发/弓箭武器影响较小，短弹匣武器会略卡手。'},
   {id:'status_duration',labelZh:'触发时间（Status Duration）',wmSlug:'status_duration',kind:'both',positiveTier:'B',negativeImpact:'fatal',posNote:'提升切割/火/毒持续伤害总跳数。',negNote:'高危负：会让切割/火/毒等持续伤害大幅缩短甚至不生效！'},
   {id:'combo_duration',labelZh:'连击持续时间（Combo Duration）',wmSlug:'combo_duration',kind:'melee',positiveTier:'B',negativeImpact:'harmful',posNote:'可省掉漂移接触或 N 精续连击。',negNote:'较伤负：极易断连击，严重影响急进猛突/创口溃烂。'},
   {id:'slash',labelZh:'切割伤害（Slash）',wmSlug:'slash_damage',kind:'both',positiveTier:'B',negativeImpact:'harmful',posNote:'提高切割触发权重。',negNote:'较伤负：对靠物理切割出伤的武器较伤；纯元素武器基本无伤。'},
@@ -165,14 +168,11 @@ export function findRivenMarketByWeapon(
   weaponName: string,
 ): WeaponRivenMarketSummary | null {
   if (!snapshot) return null;
-  const cleaned = weaponName
-    .replace(/\b(Prime|Kuva|Tenet|Coda|Wraith|Vandal|Prisma|Dex|Umbra|Mara|Carmine|Synoid|Sancti|Secura|Telos|Rakta|Vaykor)\b/gi, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase();
+  const resolvedEn = resolveChineseWeaponToEnglish(weaponName) ?? weaponName;
+  const cleaned = stripWeaponVariant(resolvedEn).toLowerCase();
   if (!cleaned) return null;
   if (snapshot.weapons[cleaned]) return snapshot.weapons[cleaned];
-  const exactKey = Object.keys(snapshot.weapons).find(k => k === weaponName.trim().toLowerCase());
+  const exactKey = Object.keys(snapshot.weapons).find(k => k === resolvedEn.trim().toLowerCase());
   if (exactKey) return snapshot.weapons[exactKey];
   const partialKey = Object.keys(snapshot.weapons).find(k => k.includes(cleaned) || cleaned.includes(k));
   return partialKey ? snapshot.weapons[partialKey] : null;
@@ -183,9 +183,8 @@ export function buildWarframeMarketRivenUrl(
   positiveIds: string[] = [],
   negativeId: string | null = null,
 ): string {
-  const baseName = weaponEnglish
-    .replace(/\b(Prime|Kuva|Tenet|Coda|Wraith|Vandal|Prisma|Dex|Umbra|Mara|Carmine|Synoid|Sancti|Secura|Telos|Rakta|Vaykor)\b/gi, '')
-    .trim()
+  const resolvedEn = resolveChineseWeaponToEnglish(weaponEnglish) ?? weaponEnglish;
+  const baseName = stripWeaponVariant(resolvedEn)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_|_$/g, '');
