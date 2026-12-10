@@ -82,3 +82,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+
+## 按需官方中文掉落库与仲裁排期模块（P2，2026-12-10）
+
+继续沿用开源项目 **Warframe Nexus**（`https://github.com/zjm960929/warframe-nexus`，v1.0.0，MIT License，Copyright (c) 2026 ZJM，MIT 全文见上节）：
+- `app/src/domain/arbitration.ts`：适配自上游 `public/js/arbitration.js` 的二分查表与时间窗口切片算法；
+- `app/src/storage/cn-drops-cache.ts` 与 `app/src/storage/arbitration-cache.ts`：仅在用户主动触发时按需通过 HTTPS 拉取上游公开静态数据（`drops.json`、`arbitration-schedule.csv`、`arbitration-node-meta.json`）并缓存至本机 IndexedDB，不打包进前端构建产物或 Service Worker 预缓存。
+
+官方掉落数据归属 Digital Extremes；静态仲裁排期表可能因游戏热修而漂移，界面已如实标明静态推算边界。

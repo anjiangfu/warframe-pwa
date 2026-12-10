@@ -431,3 +431,34 @@
 :root[data-theme="light"] .tree-node{background:#ffffff;border-color:#c2d2e2;color:#142537}
 :root[data-theme="light"] .tree-node.done{background:#e6f6f0;border-color:#72bfa8}
 @media(max-width:700px){:root[data-theme="light"] .sidebar{background:#fffffff7}}
+
+/* P2: On-demand Chinese drop table & collapsible Arbitration schedule */
+.cn-drops-panel{display:grid;gap:14px;min-width:0}
+.cn-drops-list{display:grid;gap:12px}
+.cn-drop-card{background:#0b182a;border:1px solid #263f56;border-radius:9px;padding:14px;display:grid;gap:8px;overflow-wrap:anywhere}
+.cn-drop-card h4{margin:0;font-size:15px;color:#eaf6ff}
+.cn-drop-card h4 small{font-weight:400;font-size:12px;color:var(--muted)}
+.cn-drop-sources{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cn-drop-sources li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:6px 8px;border-radius:6px;background:#0f2035;border:1px solid #21374c;font-size:12px}
+.cn-drop-loc{color:#cde2f2;min-width:0;flex:1 1 200px}
+.cn-drop-loc small{color:var(--muted)}
+.cn-drop-rate{color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap}
+.console-arbi-drawer{margin-top:14px;border:1px solid #28425a;border-radius:9px;padding:10px 14px;background:#0a1727}
+.console-arbi-drawer>summary{cursor:pointer;font-size:13px;color:var(--cyan);font-weight:600}
+.console-arbi-drawer[open]>summary{margin-bottom:12px}
+.arbi-panel{display:grid;gap:12px}
+.arbi-filters{display:grid;gap:4px}
+.arbi-slot-list{display:grid;gap:6px;max-height:360px;overflow-y:auto}
+.arbi-slot-row{display:grid;grid-template-columns:96px minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:7px;background:#0f2034;border:1px solid #233b50;font-size:12px;overflow-wrap:anywhere}
+.arbi-slot-row.is-current{border-color:var(--cyan);background:#122e3d}
+.arbi-slot-row.is-farm{border-left:3px solid #ecc88d}
+.arbi-slot-row time{font:11px Consolas,monospace;color:var(--cyan)}
+.arbi-slot-row strong{color:#eaf6ff}
+.arbi-slot-row span{color:#c0d8e8}
+.arbi-slot-row small{color:var(--muted)}
+@media(max-width:700px){.cn-drops-panel{padding:14px}.arbi-slot-row{grid-template-columns:1fr 1fr;gap:4px 8px}}
+:root[data-theme="light"] .cn-drop-card,:root[data-theme="light"] .console-arbi-drawer{background:#f7fafc;border-color:#d1dce8}
+:root[data-theme="light"] .cn-drop-sources li,:root[data-theme="light"] .arbi-slot-row{background:#ffffff;border-color:#d5e0ec}
+:root[data-theme="light"] .arbi-slot-row.is-current{background:#e5f5f2;border-color:#0f766e}
+:root[data-theme="light"] .cn-drop-card h4,:root[data-theme="light"] .arbi-slot-row strong{color:#0f2235}
+:root[data-theme="light"] .cn-drop-loc,:root[data-theme="light"] .arbi-slot-row span{color:#354c63}

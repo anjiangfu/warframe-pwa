@@ -51,6 +51,7 @@ import {
 } from '../storage/console-prefs';
 import type {PinnedWikiTarget} from '../storage/pinned-targets-store';
 import {ActivityReviewPanel} from './ActivityReviewPanel';
+import {ArbitrationPanel} from './ArbitrationPanel';
 
 interface Props {
   db?: PlannerDB;
@@ -134,6 +135,7 @@ export function SessionConsolePage({
   const [layoutPrefs, setLayoutPrefs] = useState<ConsoleLayoutPrefs>(() => loadConsoleLayout());
   const [showLayoutEditor, setShowLayoutEditor] = useState(false);
   const [reviewDrawerOpen, setReviewDrawerOpen] = useState(false);
+  const [arbiDrawerOpen, setArbiDrawerOpen] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNowMs(Date.now()), 30000);
@@ -569,6 +571,18 @@ export function SessionConsolePage({
             </article>
           </div>
         )}
+
+        <details
+          className="console-arbi-drawer"
+          open={arbiDrawerOpen || undefined}
+          onToggle={e => setArbiDrawerOpen((e.currentTarget as HTMLDetailsElement).open)}
+          data-testid="console-arbi-drawer"
+        >
+          <summary data-testid="console-arbi-summary">
+            ⚔ 仲裁未来排期表（按需载入 · 支持 1/3/7 天与任务/派系筛选）
+          </summary>
+          {arbiDrawerOpen && <ArbitrationPanel db={db} online={online} nowMs={nowMs} />}
+        </details>
       </section>
     ),
     worldstate: (

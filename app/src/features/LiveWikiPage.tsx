@@ -17,6 +17,7 @@ import {
   searchLiveItems,
 } from '../storage/live-wiki-cache';
 import type {PinnedWikiTarget} from '../storage/pinned-targets-store';
+import {CnDropsPanel} from './CnDropsPanel';
 import {RivenEvaluatorPanel,type RivenPrefill} from './RivenEvaluatorPanel';
 import {WeaponKeepPanel} from './WeaponKeepPanel';
 
@@ -42,7 +43,8 @@ export function LiveWikiPage({
   onUnpinTarget,
   onOpenConsole,
 }: Props) {
-  const [tab, setTab] = useState<'items' | 'riven' | 'keep' | 'helminth'>('items');
+  const [tab, setTab] = useState<'items' | 'drops' | 'riven' | 'keep' | 'helminth'>('items');
+  const [dropsPrefillQuery, setDropsPrefillQuery] = useState('');
   const [rivenPrefill, setRivenPrefill] = useState<RivenPrefill | null>(null);
   const [query, setQuery] = useState(initialFocus?.query ?? '');
   const [loading, setLoading] = useState(false);
@@ -196,6 +198,15 @@ export function LiveWikiPage({
             data-testid="wiki-tab-items"
           >
             全游戏实时检索
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'drops'}
+            onClick={() => setTab('drops')}
+            data-testid="wiki-tab-drops"
+          >
+            全中文掉落表
           </button>
           <button
             type="button"
@@ -581,9 +592,21 @@ export function LiveWikiPage({
                     )}
                     {selectedItem.drops.length === 0 && !extraDrops && (
                       <p className="microcopy">
-                        本条目未内嵌直接掉落表（常见于商店蓝图、氏族道场、集团兑换或需展开上方部件查看）。可点击「查官方全掉落表」或点灰机维基确认。
+                        本条目未内嵌直接掉落表（常见于商店蓝图、氏族道场、集团兑换或需展开上方部件查看）。可点击「查官方全掉落表」或切到「全中文掉落表」搜索。
                       </p>
                     )}
+                    <div className="ws-item-actions">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDropsPrefillQuery(selectedItem.name);
+                          setTab('drops');
+                        }}
+                        data-testid="wiki-jump-cn-drops"
+                      >
+                        用全中文掉落表检索「{selectedItem.name}」⌕
+                      </button>
+                    </div>
                   </section>
 
                   {/* 战甲技能列表 */}
@@ -608,6 +631,8 @@ export function LiveWikiPage({
           )}
         </>
       )}
+
+      {tab === 'drops' && <CnDropsPanel db={db} online={online} initialQuery={dropsPrefillQuery} />}
 
       {tab === 'riven' && (
         <RivenEvaluatorPanel
