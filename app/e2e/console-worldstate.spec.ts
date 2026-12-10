@@ -6,7 +6,44 @@ const mockWorldState = {
   vallisCycle: {state: 'warm', expiry: new Date(Date.now() + 18 * 60 * 1000).toISOString()},
   cambionCycle: {state: 'fass', expiry: new Date(Date.now() + 50 * 60 * 1000).toISOString()},
   zarimanCycle: {state: 'corpus', expiry: new Date(Date.now() + 80 * 60 * 1000).toISOString()},
-  duviriCycle: {state: 'joy', expiry: new Date(Date.now() + 90 * 60 * 1000).toISOString()},
+  duviriCycle: {
+    state: 'joy',
+    expiry: new Date(Date.now() + 90 * 60 * 1000).toISOString(),
+    choices: [
+      {category: 'normal', choices: ['Loki', 'Mag', 'Rhino']},
+      {category: 'hard', choices: ['Burston', 'Soma', 'Torid']},
+    ],
+  },
+  steelPath: {
+    currentReward: {name: 'Umbra Forma Blueprint', cost: 150},
+    expiry: new Date(Date.now() + 72 * 3600 * 1000).toISOString(),
+    incursions: {expiry: new Date(Date.now() + 8 * 3600 * 1000).toISOString()},
+    rotation: [
+      {name: 'Umbra Forma Blueprint', cost: 150},
+      {name: '50,000 Kuva', cost: 55},
+    ],
+  },
+  archimedeas: [
+    {
+      id: 'arc-e2e-lab',
+      type: 'C T_ L A B',
+      expiry: new Date(Date.now() + 72 * 3600 * 1000).toISOString(),
+      missions: [{faction: 'The Murmur', missionType: 'Defense', deviation: {name: 'Glyph Inflation'}}],
+    },
+  ],
+  invasions: [
+    {
+      id: 'inv-e2e-potato',
+      node: 'Naga (Sedna)',
+      desc: 'Corpus Siege',
+      completed: false,
+      completion: 35,
+      attacker: {faction: 'Corpus', reward: {countedItems: [{type: 'Orokin Catalyst Blueprint', count: 1}]}},
+      defender: {faction: 'Grineer', reward: {countedItems: [{type: 'Orokin Reactor Blueprint', count: 1}]}},
+      rewardTypes: ['catalyst', 'reactor'],
+    },
+  ],
+  calendar: {season: 'Fall', expiry: new Date(Date.now() + 72 * 3600 * 1000).toISOString()},
   voidTrader: {
     active: true,
     character: "Baro Ki'Teer",
@@ -151,4 +188,35 @@ test('WFCD worldstate sync, activity manual review priority, and 90-minute bucke
   await expect(page.getByTestId('sync-worldstate-btn')).toBeDisabled();
   await expect(page.getByTestId('candidate:ws:event:ev-active-e2e')).toContainText('必拿限时');
   await context.setOffline(false);
+
+  // P1: verify weekly rotations, high-value invasions, auto-reset todos, custom layout, theme switch & 4-tab mobile fit
+  await expect(page.getByTestId('high-value-invasions')).toContainText('蓝土豆');
+  await expect(page.getByTestId('rotation-circuit')).toContainText('伯斯顿');
+  await expect(page.getByTestId('rotation-steelpath')).toContainText('暗影 Forma 蓝图');
+  await expect(page.getByTestId('rotation-archimedea')).toContainText('深层科研');
+
+  const sortieTodo = page.getByTestId('reset-todo:daily-sortie');
+  await sortieTodo.locator('input[type="checkbox"]').check();
+  await page.getByTestId('hide-completed-todos-toggle').check();
+  await expect(sortieTodo).toBeHidden();
+  await page.getByTestId('hide-completed-todos-toggle').uncheck();
+  await expect(sortieTodo).toBeVisible();
+
+  await page.getByTestId('console-layout-toggle').click();
+  await page.getByTestId('layout-hide:rotations').click();
+  await expect(page.getByTestId('console-rotations')).toBeHidden();
+  await page.getByTestId('console-layout-reset').click();
+  await expect(page.getByTestId('console-rotations')).toBeVisible();
+  await page.getByTestId('console-layout-toggle').click();
+
+  await page.getByTestId('theme-light').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByTestId('theme-dark').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+  for (const width of [360, 412]) {
+    await page.setViewportSize({width, height: 860});
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+  }
 });

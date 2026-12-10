@@ -1,4 +1,5 @@
 import type {OnlineCacheMeta} from './model';
+import {findRivenWeapon} from './riven-weapons';
 
 export const WFCD_PC_ENDPOINT = 'https://api.warframestat.us/pc/?language=zh';
 export const WFCD_PC_FALLBACK_ENDPOINT = 'https://api.warframestat.us/pc/';
@@ -107,6 +108,57 @@ export interface NewsItemSummary {
   isUpdate: boolean;
 }
 
+export interface DuviriCircuitSummary {
+  normalWarframes: string[];
+  steelPathIncarnons: string[];
+  expiry: string | null;
+}
+
+export interface SteelPathRewardItem {
+  nameZh: string;
+  nameEn: string;
+  cost: number;
+}
+
+export interface SteelPathSummary {
+  currentRewardZh: string;
+  currentRewardEn: string;
+  cost: number;
+  expiry: string | null;
+  incursionsExpiry: string | null;
+  rotation: SteelPathRewardItem[];
+}
+
+export interface ArchimedeaMissionSummary {
+  missionType: string;
+  faction: string;
+  deviation: string | null;
+}
+
+export interface ArchimedeaSummary {
+  id: string;
+  labelZh: string;
+  expiry: string | null;
+  missions: ArchimedeaMissionSummary[];
+}
+
+export interface InvasionSummary {
+  id: string;
+  node: string;
+  desc: string;
+  attackerFaction: string;
+  defenderFaction: string;
+  attackerRewards: string[];
+  defenderRewards: string[];
+  highValue: boolean;
+  completion: number | null;
+}
+
+export interface CalendarSummary {
+  seasonZh: string;
+  expiry: string | null;
+}
+
 export interface WorldStateSnapshot {
   schemaVersion: 1;
   platform: 'pc';
@@ -120,6 +172,11 @@ export interface WorldStateSnapshot {
   archonHunt: ArchonHuntSummary | null;
   fissures: FissureSummary;
   news: NewsItemSummary[];
+  duviriCircuit?: DuviriCircuitSummary | null;
+  steelPath?: SteelPathSummary | null;
+  archimedeas?: ArchimedeaSummary[];
+  invasions?: InvasionSummary[];
+  calendar?: CalendarSummary | null;
 }
 
 export type CacheFreshness = 'empty' | 'fresh' | 'stale';
@@ -540,6 +597,266 @@ function parseFissures(raw: unknown): FissureSummary {
   };
 }
 
+const STEEL_PATH_REWARD_LABELS: Record<string, string> = {
+  'umbra forma blueprint': '暗影 Forma 蓝图（Umbra Forma）',
+  '50,000 kuva': '50,000 赤毒（Kuva）',
+  'kitgun riven mod': '组合枪裂罅 MOD（Kitgun Riven）',
+  '3x forma': '3× 成品 Forma',
+  'zaw riven mod': 'Zaw 裂罅 MOD（Zaw Riven）',
+  '30,000 endo': '30,000 内融核心（Endo）',
+  'rifle riven mod': '步枪裂罅 MOD（Rifle Riven）',
+  'shotgun riven mod': '霰弹枪裂罅 MOD（Shotgun Riven）',
+};
+
+const SEASON_LABELS: Record<string, string> = {
+  spring: '春季（Spring）',
+  summer: '夏季（Summer）',
+  fall: '秋季（Fall）',
+  autumn: '秋季（Fall）',
+  winter: '冬季（Winter）',
+};
+
+const WARFRAME_ZH_LABELS: Record<string, string> = {
+  ash: 'Ash（灰烬）',
+  atlas: 'Atlas（阿特拉斯）',
+  banshee: 'Banshee（女妖）',
+  baruuk: 'Baruuk（巴鲁克）',
+  ember: 'Ember（余烬）',
+  excalibur: 'Excalibur（圣剑）',
+  frost: 'Frost（冰雪寒霜）',
+  gara: 'Gara（玻璃甲）',
+  garuda: 'Garuda（血妈）',
+  harrow: 'Harrow（主教）',
+  hildryn: 'Hildryn（希尔德林）',
+  hydroid: 'Hydroid（水男）',
+  inaros: 'Inaros（沙甲）',
+  ivara: 'Ivara（弓妹）',
+  khora: 'Khora（猫甲）',
+  limbo: 'Limbo（明斯克/李明博）',
+  loki: 'Loki（洛基）',
+  mag: 'Mag（磁力）',
+  mesa: 'Mesa（女枪）',
+  mirage: 'Mirage（小丑）',
+  nekros: 'Nekros（摸尸）',
+  nezha: 'Nezha（哪吒）',
+  nidus: 'Nidus（蛆甲）',
+  nova: 'Nova（诺娃）',
+  nyx: 'Nyx（精神控制）',
+  oberon: 'Oberon（奶爸）',
+  octavia: 'Octavia（音妈）',
+  revenant: 'Revenant（夜灵甲）',
+  rhino: 'Rhino（犀牛）',
+  saryn: 'Saryn（毒妈）',
+  titania: 'Titania（蝶妹）',
+  trinity: 'Trinity（奶妈）',
+  valkyr: 'Valkyr（瓦尔基里）',
+  vauban: 'Vauban（工程）',
+  volt: 'Volt（电男）',
+};
+
+function humanizeCamelCode(raw: string): string {
+  return raw
+    .replace(/And/g, ' & ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function localizeCircuitChoice(raw: string, isIncarnon: boolean): string {
+  if (HAS_CJK.test(raw)) return raw;
+  const spaced = humanizeCamelCode(raw);
+  if (!isIncarnon) {
+    return WARFRAME_ZH_LABELS[spaced.toLowerCase()] ?? spaced;
+  }
+  const hit = findRivenWeapon(spaced) ?? findRivenWeapon(raw);
+  if (hit && hit.zh !== hit.en) {
+    return `${hit.zh}（${hit.baseEn || hit.en}）`;
+  }
+  return spaced;
+}
+
+function localizeSteelPathReward(nameEn: string): string {
+  if (HAS_CJK.test(nameEn)) return nameEn;
+  return STEEL_PATH_REWARD_LABELS[nameEn.trim().toLowerCase()] ?? nameEn;
+}
+
+function localizeInvasionReward(raw: string): string {
+  if (HAS_CJK.test(raw)) return raw;
+  const lower = raw.toLowerCase();
+  if (lower.includes('orokin catalyst')) return '奥罗金催化剂蓝图（蓝土豆）';
+  if (lower.includes('orokin reactor')) return '奥罗金反应堆蓝图（金土豆）';
+  if (lower.includes('exilus')) return '特殊功能槽连接器蓝图（Exilus）';
+  if (lower.includes('forma')) return 'Forma 蓝图';
+  if (lower.includes('fieldron')) return raw.replace(/Fieldron/i, '电磁力场装置');
+  if (lower.includes('detonite injector')) return raw.replace(/Detonite Injector/i, '爆燃喷射器');
+  if (lower.includes('mutagen mass')) return raw.replace(/Mutagen Mass/i, '突变原聚合物');
+  if (lower.includes('mutalist alad v nav coordinate')) return '异融 Alad V 导航坐标';
+  return raw;
+}
+
+function parseDuviriCircuit(raw: unknown): DuviriCircuitSummary | null {
+  const obj = asObject(raw);
+  if (!obj || !Array.isArray(obj.choices)) return null;
+  let normalWarframes: string[] = [];
+  let steelPathIncarnons: string[] = [];
+  for (const entry of obj.choices) {
+    const row = asObject(entry);
+    if (!row || !Array.isArray(row.choices)) continue;
+    const cat = asString(row.category)?.toLowerCase() ?? '';
+    const list = row.choices.filter((c): c is string => typeof c === 'string' && c.trim().length > 0);
+    if (cat === 'normal') {
+      normalWarframes = list.map(c => localizeCircuitChoice(c, false));
+    } else if (cat === 'hard') {
+      steelPathIncarnons = list.map(c => localizeCircuitChoice(c, true));
+    }
+  }
+  if (normalWarframes.length === 0 && steelPathIncarnons.length === 0) return null;
+  return {
+    normalWarframes,
+    steelPathIncarnons,
+    expiry: asIsoDate(obj.expiry),
+  };
+}
+
+function parseSteelPath(raw: unknown): SteelPathSummary | null {
+  const obj = asObject(raw);
+  if (!obj) return null;
+  const cur = asObject(obj.currentReward);
+  const currentRewardEn = asString(cur?.name);
+  if (!currentRewardEn) return null;
+  const rotationRaw = Array.isArray(obj.rotation) ? obj.rotation : [];
+  const rotation: SteelPathRewardItem[] = [];
+  for (const entry of rotationRaw) {
+    const row = asObject(entry);
+    const nameEn = asString(row?.name);
+    if (!nameEn) continue;
+    rotation.push({
+      nameEn,
+      nameZh: localizeSteelPathReward(nameEn),
+      cost: asNumber(row?.cost) ?? 0,
+    });
+  }
+  const incursionsObj = asObject(obj.incursions);
+  return {
+    currentRewardEn,
+    currentRewardZh: localizeSteelPathReward(currentRewardEn),
+    cost: asNumber(cur?.cost) ?? 0,
+    expiry: asIsoDate(obj.expiry),
+    incursionsExpiry: asIsoDate(incursionsObj?.expiry),
+    rotation,
+  };
+}
+
+function parseArchimedeas(raw: unknown): ArchimedeaSummary[] {
+  if (!Array.isArray(raw)) return [];
+  const out: ArchimedeaSummary[] = [];
+  for (const entry of raw) {
+    const obj = asObject(entry);
+    if (!obj) continue;
+    const id = asString(obj.id);
+    if (!id) continue;
+    const typeKey = (asString(obj.typeKey) ?? asString(obj.type) ?? '').replace(/\s+/g, '').toUpperCase();
+    const labelZh = typeKey.includes('HEX')
+      ? '时光科研（Temporal Archimedea · 1999）'
+      : typeKey.includes('LAB')
+        ? '深层科研（Deep Archimedea · 圣所）'
+        : `每周科研（${asString(obj.type) ?? 'Archimedea'}）`;
+    const missionsRaw = Array.isArray(obj.missions) ? obj.missions : [];
+    const missions: ArchimedeaMissionSummary[] = [];
+    for (const m of missionsRaw) {
+      const row = asObject(m);
+      if (!row) continue;
+      const mType = asString(row.missionType) ?? asString(row.missionTypeKey);
+      if (!mType) continue;
+      const fac = asString(row.faction) ?? asString(row.factionKey) ?? '';
+      const devObj = asObject(row.deviation);
+      missions.push({
+        missionType: translateMissionType(mType),
+        faction: fac ? translateFaction(fac) : '未知派系',
+        deviation: asString(devObj?.name),
+      });
+    }
+    out.push({
+      id,
+      labelZh,
+      expiry: asIsoDate(obj.expiry),
+      missions,
+    });
+  }
+  return out;
+}
+
+function extractInvasionSideRewards(side: Record<string, unknown> | null): string[] {
+  const rewardObj = asObject(side?.reward);
+  if (!rewardObj) return [];
+  const list: string[] = [];
+  if (Array.isArray(rewardObj.countedItems)) {
+    for (const item of rewardObj.countedItems) {
+      const row = asObject(item);
+      const name = asString(row?.type) ?? asString(row?.key);
+      const count = asNumber(row?.count);
+      if (!name) continue;
+      const localized = localizeInvasionReward(name);
+      list.push(count && count > 1 ? `${localized} ×${count}` : localized);
+    }
+  }
+  if (Array.isArray(rewardObj.items)) {
+    for (const item of rewardObj.items) {
+      if (typeof item === 'string' && item.trim()) {
+        list.push(localizeInvasionReward(item.trim()));
+      }
+    }
+  }
+  return list;
+}
+
+function parseInvasions(raw: unknown): InvasionSummary[] {
+  if (!Array.isArray(raw)) return [];
+  const out: InvasionSummary[] = [];
+  const highValuePattern = /catalyst|reactor|forma|exilus|wraith|vandal|snipetron|dera|karak|strun|latron|sheev|催化剂|反应堆/i;
+  for (const entry of raw) {
+    const obj = asObject(entry);
+    if (!obj || obj.completed === true) continue;
+    const id = asString(obj.id);
+    const node = asString(obj.node);
+    if (!id || !node) continue;
+    const attacker = asObject(obj.attacker);
+    const defender = asObject(obj.defender);
+    const attackerRewards = extractInvasionSideRewards(attacker);
+    const defenderRewards = extractInvasionSideRewards(defender);
+    const rewardTypes = Array.isArray(obj.rewardTypes)
+      ? obj.rewardTypes.filter((r): r is string => typeof r === 'string')
+      : [];
+    const allText = [...attackerRewards, ...defenderRewards, ...rewardTypes].join(' ');
+    const highValue = highValuePattern.test(allText);
+    const comp = asNumber(obj.completion);
+    out.push({
+      id,
+      node,
+      desc: asString(obj.desc) ?? '阵营入侵',
+      attackerFaction: translateFaction(asString(attacker?.faction) ?? ''),
+      defenderFaction: translateFaction(asString(defender?.faction) ?? ''),
+      attackerRewards,
+      defenderRewards,
+      highValue,
+      completion: comp !== null ? Math.max(0, Math.min(100, Math.round(comp))) : null,
+    });
+  }
+  out.sort((a, b) => Number(b.highValue) - Number(a.highValue));
+  return out.slice(0, 14);
+}
+
+function parseCalendar(raw: unknown): CalendarSummary | null {
+  const obj = asObject(raw);
+  if (!obj) return null;
+  const season = asString(obj.season);
+  if (!season) return null;
+  return {
+    seasonZh: SEASON_LABELS[season.toLowerCase()] ?? season,
+    expiry: asIsoDate(obj.expiry),
+  };
+}
+
 function parseNews(raw: unknown): NewsItemSummary[] {
   if (!Array.isArray(raw)) return [];
   const list: NewsItemSummary[] = [];
@@ -607,6 +924,11 @@ export function parseWorldStatePayload(
     archonHunt: parseArchonHunt(root.archonHunt),
     fissures: parseFissures(root.fissures),
     news: parseNews(root.news),
+    duviriCircuit: parseDuviriCircuit(root.duviriCycle),
+    steelPath: parseSteelPath(root.steelPath),
+    archimedeas: parseArchimedeas(root.archimedeas),
+    invasions: parseInvasions(root.invasions),
+    calendar: parseCalendar(root.calendar),
   };
 }
 

@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useState,type ReactNode} from 'react';
 import type {Catalog,ProfileDocument} from '../domain/model';
 import type {ActionCatalogs} from '../domain/actions';
 import {
@@ -13,6 +13,15 @@ import {
   isExpired,
   type WorldStateSnapshot,
 } from '../domain/worldstate';
+import {
+  buildResetTodos,
+  getNextUtcDailyResetIso,
+  getNextUtcWeeklyResetIso,
+  isTodoCompleted,
+  toggleTodoCompletion,
+  type ResetTodoCompletionMap,
+  type TodoCadence,
+} from '../domain/reset-todos';
 import {
   buildConsoleCandidates,
   createEmptySessionPlan,
@@ -30,6 +39,16 @@ import {
   saveActivityReview,
   type ActivityReviewMap,
 } from '../storage/activity-review-store';
+import {
+  CONSOLE_SECTION_LABELS,
+  defaultConsoleLayout,
+  loadConsoleLayout,
+  loadResetTodoState,
+  saveConsoleLayout,
+  saveResetTodoState,
+  type ConsoleLayoutPrefs,
+  type ConsoleSectionId,
+} from '../storage/console-prefs';
 import type {PinnedWikiTarget} from '../storage/pinned-targets-store';
 import {ActivityReviewPanel} from './ActivityReviewPanel';
 
@@ -46,6 +65,7 @@ interface Props {
   pinnedTargets?: PinnedWikiTarget[];
   onRemovePinnedTarget?: (id: string) => void;
   onOpenWiki?: (target?: PinnedWikiTarget) => void;
+  onOpenWikiQuery?: (query: string) => void;
   onBumpMasteryRank?: () => void;
   onSyncWorldState: () => void;
   onNavigate: (target: ConsoleNavTarget) => void;
@@ -92,6 +112,7 @@ export function SessionConsolePage({
   pinnedTargets = [],
   onRemovePinnedTarget,
   onOpenWiki,
+  onOpenWikiQuery,
   onBumpMasteryRank,
   onSyncWorldState,
   onNavigate,
@@ -104,8 +125,15 @@ export function SessionConsolePage({
   const [filterKind, setFilterKind] = useState<'all' | 'profile' | 'worldstate'>('all');
   const [fissureFilter, setFissureFilter] = useState<'all' | 'steel' | 'normal' | 'omnia'>('all');
   const [showSkipped, setShowSkipped] = useState(false);
-  const [worldTab, setWorldTab] = useState<'cycles' | 'events' | 'missions' | 'news'>('cycles');
+  const [worldTab, setWorldTab] = useState<'cycles' | 'events' | 'missions' | 'invasions' | 'news'>('cycles');
   const [nowMs, setNowMs] = useState(() => Date.now());
+
+  // P1: UTC auto-resetting daily/weekly todos + customizable console section order/visibility
+  const [todoDoneMap, setTodoDoneMap] = useState<ResetTodoCompletionMap>(() => loadResetTodoState());
+  const [todoCadenceFilter, setTodoCadenceFilter] = useState<'all' | TodoCadence>('all');
+  const [layoutPrefs, setLayoutPrefs] = useState<ConsoleLayoutPrefs>(() => loadConsoleLayout());
+  const [showLayoutEditor, setShowLayoutEditor] = useState(false);
+  const [reviewDrawerOpen, setReviewDrawerOpen] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNowMs(Date.now()), 30000);
@@ -170,11 +198,60 @@ export function SessionConsolePage({
   }
 
   function jumpToReviewEditor(eventId: string) {
+    setReviewDrawerOpen(true);
     setEditingEventId(eventId);
     requestAnimationFrame(() => {
       document.querySelector('.activity-review-panel')?.scrollIntoView({block: 'start', behavior: 'smooth'});
     });
   }
+
+  function updateLayout(updater: (prev: ConsoleLayoutPrefs) => ConsoleLayoutPrefs) {
+    setLayoutPrefs(prev => {
+      const next = updater(prev);
+      saveConsoleLayout(next);
+      return next;
+    });
+  }
+
+  function moveSection(id: ConsoleSectionId, delta: -1 | 1) {
+    updateLayout(prev => {
+      const idx = prev.order.indexOf(id);
+      if (idx < 0) return prev;
+      const target = idx + delta;
+      if (target < 0 || target >= prev.order.length) return prev;
+      const nextOrder = [...prev.order];
+      [nextOrder[idx], nextOrder[target]] = [nextOrder[target], nextOrder[idx]];
+      return {...prev, order: nextOrder};
+    });
+  }
+
+  function toggleSectionHidden(id: ConsoleSectionId) {
+    updateLayout(prev => {
+      const exists = prev.hidden.includes(id);
+      return {
+        ...prev,
+        hidden: exists ? prev.hidden.filter(x => x !== id) : [...prev.hidden, id],
+      };
+    });
+  }
+
+  const resetTodos = useMemo(() => buildResetTodos(worldState, nowMs), [worldState, nowMs]);
+  const resetTodoDoneCount = useMemo(
+    () => resetTodos.filter(item => isTodoCompleted(todoDoneMap, item)).length,
+    [resetTodos, todoDoneMap],
+  );
+  const visibleResetTodos = useMemo(() => {
+    return resetTodos.filter(item => {
+      if (todoCadenceFilter !== 'all' && item.cadence !== todoCadenceFilter) return false;
+      if (layoutPrefs.hideCompletedTodos && isTodoCompleted(todoDoneMap, item)) return false;
+      return true;
+    });
+  }, [resetTodos, todoCadenceFilter, layoutPrefs.hideCompletedTodos, todoDoneMap]);
+
+  const highValueInvasions = useMemo(
+    () => (worldState?.invasions ?? []).filter(inv => inv.highValue),
+    [worldState],
+  );
 
   const freshness = getCacheFreshness(worldState?.meta, nowMs);
   const activeWorld = useMemo(
@@ -276,46 +353,226 @@ export function SessionConsolePage({
   }
 
   const traderItems = worldState?.voidTrader?.inventoryItems ?? worldState?.voidTrader?.inventorySample ?? [];
+  const allInvasions = worldState?.invasions ?? [];
+  const reviewAutoOpen =
+    reviewDrawerOpen ||
+    Boolean(editingEventId) ||
+    (activeWorld?.activeEvents.length ?? 0) > 0 ||
+    Object.keys(reviews).length > 0;
 
-  return (
-    <section className="console-page" aria-label="行动台与世界状态">
-      <header className="section-heading">
-        <div>
-          <p className="eyebrow">TODAY CONSOLE · WFCD 实时世界状态 &amp; 行动台</p>
-          <h2>今日行动台</h2>
-          <p>
-            实时查看开放世界周期、虚空商人、裂缝、突击与活动，并管理你的今日待刷目标。数据仅存本机，不修改游戏账号。
+  const sectionsById: Record<ConsoleSectionId, ReactNode> = {
+    todos: (
+      <section
+        key="todos"
+        className="panel console-todos-card"
+        aria-label="每日与每周自动重置待办"
+        data-testid="console-reset-todos"
+      >
+        <div className="console-card-head">
+          <div>
+            <p className="eyebrow">
+              AUTO-RESET CHECKLIST · 日重置 {formatRemaining(getNextUtcDailyResetIso(nowMs), nowMs)} · 周重置{' '}
+              {formatRemaining(getNextUtcWeeklyResetIso(nowMs), nowMs)}
+            </p>
+            <h3>
+              每日 / 每周自动待办（已完成 {resetTodoDoneCount} / {resetTodos.length}）
+            </h3>
+          </div>
+          <div className="console-filters">
+            {(
+              [
+                ['all', '全部'],
+                ['daily', '每日'],
+                ['weekly', '每周'],
+              ] as const
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={todoCadenceFilter === k}
+                onClick={() => setTodoCadenceFilter(k)}
+              >
+                {label}
+              </button>
+            ))}
+            <label className="console-toggle">
+              <input
+                type="checkbox"
+                checked={layoutPrefs.hideCompletedTodos}
+                onChange={e =>
+                  updateLayout(prev => ({...prev, hideCompletedTodos: e.target.checked}))
+                }
+                data-testid="hide-completed-todos-toggle"
+              />
+              <span>隐藏已完成</span>
+            </label>
+          </div>
+        </div>
+
+        {visibleResetTodos.length === 0 ? (
+          <p className="microcopy">当前筛选下的每日/每周项目已全部清空，刷新周期到点后会自动恢复。</p>
+        ) : (
+          <div className="reset-todo-grid">
+            {visibleResetTodos.map(item => {
+              const checked = isTodoCompleted(todoDoneMap, item);
+              return (
+                <label
+                  key={item.id}
+                  className={`reset-todo-row ${checked ? 'done' : ''} ${item.highlight ? 'highlight' : ''}`}
+                  data-testid={'reset-todo:' + item.id}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => {
+                      const next = toggleTodoCompletion(todoDoneMap, item);
+                      setTodoDoneMap(next);
+                      saveResetTodoState(next);
+                    }}
+                  />
+                  <span>
+                    <strong>
+                      <em className={`cadence-pill ${item.cadence}`}>
+                        {item.cadence === 'daily' ? '日' : '周'}
+                      </em>
+                      {item.title}
+                    </strong>
+                    <small>{item.subtitle}</small>
+                    <small className="todo-reset-hint">{item.resetHint}</small>
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    ),
+    rotations: (
+      <section
+        key="rotations"
+        className="panel console-rotations-card"
+        aria-label="本周轮换与高价值提醒"
+        data-testid="console-rotations"
+      >
+        <div className="console-card-head">
+          <div>
+            <p className="eyebrow">WEEKLY ROTATIONS · 无尽回廊 × 钢铁商店 × 双科研 × 高价值入侵</p>
+            <h3>本周轮换与高价值提醒</h3>
+          </div>
+          {worldState?.calendar && (
+            <span className="ws-badge fresh">
+              1999 季节：{worldState.calendar.seasonZh}
+            </span>
+          )}
+        </div>
+
+        {!worldState ? (
+          <p className="microcopy">
+            点击顶部「同步 WFCD 世界状态」后，这里会自动展示本周普通/钢铁无尽回廊、泰辛钢铁商店、双科研以及蓝/金土豆入侵提醒。
           </p>
-        </div>
-        <div className="console-sync-actions">
-          {profile && onBumpMasteryRank && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={onBumpMasteryRank}
-              data-testid="quick-mr-bump"
-            >
-              MR{profile.masteryRank ?? '?'} · ＋1 涨段位
-            </button>
-          )}
-          {onOpenWiki && (
-            <button type="button" onClick={() => onOpenWiki()} data-testid="console-open-wiki">
-              ⌕ 全能速查
-            </button>
-          )}
-          <button
-            className="primary"
-            disabled={worldStateLoading || !online}
-            onClick={onSyncWorldState}
-            data-testid="sync-worldstate-btn"
-          >
-            {worldStateLoading ? '正在同步世界状态…' : online ? '↻ 同步 WFCD 世界状态' : '当前离线（使用本地缓存）'}
-          </button>
-        </div>
-      </header>
+        ) : (
+          <div className="rotation-grid">
+            {highValueInvasions.length > 0 && (
+              <article className="rotation-card alert" data-testid="high-value-invasions">
+                <small>🔥 高价值入侵警报（土豆 / Forma / 绝版武器部件）</small>
+                <ul>
+                  {highValueInvasions.map(inv => (
+                    <li key={inv.id}>
+                      <b>{inv.node}</b>（{inv.attackerFaction} vs {inv.defenderFaction}）：
+                      {[...inv.attackerRewards, ...inv.defenderRewards].join(' / ')}
+                      {inv.completion !== null ? ` · 进度 ${inv.completion}%` : ''}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            )}
 
-      {/* 顶部主卡：WFCD 实时世界状态快览 */}
-      <section className="panel console-world-card" aria-label="WFCD 实时世界状态">
+            <article className="rotation-card" data-testid="rotation-circuit">
+              <small>双衍王境 · 本周无尽回廊（The Circuit）</small>
+              {worldState.duviriCircuit ? (
+                <>
+                  <p>
+                    <b>钢铁灵化之源（点击直查留/卖与紫卡）：</b>
+                  </p>
+                  <div className="chips">
+                    {worldState.duviriCircuit.steelPathIncarnons.map(name => (
+                      <button
+                        key={name}
+                        type="button"
+                        onClick={() => onOpenWikiQuery?.(name.split('（')[0])}
+                      >
+                        {name} ⌕
+                      </button>
+                    ))}
+                  </div>
+                  <p style={{marginTop: 8}}>
+                    <b>普通回廊战甲：</b>
+                    {worldState.duviriCircuit.normalWarframes.join(' / ') || '暂无数据'}
+                  </p>
+                </>
+              ) : (
+                <p className="microcopy">当前缓存未包含无尽回廊轮换字段，点击重新同步即可拉取最新。</p>
+              )}
+            </article>
+
+            <article className="rotation-card" data-testid="rotation-steelpath">
+              <small>钢铁之路 · 泰辛每周商店 &amp; 每日侵袭</small>
+              {worldState.steelPath ? (
+                <>
+                  <strong>
+                    {worldState.steelPath.currentRewardZh} · {worldState.steelPath.cost} 钢铁精华
+                  </strong>
+                  <p>
+                    本周剩余：{formatRemaining(worldState.steelPath.expiry, nowMs)}
+                    {worldState.steelPath.incursionsExpiry
+                      ? ` · 今日 6 侵袭重置：${formatRemaining(worldState.steelPath.incursionsExpiry, nowMs)}`
+                      : ''}
+                  </p>
+                  {worldState.steelPath.rotation.length > 0 && (
+                    <details className="ws-trader-details">
+                      <summary>查看泰辛 8 周商店轮换表</summary>
+                      <ul>
+                        {worldState.steelPath.rotation.map((r, idx) => (
+                          <li key={idx}>
+                            {r.nameZh}（{r.cost} 精华）
+                            {r.nameEn === worldState.steelPath?.currentRewardEn ? ' ← 本周' : ''}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </>
+              ) : (
+                <p className="microcopy">当前缓存未包含钢铁之路轮换数据，点击重新同步即可刷新。</p>
+              )}
+            </article>
+
+            <article className="rotation-card" data-testid="rotation-archimedea">
+              <small>每周双科研（深层科研 / 时光科研）</small>
+              {worldState.archimedeas && worldState.archimedeas.length > 0 ? (
+                <div className="archimedea-list">
+                  {worldState.archimedeas.map(arc => (
+                    <div key={arc.id} className="archimedea-item">
+                      <strong>{arc.labelZh}</strong>
+                      <span>{formatRemaining(arc.expiry, nowMs)}</span>
+                      <p>
+                        {arc.missions
+                          .map(m => `${m.missionType}${m.deviation ? `（${m.deviation}）` : ''}`)
+                          .join(' → ')}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="microcopy">当前缓存未返回本周科研明细（以游戏内解剖圣所/霍瓦尼亚面板为准）。</p>
+              )}
+            </article>
+          </div>
+        )}
+      </section>
+    ),
+    worldstate: (
+      <section key="worldstate" className="panel console-world-card" aria-label="WFCD 实时世界状态">
         <div className="console-card-head">
           <div>
             <p className="eyebrow">WFCD WORLD STATE · PC 国际服只读缓存</p>
@@ -371,6 +628,14 @@ export function SessionConsolePage({
                 onClick={() => setWorldTab('missions')}
               >
                 突击/猎杀/裂缝
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={worldTab === 'invasions'}
+                onClick={() => setWorldTab('invasions')}
+              >
+                阵营入侵 ({allInvasions.length})
               </button>
               <button
                 type="button"
@@ -550,6 +815,28 @@ export function SessionConsolePage({
               </div>
             )}
 
+            {worldTab === 'invasions' && (
+              <div className="ws-list">
+                {allInvasions.length === 0 ? (
+                  <p className="microcopy">当前缓存内暂无进行中的阵营入侵。</p>
+                ) : (
+                  allInvasions.map(inv => (
+                    <article key={inv.id} className={`ws-item ${inv.highValue ? 'high-value' : ''}`}>
+                      <h4>
+                        {inv.highValue ? '🔥 ' : ''}
+                        {inv.node} · {inv.desc}
+                      </h4>
+                      <p>
+                        攻方（{inv.attackerFaction}）：{inv.attackerRewards.join('、') || '无奖励'} ｜ 守方（
+                        {inv.defenderFaction}）：{inv.defenderRewards.join('、') || '无奖励'}
+                      </p>
+                      {inv.completion !== null && <small>当前战局进度：{inv.completion}%</small>}
+                    </article>
+                  ))
+                )}
+              </div>
+            )}
+
             {worldTab === 'news' && (
               <div className="ws-list">
                 {worldState.news.length === 0 ? (
@@ -569,74 +856,9 @@ export function SessionConsolePage({
           </>
         )}
       </section>
-
-      {/* 今日待刷清单（仅在加入条目后显示，清爽无时间盒） */}
-      {plan.items.length > 0 && (
-        <section className="panel console-today-list" aria-label="今日待刷清单" data-testid="console-today-list">
-          <div className="console-card-head">
-            <div>
-              <p className="eyebrow">TODAY CHECKLIST · {plan.dateKey}</p>
-              <h3>
-                今日待刷清单（已完成 {completedCount} / {plan.items.length}）
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => updatePlan(prev => ({...prev, items: []}))}
-            >
-              清空清单
-            </button>
-          </div>
-          <div className="console-bucket-list">
-            {plan.items.map(item => {
-              const candidate = candidateById.get(item.candidateId);
-              return (
-                <article
-                  key={item.candidateId}
-                  className={`console-bucket-row ${item.done ? 'done' : ''}`}
-                  data-testid={'bucket:' + item.candidateId}
-                >
-                  <label className="console-bucket-check">
-                    <input
-                      type="checkbox"
-                      checked={item.done}
-                      onChange={() => toggleBucketDone(item.candidateId)}
-                    />
-                    <span>
-                      <strong>{candidate?.title ?? `已移除或过期的条目（${item.candidateId}）`}</strong>
-                      <small>{candidate?.where ?? '该条目可能已不在当前周期或档案中'}</small>
-                    </span>
-                  </label>
-                  <div className="console-bucket-controls">
-                    {candidate?.pinnedId && onOpenWiki && (
-                      <button type="button" onClick={() => onOpenWiki(pinnedTargets.find(t => t.id === candidate.pinnedId))}>
-                        全能速查 ↗
-                      </button>
-                    )}
-                    {candidate?.navTarget && (
-                      <button
-                        type="button"
-                        onClick={() => onNavigate(candidate.navTarget!)}
-                      >
-                        前往
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => removeFromBucket(item.candidateId)}
-                    >
-                      移出
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* 候选行动池 */}
-      <section className="panel console-pool" aria-label="行动候选池">
+    ),
+    candidates: (
+      <section key="candidates" className="panel console-pool" aria-label="行动候选池">
         <div className="console-card-head">
           <div>
             <p className="eyebrow">CANDIDATE POOL · 自选速查目标 × 实时窗口</p>
@@ -716,11 +938,18 @@ export function SessionConsolePage({
                     {pref !== 'normal' && <span className="tag-pref">{PREF_LABELS[pref]}</span>}
                   </div>
 
-                  <h4>{candidate.pinnedId && onOpenWiki ? (
-                    <button type="button" onClick={() => onOpenWiki(pinnedTargets.find(t => t.id === candidate.pinnedId))}>
-                      {candidate.title} · 全能速查 ↗
-                    </button>
-                  ) : candidate.title}</h4>
+                  <h4>
+                    {candidate.pinnedId && onOpenWiki ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenWiki(pinnedTargets.find(t => t.id === candidate.pinnedId))}
+                      >
+                        {candidate.title} · 全能速查 ↗
+                      </button>
+                    ) : (
+                      candidate.title
+                    )}
+                  </h4>
                   <p className="candidate-where">
                     <b>在哪里：</b>
                     {candidate.where}
@@ -813,17 +1042,196 @@ export function SessionConsolePage({
           </div>
         )}
       </section>
+    ),
+  };
 
-      {/* 官方活动人工核实与奖励兑换评估 */}
-      <ActivityReviewPanel
-        key={editingEventId ?? 'idle'}
-        activeEvents={activeWorld?.activeEvents ?? []}
-        reviews={reviews}
-        editingEventId={editingEventId}
-        onStartEdit={setEditingEventId}
-        onSave={handleSaveReview}
-        onDelete={handleDeleteReview}
-      />
+  return (
+    <section className="console-page" aria-label="行动台与世界状态">
+      <header className="section-heading">
+        <div>
+          <p className="eyebrow">TODAY CONSOLE · 周常轮换 × 自动待办 × 实时世界状态</p>
+          <h2>今日行动台</h2>
+          <p>
+            一屏看清这轮有什么（无尽回廊/钢铁周货/双科研/土豆入侵/裂隙）以及今天、本周还有啥没清；数据仅存本机，不碰游戏账号。
+          </p>
+        </div>
+        <div className="console-sync-actions">
+          {profile && onBumpMasteryRank && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={onBumpMasteryRank}
+              data-testid="quick-mr-bump"
+            >
+              MR{profile.masteryRank ?? '?'} · ＋1 涨段位
+            </button>
+          )}
+          {onOpenWiki && (
+            <button type="button" onClick={() => onOpenWiki()} data-testid="console-open-wiki">
+              ⌕ 全能速查
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setShowLayoutEditor(v => !v)}
+            data-testid="console-layout-toggle"
+          >
+            {showLayoutEditor ? '完成排序' : '⚙ 自定义板块'}
+          </button>
+          <button
+            className="primary"
+            disabled={worldStateLoading || !online}
+            onClick={onSyncWorldState}
+            data-testid="sync-worldstate-btn"
+          >
+            {worldStateLoading ? '正在同步世界状态…' : online ? '↻ 同步 WFCD 世界状态' : '当前离线（使用本地缓存）'}
+          </button>
+        </div>
+      </header>
+
+      {/* 自定义行动台板块顺序与显隐 */}
+      {showLayoutEditor && (
+        <section className="panel console-layout-editor" data-testid="console-layout-editor">
+          <div className="console-card-head">
+            <div>
+              <strong>自定义行动台板块顺序与显示</strong>
+              <small className="riven-vision-sub">设置仅保存于当前设备浏览器，随时可恢复默认。</small>
+            </div>
+            <button
+              type="button"
+              onClick={() => updateLayout(() => defaultConsoleLayout())}
+              data-testid="console-layout-reset"
+            >
+              恢复默认布局
+            </button>
+          </div>
+          <div className="layout-editor-list">
+            {layoutPrefs.order.map((sectionId, idx) => {
+              const hidden = layoutPrefs.hidden.includes(sectionId);
+              return (
+                <div key={sectionId} className={`layout-editor-row ${hidden ? 'is-hidden' : ''}`}>
+                  <span>{CONSOLE_SECTION_LABELS[sectionId]}</span>
+                  <div className="layout-editor-ops">
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={() => moveSection(sectionId, -1)}
+                      data-testid={`layout-up:${sectionId}`}
+                    >
+                      ↑ 上移
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === layoutPrefs.order.length - 1}
+                      onClick={() => moveSection(sectionId, 1)}
+                      data-testid={`layout-down:${sectionId}`}
+                    >
+                      ↓ 下移
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleSectionHidden(sectionId)}
+                      data-testid={`layout-hide:${sectionId}`}
+                    >
+                      {hidden ? '显示' : '隐藏'}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 今日待刷清单（仅在加入条目后显示，清爽无时间盒） */}
+      {plan.items.length > 0 && (
+        <section className="panel console-today-list" aria-label="今日待刷清单" data-testid="console-today-list">
+          <div className="console-card-head">
+            <div>
+              <p className="eyebrow">TODAY CHECKLIST · {plan.dateKey}</p>
+              <h3>
+                今日待刷清单（已完成 {completedCount} / {plan.items.length}）
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => updatePlan(prev => ({...prev, items: []}))}
+            >
+              清空清单
+            </button>
+          </div>
+          <div className="console-bucket-list">
+            {plan.items.map(item => {
+              const candidate = candidateById.get(item.candidateId);
+              return (
+                <article
+                  key={item.candidateId}
+                  className={`console-bucket-row ${item.done ? 'done' : ''}`}
+                  data-testid={'bucket:' + item.candidateId}
+                >
+                  <label className="console-bucket-check">
+                    <input
+                      type="checkbox"
+                      checked={item.done}
+                      onChange={() => toggleBucketDone(item.candidateId)}
+                    />
+                    <span>
+                      <strong>{candidate?.title ?? `已移除或过期的条目（${item.candidateId}）`}</strong>
+                      <small>{candidate?.where ?? '该条目可能已不在当前周期或档案中'}</small>
+                    </span>
+                  </label>
+                  <div className="console-bucket-controls">
+                    {candidate?.pinnedId && onOpenWiki && (
+                      <button type="button" onClick={() => onOpenWiki(pinnedTargets.find(t => t.id === candidate.pinnedId))}>
+                        全能速查 ↗
+                      </button>
+                    )}
+                    {candidate?.navTarget && (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(candidate.navTarget!)}
+                      >
+                        前往
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => removeFromBucket(item.candidateId)}
+                    >
+                      移出
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 按用户自定义顺序渲染未隐藏的核心板块 */}
+      {layoutPrefs.order
+        .filter(id => !layoutPrefs.hidden.includes(id))
+        .map(id => sectionsById[id])}
+
+      {/* 官方活动人工核实与奖励兑换评估（无活跃活动/评估时默认折叠，保持行动台清爽） */}
+      <details
+        className="console-review-drawer"
+        open={reviewAutoOpen || undefined}
+        onToggle={e => setReviewDrawerOpen((e.currentTarget as HTMLDetailsElement).open)}
+      >
+        <summary>
+          官方活动人工核实与奖励优先级记录（已存 {Object.keys(reviews).length} 条）
+        </summary>
+        <ActivityReviewPanel
+          key={editingEventId ?? 'idle'}
+          activeEvents={activeWorld?.activeEvents ?? []}
+          reviews={reviews}
+          editingEventId={editingEventId}
+          onStartEdit={setEditingEventId}
+          onSave={handleSaveReview}
+          onDelete={handleDeleteReview}
+        />
+      </details>
     </section>
   );
 }
