@@ -105,7 +105,39 @@ describe('P1 UTC auto-resetting daily and weekly todos', () => {
 
     const beforeSortieReset = Date.parse('2026-12-10T16:50:00.000Z');
     const afterSortieReset = Date.parse('2026-12-10T17:05:00.000Z');
-    expect(getSortieCycleKey(null, beforeSortieReset)).not.toBe(getSortieCycleKey(null, afterSortieReset));
+    expect(getSortieCycleKey(beforeSortieReset)).not.toBe(getSortieCycleKey(afterSortieReset));
+  });
+
+  it('preserves Sortie and Archon Hunt completion across worldstate sync within the same UTC cycle', () => {
+    const nowMs = Date.parse('2026-12-10T10:00:00.000Z');
+    const unsynced = buildResetTodos(null, nowMs);
+    const sortieBefore = unsynced.find(t => t.id === 'daily-sortie')!;
+    const archonBefore = unsynced.find(t => t.id === 'weekly-archon')!;
+
+    let saved = toggleTodoCompletion({}, sortieBefore);
+    saved = toggleTodoCompletion(saved, archonBefore);
+
+    const syncedSnap = parseWorldStatePayload(
+      {
+        timestamp: '2026-12-10T10:00:00.000Z',
+        sortie: {
+          boss: 'Sargas Ruk',
+          faction: 'Grineer',
+          expiry: '2026-12-10T17:00:00.000Z',
+          variants: [{missionType: 'Capture', modifier: 'Fire', node: 'Saturn'}],
+        },
+        archonHunt: {
+          boss: 'Archon Nira',
+          faction: 'Narmer',
+          expiry: '2026-12-14T00:00:00.000Z',
+          missions: [{type: 'Extermination', node: 'Mars'}],
+        },
+      },
+      '2026-12-10T10:00:00.000Z',
+    );
+    const syncedTodos = buildResetTodos(syncedSnap, nowMs);
+    expect(isTodoCompleted(saved, syncedTodos.find(t => t.id === 'daily-sortie')!)).toBe(true);
+    expect(isTodoCompleted(saved, syncedTodos.find(t => t.id === 'weekly-archon')!)).toBe(true);
   });
 
   it('auto-resets completed items once the next UTC day or week starts', () => {

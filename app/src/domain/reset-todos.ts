@@ -36,13 +36,10 @@ export function getUtcWeeklyKey(nowMs = Date.now()): string {
 
 /**
  * Sortie resets daily at 17:00 UTC (01:00 Beijing next day).
- * When live worldstate provides an unexpired sortie expiry, use it as the exact cycle key.
+ * Always uses the deterministic UTC 17:00 cycle key so completion never resets
+ * when worldstate transitions from unsynced to synced within the same cycle.
  */
-export function getSortieCycleKey(worldState: WorldStateSnapshot | null, nowMs = Date.now()): string {
-  const expiry = worldState?.sortie?.expiry;
-  if (expiry && Number.isFinite(Date.parse(expiry)) && Date.parse(expiry) > nowMs) {
-    return `sortie:${expiry}`;
-  }
+export function getSortieCycleKey(nowMs = Date.now()): string {
   const shiftedMs = nowMs - 17 * 60 * 60 * 1000;
   return `sortie-utc17:${getUtcDailyKey(shiftedMs)}`;
 }
@@ -74,11 +71,8 @@ export function buildResetTodos(
 ): ResetTodoItem[] {
   const dailyKey = `daily:${getUtcDailyKey(nowMs)}`;
   const weeklyKey = `weekly:${getUtcWeeklyKey(nowMs)}`;
-  const sortieKey = getSortieCycleKey(worldState, nowMs);
-  const archonKey =
-    worldState?.archonHunt?.expiry && Date.parse(worldState.archonHunt.expiry) > nowMs
-      ? `archon:${worldState.archonHunt.expiry}`
-      : weeklyKey;
+  const sortieKey = getSortieCycleKey(nowMs);
+  const archonKey = weeklyKey;
 
   const sortieSubtitle = worldState?.sortie
     ? `${worldState.sortie.boss} · ${worldState.sortie.variants.map(v => v.missionType.split('（')[0]).join(' → ')}`
