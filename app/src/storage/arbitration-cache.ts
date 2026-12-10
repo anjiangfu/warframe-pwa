@@ -41,7 +41,12 @@ export interface ArbitrationFetchOptions {
   now?: () => Date;
 }
 
-async function fetchWithTimeout(url: string, fetcher: typeof fetch, timeoutMs: number): Promise<Response> {
+async function fetchBodyWithTimeout<T>(
+  url: string,
+  fetcher: typeof fetch,
+  timeoutMs: number,
+  parse: (res: Response) => Promise<T>,
+): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -51,7 +56,7 @@ async function fetchWithTimeout(url: string, fetcher: typeof fetch, timeoutMs: n
       signal: controller.signal,
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res;
+    return await parse(res);
   } finally {
     clearTimeout(timer);
   }
@@ -75,13 +80,14 @@ export async function fetchAndCacheArbitration(
 
   for (const base of ARBITRATION_DATA_BASES) {
     try {
-      const [csvRes, metaRes] = await Promise.all([
-        fetchWithTimeout(`${base}arbitration-schedule.csv`, fetcher, timeoutMs),
-        fetchWithTimeout(`${base}arbitration-node-meta.json`, fetcher, timeoutMs),
-      ]);
       const [csvText, nodeMeta] = await Promise.all([
-        csvRes.text(),
-        metaRes.json() as Promise<Record<string, ArbitrationNodeMeta>>,
+        fetchBodyWithTimeout(`${base}arbitration-schedule.csv`, fetcher, timeoutMs, r => r.text()),
+        fetchBodyWithTimeout(
+          `${base}arbitration-node-meta.json`,
+          fetcher,
+          timeoutMs,
+          r => r.json() as Promise<Record<string, ArbitrationNodeMeta>>,
+        ),
       ]);
       const entries = parseArbitrationCsv(csvText, {nowMs, trimWindow: true});
       if (entries.length === 0) {
