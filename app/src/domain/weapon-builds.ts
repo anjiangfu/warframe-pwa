@@ -71,9 +71,16 @@ const EN_VARIANT_RE =
   /\b(Prime|Kuva|Tenet|Coda|Wraith|Vandal|Prisma|Dex|Umbra|Mara|Carmine|Synoid|Sancti|Secura|Telos|Rakta|Vaykor|Dragon|MK1-?)\b/gi;
 
 const ZH_VARIANT_RE =
-  /(赤毒·?|信条·?|终幕·?|·?亡魂|·?破坏者|棱晶·?|圣洁·?|勇气·?|终极·?|绯红·?|保障·?|枢议·?|龙之|圣装|MK1-?|灵化之源|灵化)/g;
+  /(赤毒·?|信条·?|终幕·?|·?亡魂|·?破坏者|棱晶·?|圣洁·?|勇气·?|终极·?|绯红·?|保障·?|枢议·?|苦痛·?|嫣红·?|龙之|圣装|MK1-?|灵化之源|灵化)/g;
+
+const SPECIAL_STEM_OVERRIDES: Record<string, string> = {
+  'dex furis': 'afuris',
+  'dex 盗贼双枪': '盗贼双枪',
+};
 
 export function normalizeWeaponFamilyStem(raw: string): string {
+  const lower = raw.trim().toLowerCase();
+  if (SPECIAL_STEM_OVERRIDES[lower]) return SPECIAL_STEM_OVERRIDES[lower];
   return raw
     .replace(EN_VARIANT_RE, '')
     .replace(ZH_VARIANT_RE, '')
@@ -412,12 +419,16 @@ export function buildWeaponGuideForLiveItem(item: LiveWikiItem): WeaponBuildGuid
   const hasHighStatus = status !== null && status >= 20;
   const hasAdversary = fam.some(v => v.tier === 'adversary');
   const isArchgun = item.category === 'Arch-Gun';
+  const isArchMelee = item.category === 'Arch-Melee';
 
   const statSummaryParts: string[] = [];
   if (crit !== null) statSummaryParts.push(`暴率 ${crit}%`);
   if (mult !== null) statSummaryParts.push(`暴伤 ${mult}x`);
   if (status !== null) statSummaryParts.push(`触发 ${status}%`);
-  const statLabel = statSummaryParts.length > 0 ? `实测面板（${statSummaryParts.join(' / ')}）` : '武器类型';
+  const statLabel =
+    statSummaryParts.length > 0
+      ? `实测面板（${statSummaryParts.join(' / ')}）`
+      : '旧缓存缺少实时面板（点上方「↻ 强制刷新」可按真实暴率/触发细化推演）';
 
   let buildDirection: string;
   let coreMods: string[];
@@ -437,6 +448,17 @@ export function buildWeaponGuideForLiveItem(item: LiveWikiItem): WeaponBuildGuid
     arcane = '空战武器无需常规主副赋能（大蜘蛛/地面召唤靠战甲增伤）';
     rivenPriority = '优先：多重射击 / 暴击伤害 / 暴击几率 / 元素';
     scenarios = ['Boss与执刑官', '钢铁清图'];
+  } else if (isArchMelee) {
+    buildDirection = '空战近战通用配卡（曲翼模式专用 MOD）';
+    coreMods = [
+      '切割刃（Cutting Edge）+ 狂怒（Furor，空战攻速）',
+      '流血边缘（Bleeding Edge）+ 淬火刀刃（Tempered Blade）',
+      '延伸（Extend，空战近战范围）',
+      '空战病毒或辐射元素卡（冰+毒 或 电+火）',
+    ];
+    arcane = '空战近战不支持地面近战赋能';
+    rivenPriority = '空战近战无裂罅紫卡';
+    scenarios = ['钢铁清图'];
   } else if (slot === 'melee' && isGlaiveItem(item)) {
     buildDirection = '投掷战刃重击引爆流（空中按重击键范围引爆）';
     coreMods = [

@@ -40,9 +40,11 @@ describe('Universal weapon builds & multi-variant recommendation engine', () => 
     expect(braton?.id).toBe('build:braton');
     expect(braton?.variants[0]?.tier).toBe('prime');
 
-    // Single Furis matches build:furis, whereas dual Afuris Prime must NOT falsely match single Furis
+    // Single Furis matches build:furis, whereas dual Afuris Prime and Dex Furis must NOT falsely match single Furis
     expect(findWeaponBuildGuide('盗贼', 'Furis')?.id).toBe('build:furis');
     expect(findWeaponBuildGuide('盗贼双枪 Prime', 'Afuris Prime')).toBeNull();
+    expect(findWeaponBuildGuide('Dex 盗贼双枪', 'Dex Furis')).toBeNull();
+    expect(findWeaponFamilyVariants('盗贼', 'Furis').every(v => v.english !== 'Dex Furis')).toBe(true);
   });
 
   it('discovers official family variants sorted Prime > Adversary > Special > Base', () => {
@@ -104,10 +106,22 @@ describe('Universal weapon builds & multi-variant recommendation engine', () => 
         wikiaUrl: 'https://wiki.warframe.com/w/Tigris',
         components: [],
       },
+      {
+        uniqueName: '/Lotus/Weapons/Archwing/Melee/Centaur',
+        name: '半人马',
+        category: 'Arch-Melee',
+        type: 'Arch-Melee',
+        attacks: [{crit_chance: 2, crit_mult: 2.0, status_chance: 1.5}],
+        wikiaUrl: 'https://wiki.warframe.com/w/Centaur',
+        components: [],
+      },
     ]);
 
     expect(items[0]?.weaponStats?.criticalChance).toBe(26);
     expect(items[0]?.weaponStats?.procChance).toBe(20);
+    // attacks[0] values are already percentages (2% must NOT become 200%)
+    expect(items[2]?.weaponStats?.criticalChance).toBe(2);
+    expect(items[2]?.weaponStats?.procChance).toBe(1.5);
 
     const tiberonGuide = buildWeaponGuideForLiveItem(items[0]!);
     expect(tiberonGuide?.isInferred).toBe(true);
@@ -120,5 +134,9 @@ describe('Universal weapon builds & multi-variant recommendation engine', () => 
     expect(tigrisGuide?.recommendedVariant).toContain('Tigris Prime');
     expect(tigrisGuide?.buildDirection).toContain('纯触发');
     expect(tigrisGuide?.coreMods.join(' ')).toContain('镀层地狱');
+
+    const archMeleeGuide = buildWeaponGuideForLiveItem(items[2]!);
+    expect(archMeleeGuide?.coreMods.join(' ')).toContain('切割刃');
+    expect(archMeleeGuide?.coreMods.join(' ')).not.toContain('急进猛突');
   });
 });

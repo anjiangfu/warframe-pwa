@@ -235,10 +235,11 @@ export function parseLiveDropsPayload(raw: unknown, limit = 40): LiveDropRow[] {
   return parseDropsList(raw).slice(0, limit);
 }
 
-function normalizeRatePercent(raw: number | null): number | null {
+function normalizeRatePercent(raw: number | null, assumePercent = false): number | null {
   if (raw === null || raw < 0) return null;
-  // WFCD sometimes returns 0.28 (fraction) and sometimes 28 (already percent in attacks[])
-  const pct = raw <= 2 ? raw * 100 : raw;
+  // Top-level WFCD criticalChance/procChance are 0..2 fractions (e.g. 0.28 -> 28%);
+  // attacks[0].crit_chance/status_chance are already percentages (e.g. 2 -> 2%, NOT 200%).
+  const pct = assumePercent ? raw : raw <= 2 ? raw * 100 : raw;
   return Number(pct.toFixed(1));
 }
 
@@ -262,15 +263,21 @@ function extractWeaponStats(obj: Record<string, unknown>, category: string): Liv
   const attacks = Array.isArray(obj.attacks) ? obj.attacks : [];
   const firstAttack = attacks.length > 0 ? asObj(attacks[0]) : null;
 
-  const rawCrit = asNum(obj.criticalChance) ?? asNum(firstAttack?.crit_chance);
+  const topCrit = asNum(obj.criticalChance);
+  const topProc = asNum(obj.procChance);
   const rawMult = asNum(obj.criticalMultiplier) ?? asNum(firstAttack?.crit_mult);
-  const rawProc = asNum(obj.procChance) ?? asNum(firstAttack?.status_chance);
   const fireRate = asNum(obj.fireRate) ?? asNum(firstAttack?.speed);
   const trigger = asStr(obj.trigger);
   const damageProfile = extractDamageProfile(obj.damage) ?? extractDamageProfile(firstAttack?.damage);
 
-  const criticalChance = normalizeRatePercent(rawCrit);
-  const procChance = normalizeRatePercent(rawProc);
+  const criticalChance =
+    topCrit !== null
+      ? normalizeRatePercent(topCrit, false)
+      : normalizeRatePercent(asNum(firstAttack?.crit_chance), true);
+  const procChance =
+    topProc !== null
+      ? normalizeRatePercent(topProc, false)
+      : normalizeRatePercent(asNum(firstAttack?.status_chance), true);
   const criticalMultiplier = rawMult !== null && rawMult > 0 ? Number(rawMult.toFixed(2)) : null;
 
   if (
