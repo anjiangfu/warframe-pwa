@@ -10,16 +10,23 @@ import {
 } from '../domain/live-wiki';
 import {findRivenWeapon} from '../domain/riven-weapons';
 import {findWarframeBuild,modeLabelToSearchKeyword} from '../domain/warframe-builds';
-import {buildWeaponGuideForLiveItem,findWeaponBuildGuide} from '../domain/weapon-builds';
+import {
+  WEAPON_BUILD_META,
+  buildWeaponGuideForLiveItem,
+  findWeaponBuildGuide,
+} from '../domain/weapon-builds';
 import {evaluateWeaponKeep} from '../domain/weapon-keep';
+import type {WorldStateSnapshot} from '../domain/worldstate';
 import type {PlannerDB} from '../storage/db';
 import {
+  clearLiveWikiCache,
   loadRecentWikiEntries,
   searchLiveDrops,
   searchLiveItems,
 } from '../storage/live-wiki-cache';
 import type {PinnedWikiTarget} from '../storage/pinned-targets-store';
 import {CnDropsPanel} from './CnDropsPanel';
+import {PatchFreshnessBar} from './PatchFreshnessBar';
 import {RivenEvaluatorPanel,type RivenPrefill} from './RivenEvaluatorPanel';
 import {WarframeAndModesPanel,type WarframePanelFocus} from './WarframeAndModesPanel';
 import {WarframeBuildCard} from './WarframeBuildCard';
@@ -30,6 +37,8 @@ interface Props {
   initialFocus?: WikiFocus;
   db?: PlannerDB;
   online: boolean;
+  worldState?: WorldStateSnapshot | null;
+  onRefreshWorldState?: () => Promise<void>;
   pinnedIds: Set<string>;
   onPinTarget: (target: PinnedWikiTarget) => void;
   onUnpinTarget: (id: string) => void;
@@ -43,6 +52,8 @@ export function LiveWikiPage({
   initialFocus,
   db,
   online,
+  worldState = null,
+  onRefreshWorldState,
   pinnedIds,
   onPinTarget,
   onUnpinTarget,
@@ -270,6 +281,22 @@ export function LiveWikiPage({
           </button>
         </div>
       </header>
+
+      <PatchFreshnessBar
+        worldState={worldState}
+        catalogCheckedAt={WEAPON_BUILD_META.checkedAt}
+        online={online}
+        onRefreshPatchData={async () => {
+          await clearLiveWikiCache(db);
+          setRecent([]);
+          if (online && onRefreshWorldState) {
+            await onRefreshWorldState();
+          }
+          if (online && result?.query) {
+            await runSearch(result.query, true, selectedItem?.id);
+          }
+        }}
+      />
 
       {tab === 'items' && (
         <>
@@ -518,6 +545,8 @@ export function LiveWikiPage({
                         {weaponGuide && (
                           <WeaponBuildCard
                             guide={weaponGuide}
+                            liveOmegaAttenuation={selectedItem.omegaAttenuation}
+                            liveDisposition={selectedItem.disposition}
                             onLookupWeapon={q => void runSearch(q)}
                             onOpenWarframe={wf => openWarframeGuide(wf, 'builds')}
                           />

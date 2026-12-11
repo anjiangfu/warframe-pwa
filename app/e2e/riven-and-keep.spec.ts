@@ -114,6 +114,15 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('weapon-synergy-warframes')).toContainText('剧毒之触');
   await expect(page.getByTestId('weapon-build-explanation')).toBeVisible();
   await expect(page.getByTestId('weapon-build-explanation')).toContainText('元素逻辑');
+  await expect(page.getByTestId('weapon-riven-targets')).toBeVisible();
+  await expect(page.getByTestId('weapon-riven-targets')).toContainText('1.25x');
+  await page.getByTestId('riven-target-2p1').click();
+  await expect(page.getByTestId('weapon-riven-targets')).toContainText('2正1负');
+
+  // Verify patch/hotfix freshness bar and volatility drawer
+  await expect(page.getByTestId('patch-freshness-bar')).toBeVisible();
+  await page.getByTestId('patch-details-toggle').click();
+  await expect(page.getByTestId('patch-details-drawer')).toContainText('裂罅倾向');
 
   // Jump straight to Riven evaluator with Torid prefilled (including exact omegaAttenuation 1.25)
   await page.getByTestId('wiki-open-riven-btn').click();

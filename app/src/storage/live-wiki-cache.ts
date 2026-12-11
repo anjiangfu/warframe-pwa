@@ -53,6 +53,19 @@ export async function loadRecentWikiEntries(db?: PlannerDB): Promise<LiveSearchR
   return Object.values(map).sort((a, b) => b.fetchedAt.localeCompare(a.fetchedAt)).slice(0, 12);
 }
 
+/**
+ * Clears cached 24h LiveWiki search entries after a Warframe patch/hotfix so the next lookup
+ * fetches fresh weapon stats and Riven dispositions (never touches user profiles).
+ */
+export async function clearLiveWikiCache(db?: PlannerDB): Promise<void> {
+  if (!db || db.unavailable) return;
+  try {
+    await db.meta.delete(LIVE_WIKI_CACHE_KEY);
+  } catch {
+    // ignore storage errors on degraded browsers
+  }
+}
+
 export interface LiveFetchOptions {
   fetcher?: typeof fetch;
   timeoutMs?: number;

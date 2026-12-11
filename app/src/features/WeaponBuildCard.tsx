@@ -1,5 +1,10 @@
+import {useEffect,useMemo,useState} from 'react';
 import {analyzeWeaponBuildProfile} from '../domain/build-theory';
 import {INCARNON_SLOT_LABELS} from '../domain/incarnon-guides';
+import {
+  computeRecommendedRivenTargets,
+  type RivenRollLayout,
+} from '../domain/riven-targets';
 import {findSynergisticWarframesForWeapon} from '../domain/warframe-builds';
 import {
   WEAPON_BUILD_META,
@@ -10,10 +15,20 @@ import {
 interface Props {
   guide: WeaponBuildGuide;
   compact?: boolean;
+  liveOmegaAttenuation?: number | null;
+  liveDisposition?: number | null;
   onLookupWeapon?: (query: string) => void;
   onOpenRiven?: (weaponEnglish: string, slot: WeaponBuildGuide['slot']) => void;
   onOpenWarframe?: (warframeEnglish: string) => void;
 }
+
+const STAR_DISPOSITION_PRESETS: Array<{label: string; value: number}> = [
+  {label: '1★ 0.60', value: 0.6},
+  {label: '2★ 0.80', value: 0.8},
+  {label: '3★ 1.00', value: 1.0},
+  {label: '4★ 1.20', value: 1.2},
+  {label: '5★ 1.40', value: 1.4},
+];
 
 function archetypeEyebrow(guide: WeaponBuildGuide): string {
   const slotZh = INCARNON_SLOT_LABELS[guide.slot];
@@ -40,10 +55,21 @@ function variantBadgeClass(tier: WeaponVariantItem['tier']): string {
 export function WeaponBuildCard({
   guide,
   compact = false,
+  liveOmegaAttenuation = null,
+  liveDisposition = null,
   onLookupWeapon,
   onOpenRiven,
   onOpenWarframe,
 }: Props) {
+  const [rivenLayout, setRivenLayout] = useState<RivenRollLayout>('3+1');
+  const [customDisp, setCustomDisp] = useState<number | null>(null);
+  const [dispInput, setDispInput] = useState<string>('');
+
+  useEffect(() => {
+    setCustomDisp(null);
+    setDispInput('');
+  }, [guide.id, liveOmegaAttenuation]);
+
   const testId = !compact
     ? 'wiki-incarnon-guide-card'
     : guide.id.startsWith('incarnon:')
@@ -51,6 +77,17 @@ export function WeaponBuildCard({
       : `weapon-build-card:${guide.id}`;
   const synergyWarframes = findSynergisticWarframesForWeapon(guide.nameZh, guide.english, guide.slot);
   const profileAnalysis = analyzeWeaponBuildProfile(guide);
+  const rivenPlan = useMemo(
+    () =>
+      computeRecommendedRivenTargets({
+        guide,
+        rollLayout: rivenLayout,
+        liveOmegaAttenuation,
+        liveDisposition,
+        customDisposition: customDisp,
+      }),
+    [guide, rivenLayout, liveOmegaAttenuation, liveDisposition, customDisp],
+  );
 
   return (
     <article
@@ -172,6 +209,119 @@ export function WeaponBuildCard({
           {guide.rivenPriority}
         </p>
       </div>
+
+      {rivenPlan.supported && (
+        <div className="riven-target-box" data-testid="weapon-riven-targets">
+          <div className="console-card-head">
+            <strong>
+              💎 紫卡推荐词条数值参考（满级 8 级 · {rivenPlan.rollLayout === '3+1' ? '3正1负' : '2正1负'} · 倾向{' '}
+              {rivenPlan.dispositionValue.toFixed(2)}x）
+            </strong>
+            <div className="ws-fissure-filters" role="group" aria-label="切换紫卡正负结构">
+              <button
+                type="button"
+                aria-pressed={rivenLayout === '3+1'}
+                onClick={() => setRivenLayout('3+1')}
+                data-testid="riven-target-3p1"
+              >
+                3正1负
+              </button>
+              <button
+                type="button"
+                aria-pressed={rivenLayout === '2+1'}
+                onClick={() => setRivenLayout('2+1')}
+                data-testid="riven-target-2p1"
+              >
+                2正1负
+              </button>
+            </div>
+          </div>
+
+          <small className="riven-target-note">{rivenPlan.dispositionNote}</small>
+
+          <div className="riven-disp-bar">
+            {liveOmegaAttenuation !== null && customDisp !== null && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCustomDisp(null);
+                  setDispInput('');
+                }}
+              >
+                恢复实测 {liveOmegaAttenuation.toFixed(2)}x
+              </button>
+            )}
+            {STAR_DISPOSITION_PRESETS.map(p => (
+              <button
+                key={p.label}
+                type="button"
+                aria-pressed={
+                  customDisp !== null
+                    ? Math.abs(customDisp - p.value) < 0.01
+                    : liveOmegaAttenuation === null && Math.abs(rivenPlan.dispositionValue - p.value) < 0.01
+                }
+                onClick={() => {
+                  setCustomDisp(p.value);
+                  setDispInput(p.value.toFixed(2));
+                }}
+                data-testid={`riven-disp-preset-${p.value}`}
+              >
+                {p.label}
+              </button>
+            ))}
+            <input
+              type="number"
+              step="0.05"
+              min="0.5"
+              max="1.55"
+              aria-label="自定义裂罅倾向系数"
+              placeholder="自填倾向如 1.25"
+              value={dispInput}
+              onChange={e => {
+                const raw = e.target.value;
+                setDispInput(raw);
+                const parsed = Number(raw);
+                if (raw.trim() && Number.isFinite(parsed) && parsed >= 0.4 && parsed <= 1.7) {
+                  setCustomDisp(parsed);
+                } else if (!raw.trim()) {
+                  setCustomDisp(null);
+                }
+              }}
+              className="riven-disp-input"
+              data-testid="riven-disp-custom-input"
+            />
+          </div>
+
+          <ul className="riven-target-list">
+            {rivenPlan.positives.map(row => (
+              <li key={row.statId}>
+                <span className="riven-target-stat">{row.labelZh}</span>
+                <span className="riven-target-range">
+                  区间 {row.minFormatted} ~ {row.maxFormatted}
+                </span>
+                <span className="riven-target-good">高Roll建议 ≥ {row.goodFormatted}</span>
+              </li>
+            ))}
+            {rivenPlan.recommendedNegative && (
+              <li className="is-negative">
+                <span className="riven-target-stat">
+                  推荐负词：{rivenPlan.recommendedNegative.labelZh}
+                </span>
+                <span className="riven-target-range">
+                  区间 {rivenPlan.recommendedNegative.minFormatted} ~ {rivenPlan.recommendedNegative.maxFormatted}
+                </span>
+                <span className="riven-target-good">
+                  均值 {rivenPlan.recommendedNegative.goodFormatted}
+                </span>
+              </li>
+            )}
+          </ul>
+
+          <small className="microcopy">
+            注：普通版与 Prime/赤毒/信条变体倾向不同，且 DE 每约 3 个月随新 Prime 调整裂罅倾向；本区间按当前倾向系数套用官方公式实时重算。
+          </small>
+        </div>
+      )}
 
       <div className="build-explain-box" data-testid="weapon-build-explanation">
         <strong>🧪 配卡解析 · {profileAnalysis.usageTier}</strong>

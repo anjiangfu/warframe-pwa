@@ -526,3 +526,35 @@
 :root[data-theme="light"] .build-explain-box b,:root[data-theme="light"] .workshop-mod-line{color:#0f2235}
 :root[data-theme="light"] .workshop-step-item{background:#ffffff;border-color:#d2dfec;color:#30475e}
 :root[data-theme="light"] .workshop-why{color:#354e66}
+.patch-freshness-bar{background:#0b1a2a;border:1px solid #2b4a64;border-radius:10px;padding:10px 14px;display:grid;gap:8px;margin-bottom:12px;font-size:12px;line-height:1.6}
+.patch-freshness-bar.status-new-patch-detected{background:#231b0e;border-color:#c98a2c}
+.patch-freshness-bar strong{color:#e6f4ff;display:block}
+.patch-freshness-bar.status-new-patch-detected strong{color:#f7d279}
+.patch-freshness-sub{color:var(--muted);display:block;margin-top:2px}
+.patch-details-drawer{border-top:1px solid #253d54;padding-top:8px;display:grid;gap:10px}
+.patch-recent-list ul,.patch-volatility-col ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}
+.patch-volatility-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.patch-volatility-col{background:#091422;border:1px solid #1f364c;border-radius:8px;padding:8px 10px;color:#bdd3e4}
+.riven-target-box{background:#121629;border:1px solid #483d78;border-radius:8px;padding:10px 12px;display:grid;gap:8px;font-size:12px;color:#d6d2f0}
+.riven-target-box strong{color:#cbbdff;font-size:13px}
+.riven-target-note{color:#a8a2cc}
+.riven-disp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.riven-disp-bar button{padding:2px 8px;font-size:11px;min-height:26px}
+.riven-disp-input{width:130px;max-width:100%;padding:4px 8px;font-size:12px;min-height:28px}
+.riven-target-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.riven-target-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:6px;background:#0d1020;border:1px solid #2d2850}
+.riven-target-list li.is-negative{border-color:#5a3c48;background:#1a1019}
+.riven-target-stat{font-weight:600;color:#ece8ff}
+.riven-target-range{color:#b7b2d6}
+.riven-target-good{color:#7ee3d2;font-weight:600}
+:root[data-theme="light"] .patch-freshness-bar{background:#f4f8fc;border-color:#c6d7e8;color:#273e55}
+:root[data-theme="light"] .patch-freshness-bar.status-new-patch-detected{background:#fff7e8;border-color:#d99a32}
+:root[data-theme="light"] .patch-freshness-bar strong{color:#0f2235}
+:root[data-theme="light"] .patch-freshness-bar.status-new-patch-detected strong{color:#8a4f00}
+:root[data-theme="light"] .patch-volatility-col{background:#ffffff;border-color:#d2dfec;color:#30475e}
+:root[data-theme="light"] .riven-target-box{background:#f5f3ff;border-color:#c6baf0;color:#2d2750}
+:root[data-theme="light"] .riven-target-box strong,:root[data-theme="light"] .riven-target-stat{color:#412d8a}
+:root[data-theme="light"] .riven-target-note,:root[data-theme="light"] .riven-target-range{color:#524b78}
+:root[data-theme="light"] .riven-target-list li{background:#ffffff;border-color:#d7d0f2}
+:root[data-theme="light"] .riven-target-list li.is-negative{background:#fff4f7;border-color:#e2bac8}
+:root[data-theme="light"] .riven-target-good{color:#0f6c64}

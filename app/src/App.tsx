@@ -608,6 +608,8 @@ export function App() {
                   initialFocus={wikiRequest.focus}
                   db={repo?.db}
                   online={online}
+                  worldState={worldState}
+                  onRefreshWorldState={() => syncWorldState()}
                   pinnedIds={pinnedIds}
                   onPinTarget={pinWikiTarget}
                   onUnpinTarget={unpinWikiTarget}
