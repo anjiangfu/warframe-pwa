@@ -113,6 +113,9 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('weapon-arsenal-panel')).toBeVisible();
   await expect(page.getByTestId('arsenal-element-badge')).toContainText('病毒 + 火');
   await page.getByTestId('arsenal-config-B').click();
+  await expect(page.getByTestId('arsenal-element-badge')).toContainText('爆炸');
+  await expect(page.getByTestId('arsenal-arcane-slot')).toContainText('主要·枯萎');
+  await page.getByTestId('arsenal-config-C').click();
   await expect(page.getByTestId('arsenal-element-badge')).toContainText('腐蚀 + 冰');
   await expect(page.getByTestId('arsenal-arcane-slot')).toContainText('主要·霜冻');
   await page.getByTestId('arsenal-config-A').click();

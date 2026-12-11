@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {buildWarframeArsenalLoadouts,buildWeaponArsenalLoadouts} from '../domain/arsenal-loadouts';
+import {BESPOKE_WEAPON_LOADOUTS} from '../domain/weapon-arsenal-presets';
 import {
   GAME_MODES,
   WARFRAME_BUILDS,
@@ -114,7 +115,10 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
   });
 
   it('generates switchable Arsenal Config A/B(/C) loadouts for every weapon and warframe', () => {
+    expect(ALL_WEAPON_BUILDS.length).toBeGreaterThanOrEqual(63);
     for (const weapon of ALL_WEAPON_BUILDS) {
+      // Every single curated flagship weapon must have a bespoke mechanism-driven preset (zero generic fallback)
+      expect(BESPOKE_WEAPON_LOADOUTS[weapon.id], `missing bespoke preset for ${weapon.id}`).toBeDefined();
       const cfgs = buildWeaponArsenalLoadouts(weapon);
       expect(cfgs.length, `weapon ${weapon.id} should have >=2 configs`).toBeGreaterThanOrEqual(2);
       expect(cfgs[0].slot).toBe('A');
@@ -126,12 +130,33 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
       }
     }
 
+    // Verify 2025-2026 new-patch weapons exist with bespoke builds
+    expect(findWeaponBuildGuide('终幕·低音爆囊', 'Coda Bassocyst')?.id).toBe('build:coda-bassocyst');
+    expect(findWeaponBuildGuide('终幕·病囊飞刃', 'Coda Pathocyst')?.id).toBe('build:coda-pathocyst');
+    expect(findWeaponBuildGuide('大力士', 'Thalys')?.id).toBe('build:thalys');
+    expect(findWeaponBuildGuide('制胜者', 'Vinquibus')?.id).toBe('build:vinquibus');
+    expect(findWeaponBuildGuide('绘墨', 'Enkaus')?.id).toBe('build:enkaus');
+
+    // Verify Torid showcases Viral+Heat (A), Blast+Blight (B), and Corrosive+Cold (C)
     const torid = findWeaponBuildGuide('托里德', 'Torid')!;
     const toridCfgs = buildWeaponArsenalLoadouts(torid);
     expect(toridCfgs).toHaveLength(3);
     expect(toridCfgs[0].elementBadge).toContain('病毒 + 火');
-    expect(toridCfgs[1].elementBadge).toContain('腐蚀 + 冰');
-    expect(toridCfgs[1].arcane).toContain('主要·霜冻');
+    expect(toridCfgs[1].elementBadge).toContain('爆炸');
+    expect(toridCfgs[2].elementBadge).toContain('腐蚀 + 冰');
+    expect(toridCfgs[2].arcane).toContain('主要·霜冻');
+
+    // Verify fodder safe-sell inferred weapon gets 1 concise 0-Forma leveling card instead of heavy builds
+    const fodderGuide = {
+      ...torid,
+      id: 'inferred:stug',
+      english: 'Stug',
+      nameZh: '史特克',
+      isInferred: true,
+    };
+    const fodderCfgs = buildWeaponArsenalLoadouts(fodderGuide);
+    expect(fodderCfgs).toHaveLength(1);
+    expect(fodderCfgs[0].elementBadge).toContain('水满可卖');
 
     for (const wf of WARFRAME_BUILDS) {
       const cfgs = buildWarframeArsenalLoadouts(wf);

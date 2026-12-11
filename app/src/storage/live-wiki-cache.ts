@@ -97,6 +97,18 @@ const WARFRAME_ZH_TO_EN: Record<string, string> = {
   工程: 'Vauban',
   阴阳: 'Equinox',
   脑妹: 'Nyx',
+  // 2025-2026 新战甲 (Update 38.5 ~ Update 42)
+  摇滚甲: 'Temple',
+  吉他甲: 'Temple',
+  圣殿: 'Temple',
+  织蛛: 'Oraxia',
+  蜘蛛甲: 'Oraxia',
+  蜘蛛: 'Oraxia',
+  蘑菇甲: 'Nokko',
+  蕈菇甲: 'Nokko',
+  乌列尔: 'Uriel',
+  绘影者: 'Follie',
+  墨甲: 'Follie',
 };
 
 // Common companion / vehicle Chinese names -> English fallback for WFCD

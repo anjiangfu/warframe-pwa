@@ -560,13 +560,13 @@
 :root[data-theme="light"] .riven-target-good{color:#0f6c64}
 .weapon-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .keep-inline-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid transparent;line-height:1.4;white-space:nowrap}
-.keep-inline-pill.verdict-must-keep{background:#34181e;color:#ffb4c0;border-color:#7d3444}
-.keep-inline-pill.verdict-caution{background:#2d2410;color:#f5d57a;border-color:#73591e}
-.keep-inline-pill.verdict-safe-sell{background:#122b23;color:#86e5c5;border-color:#266953}
+.keep-inline-pill.verdict-keep-critical{background:#34181e;color:#ffb4c0;border-color:#7d3444}
+.keep-inline-pill.verdict-keep-incarnon,.keep-inline-pill.verdict-keep-variant{background:#2d2410;color:#f5d57a;border-color:#73591e}
+.keep-inline-pill.verdict-sellable-after-max{background:#122b23;color:#86e5c5;border-color:#266953}
 .keep-compact-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:9px;border:1px solid #2b445d;background:#0a1624;margin:8px 0;font-size:12px}
-.keep-compact-strip.verdict-must-keep{border-color:#7d3444;background:#231117}
-.keep-compact-strip.verdict-caution{border-color:#73591e;background:#20190c}
-.keep-compact-strip.verdict-safe-sell{border-color:#266953;background:#0d211b}
+.keep-compact-strip.verdict-keep-critical{border-color:#7d3444;background:#231117}
+.keep-compact-strip.verdict-keep-incarnon,.keep-compact-strip.verdict-keep-variant{border-color:#73591e;background:#20190c}
+.keep-compact-strip.verdict-sellable-after-max{border-color:#266953;background:#0d211b}
 .keep-compact-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;flex:1 1 220px}
 .keep-compact-text{color:#d7e7f5;line-height:1.45;word-break:break-word}
 .keep-compact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -623,13 +623,13 @@
 .arsenal-arcane-slot.is-helminth b{color:#b7f0d8}
 .arsenal-arcane-slot.is-shards b{color:#ffd0b0}
 @media (max-width:720px){.arsenal-mod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.arsenal-panel{padding:9px}}
-:root[data-theme="light"] .keep-inline-pill.verdict-must-keep{background:#fdecef;color:#991b33;border-color:#e4a1ae}
-:root[data-theme="light"] .keep-inline-pill.verdict-caution{background:#fef6dd;color:#855400;border-color:#e2c36b}
-:root[data-theme="light"] .keep-inline-pill.verdict-safe-sell{background:#e6f8f1;color:#0e6b4f;border-color:#84cfb5}
+:root[data-theme="light"] .keep-inline-pill.verdict-keep-critical{background:#fdecef;color:#991b33;border-color:#e4a1ae}
+:root[data-theme="light"] .keep-inline-pill.verdict-keep-incarnon,:root[data-theme="light"] .keep-inline-pill.verdict-keep-variant{background:#fef6dd;color:#855400;border-color:#e2c36b}
+:root[data-theme="light"] .keep-inline-pill.verdict-sellable-after-max{background:#e6f8f1;color:#0e6b4f;border-color:#84cfb5}
 :root[data-theme="light"] .keep-compact-strip{background:#f5f9fd;border-color:#c8d8e8}
-:root[data-theme="light"] .keep-compact-strip.verdict-must-keep{background:#fff3f5;border-color:#e2a2ae}
-:root[data-theme="light"] .keep-compact-strip.verdict-caution{background:#fffaf0;border-color:#e2c36b}
-:root[data-theme="light"] .keep-compact-strip.verdict-safe-sell{background:#f0fbf6;border-color:#84cfb5}
+:root[data-theme="light"] .keep-compact-strip.verdict-keep-critical{background:#fff3f5;border-color:#e2a2ae}
+:root[data-theme="light"] .keep-compact-strip.verdict-keep-incarnon,:root[data-theme="light"] .keep-compact-strip.verdict-keep-variant{background:#fffaf0;border-color:#e2c36b}
+:root[data-theme="light"] .keep-compact-strip.verdict-sellable-after-max{background:#f0fbf6;border-color:#84cfb5}
 :root[data-theme="light"] .keep-compact-text,:root[data-theme="light"] .keep-more-details ul{color:#21374d}
 :root[data-theme="light"] .arsenal-panel{background:#f4f8fc;border-color:#c6d8ea}
 :root[data-theme="light"] .arsenal-panel.is-warframe{background:#fbf9f2;border-color:#dec991}

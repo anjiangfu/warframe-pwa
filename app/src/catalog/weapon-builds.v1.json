@@ -1,8 +1,8 @@
 {
-  "catalogVersion": "2026.12.11.1",
+  "catalogVersion": "2026.12.11.2",
   "checkedAt": "2026-12-11",
   "sourceUrl": "https://wiki.warframe.com/w/Weapons",
-  "note": "收录非灵化主力 P 版、赤毒/信条/终幕、亡魂/破坏者与剧情/扎里曼热门武器配卡；有 P 版优先推荐 P 版，多强力版本并列对比。配卡与赋能属社区主流参考，请按战甲与极化灵活微调。",
+  "note": "收录 50+ 把热门非灵化主力 P 版、赤毒/信条/终幕（Coda）、1999 及 Update 39~42 新版本武器配卡（叠加 13 把灵化之源共 63 把精选）；每把武器均按真实机制定制可切换配置 A/B/C。",
   "guides": [
     {
       "id": "build:acceltra",
@@ -13,11 +13,22 @@
       "archetype": "prime",
       "recommendedVariant": "迅发电浆炮 Prime（Acceltra Prime · P 版优先，暴伤与弹匣显著提升）",
       "variants": [
-        {"name": "迅发电浆炮 Prime（Acceltra Prime）", "tag": "Prime 首选", "note": "全面升级版，直接投入福马与催化剂。"},
-        {"name": "迅发电浆炮（Acceltra）", "tag": "过渡版", "note": "水满 30 级留着过渡即可，不建议重度极化。"}
+        {
+          "name": "迅发电浆炮 Prime（Acceltra Prime）",
+          "tag": "Prime 首选",
+          "note": "全面升级版，直接投入福马与催化剂。"
+        },
+        {
+          "name": "迅发电浆炮（Acceltra）",
+          "tag": "过渡版",
+          "note": "水满 30 级留着过渡即可，不建议重度极化。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易（普通版由天王星中断爆破手掉落）",
-      "scenarios": ["钢铁清图", "仲裁与生存"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
       "scenarioSummary": "手感极佳的高速自动微型火箭步枪，边跑边扫清怪效率极高；弹药消耗偏快，建议带弹药转换或配弹药效率手段。",
       "buildDirection": "P 版双暴病毒切（猎人战备补切割，轻松穿透高甲钢铁怪）",
       "coreMods": [
@@ -41,11 +52,22 @@
       "archetype": "prime",
       "recommendedVariant": "雷霆 Prime（Fulmin Prime · P 版优先，容量更大、暴率与伤害全面加强）",
       "variants": [
-        {"name": "雷霆 Prime（Fulmin Prime）", "tag": "Prime 首选", "note": "全能万金油 P 版主武器，值得直接极化。"},
-        {"name": "雷霆（Fulmin）", "tag": "过渡版", "note": "8 段新手神器，有 P 版后建议直接换 P 版。"}
+        {
+          "name": "雷霆 Prime（Fulmin Prime）",
+          "tag": "Prime 首选",
+          "note": "全能万金油 P 版主武器，值得直接极化。"
+        },
+        {
+          "name": "雷霆（Fulmin）",
+          "tag": "过渡版",
+          "note": "8 段新手神器，有 P 版后建议直接换 P 版。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易（普通版商城直接买蓝图）",
-      "scenarios": ["钢铁清图", "单体与中断攻坚"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
       "scenarioSummary": "无限电池弹药、无需捡弹药！半自动模式为静音大范围电击脉冲（内置强制冲击可配出血思路），全自动模式适合打高血量单体与罩子。",
       "buildDirection": "P 版双暴病毒切 / 内置出血（Internal Bleeding，半自动模式强吃强制冲击切）",
       "coreMods": [
@@ -69,11 +91,23 @@
       "archetype": "prime",
       "recommendedVariant": "塞多 Prime（Cedo Prime · P 版优先，暴率/触发/弹匣全面增强）",
       "variants": [
-        {"name": "塞多 Prime（Cedo Prime）", "tag": "Prime 首选", "note": "当前版本最强非灵化霰弹枪之一，优先极化 P 版。"},
-        {"name": "塞多（Cedo）", "tag": "过渡版", "note": "火卫二英择谛父亲声望兑换，未拿到 P 版前完全够打钢铁。"}
+        {
+          "name": "塞多 Prime（Cedo Prime）",
+          "tag": "Prime 首选",
+          "note": "当前版本最强非灵化霰弹枪之一，优先极化 P 版。"
+        },
+        {
+          "name": "塞多（Cedo）",
+          "tag": "过渡版",
+          "note": "火卫二英择谛父亲声望兑换，未拿到 P 版前完全够打钢铁。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易（普通版火卫二父亲声望 5 级）",
-      "scenarios": ["钢铁清图", "双科研与长线", "上毒与工具"],
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线",
+        "上毒与工具"
+      ],
       "scenarioSummary": "自带「异况超量」被动！副射击甩出弹跳战刃瞬间给全场挂满 4 种基础元素异常，主射击全自动霰弹直接吃满天价直伤加成，自给自足无需副手上毒。",
       "buildDirection": "P 版双暴病毒火 / 纯元素直伤（被动自带异况，不需再插镀层精通）",
       "coreMods": [
@@ -97,11 +131,22 @@
       "archetype": "prime",
       "recommendedVariant": "幻离子 Prime（Phantasma Prime · P 版优先，弹匣与暴击补强）",
       "variants": [
-        {"name": "幻离子 Prime（Phantasma Prime）", "tag": "Prime 首选", "note": "弹匣更大续航更爽，直接推荐 P 版。"},
-        {"name": "幻离子（Phantasma）", "tag": "过渡版", "note": "核心纯触发烧融机制与 P 版一致，紫卡倾向略高。"}
+        {
+          "name": "幻离子 Prime（Phantasma Prime）",
+          "tag": "Prime 首选",
+          "note": "弹匣更大续航更爽，直接推荐 P 版。"
+        },
+        {
+          "name": "幻离子（Phantasma）",
+          "tag": "过渡版",
+          "note": "核心纯触发烧融机制与 P 版一致，紫卡倾向略高。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易（普通版商城买蓝图）",
-      "scenarios": ["钢铁清图", "单体与中断攻坚"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
       "scenarioSummary": "每秒叠出上百层火焰/电击异常的融怪激光霰弹！不需要堆暴击，靠极高触发率与射速几秒把钢铁重甲怪烧成灰。",
       "buildDirection": "P 版纯触发高火比重病毒火（或纯电影响配合）+ 镀层精通直伤",
       "coreMods": [
@@ -125,11 +170,23 @@
       "archetype": "prime",
       "recommendedVariant": "灭杀者 Prime（Trumna Prime · P 版优先，全面提升换弹与暴击面板）",
       "variants": [
-        {"name": "灭杀者 Prime（Trumna Prime）", "tag": "Prime 首选", "note": "装填和手感明显好于普通版，强烈建议直接做 P 版。"},
-        {"name": "灭杀者（Trumna）", "tag": "过渡版", "note": "火卫二父亲声望制作，过渡体验很好但极化优先留给 P 版。"}
+        {
+          "name": "灭杀者 Prime（Trumna Prime）",
+          "tag": "Prime 首选",
+          "note": "装填和手感明显好于普通版，强烈建议直接做 P 版。"
+        },
+        {
+          "name": "灭杀者（Trumna）",
+          "tag": "过渡版",
+          "note": "火卫二父亲声望制作，过渡体验很好但极化优先留给 P 版。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易（普通版火卫二父亲声望 3 级）",
-      "scenarios": ["钢铁清图", "仲裁与生存", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存",
+        "双科研与长线"
+      ],
       "scenarioSummary": "超大弹匣重机枪！主射击连杀 5 个敌人即可充能副射击，射出一发弹跳 3 次的核弹级高爆能量球瞬间清屏。",
       "buildDirection": "P 版双暴病毒火 + 射速/装填手感优化（解决重机枪换弹慢）",
       "coreMods": [
@@ -153,10 +210,17 @@
       "archetype": "prime",
       "recommendedVariant": "绝路 Prime（Rubico Prime · P 版优先，三傻/Boss 狙击标杆）",
       "variants": [
-        {"name": "绝路 Prime（Rubico Prime）", "tag": "Prime 首选", "note": "开镜直加暴伤、连击倍率叠得极快，经典三傻/夜灵专武。"}
+        {
+          "name": "绝路 Prime（Rubico Prime）",
+          "tag": "Prime 首选",
+          "note": "开镜直加暴伤、连击倍率叠得极快，经典三傻/夜灵专武。"
+        }
       ],
       "obtainHint": "虚空遗物（入库轮换）/ 玩家交易",
-      "scenarios": ["Boss与执刑官", "单体与中断攻坚"],
+      "scenarios": [
+        "Boss与执刑官",
+        "单体与中断攻坚"
+      ],
       "scenarioSummary": "夜灵三傻（平原巨兽）关节速破与传统高免伤 Boss 点的常青狙击枪，开镜暴伤倍率极高。",
       "buildDirection": "P 版纯辐射双暴直伤（三傻关节特化；日常打钢铁可换病毒+猎人战备）",
       "coreMods": [
@@ -179,10 +243,17 @@
       "archetype": "prime",
       "recommendedVariant": "科林斯 Prime（Corinth Prime · P 版优先，20 发大弹匣+手动遥控引爆副射击）",
       "variants": [
-        {"name": "科林斯 Prime（Corinth Prime）", "tag": "Prime 首选", "note": "全面强于普通版，副射击空中手动引爆清怪极爽。"}
+        {
+          "name": "科林斯 Prime（Corinth Prime）",
+          "tag": "Prime 首选",
+          "note": "全面强于普通版，副射击空中手动引爆清怪极爽。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易",
-      "scenarios": ["钢铁清图", "单体与中断攻坚"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
       "scenarioSummary": "手感最扎实的传统霰弹枪之一：主射击精准高暴点杀，副射击遥控空爆榴弹清群怪。",
       "buildDirection": "P 版双暴病毒 + 猎人战备（主副射击通用高爆发）",
       "coreMods": [
@@ -206,10 +277,17 @@
       "archetype": "prime",
       "recommendedVariant": "月神 Prime（Soma Prime · P 版优先，200 发大弹匣且可装灵化之源）",
       "variants": [
-        {"name": "月神 Prime（Soma Prime）", "tag": "Prime 首选", "note": "全能 P 版，配专属集团卡「哈塔-萨提亚」最高叠 +500% 暴击几率，还可装钢铁回廊灵化之源。"}
+        {
+          "name": "月神 Prime（Soma Prime）",
+          "tag": "Prime 首选",
+          "note": "全能 P 版，配专属集团卡「哈塔-萨提亚」最高叠 +500% 暴击几率，还可装钢铁回廊灵化之源。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易（专属卡「哈塔-萨提亚」在火卫二父亲声望兑换）",
-      "scenarios": ["钢铁清图", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
       "scenarioSummary": "老牌情怀机枪之王！插上专属卡「哈塔-萨提亚（Hata-Satya）」越打暴率越高，后期拿到钢铁回廊灵化之源还能再进阶一档。",
       "buildDirection": "P 版专属叠暴病毒切流（不换弹持续叠暴，配猎人战备）",
       "coreMods": [
@@ -233,11 +311,23 @@
       "archetype": "prime",
       "recommendedVariant": "斯特朗 Prime（Strun Prime · P 版首选） / 斯特朗·亡魂（强力平替，触发极高）",
       "variants": [
-        {"name": "斯特朗 Prime（Strun Prime）", "tag": "Prime 首选", "note": "暴击与基础伤害更高，普通形态与灵化爆炸形态均为版本顶级霰弹。"},
-        {"name": "斯特朗·亡魂（Strun Wraith）", "tag": "强力变体", "note": "入侵免费获取，基础触发率更高，装上灵化后与 P 版差距极小。"}
+        {
+          "name": "斯特朗 Prime（Strun Prime）",
+          "tag": "Prime 首选",
+          "note": "暴击与基础伤害更高，普通形态与灵化爆炸形态均为版本顶级霰弹。"
+        },
+        {
+          "name": "斯特朗·亡魂（Strun Wraith）",
+          "tag": "强力变体",
+          "note": "入侵免费获取，基础触发率更高，装上灵化后与 P 版差距极小。"
+        }
       ],
       "obtainHint": "虚空遗物（P 版）/ 入侵任务（亡魂版）；灵化底座来自钢铁无尽回廊第 1 周",
-      "scenarios": ["钢铁清图", "单体与中断攻坚", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚",
+        "双科研与长线"
+      ],
       "scenarioSummary": "不装灵化就是一流的高触发双修霰弹；装上灵化后变为超暴力高暴范围爆炸炮，轻松横扫钢铁与科研。",
       "buildDirection": "P 版双暴病毒火 / 爆炸清图流（P 版与亡魂版配卡通用）",
       "coreMods": [
@@ -261,11 +351,23 @@
       "archetype": "prime",
       "recommendedVariant": "布莱顿 Prime（Braton Prime · P 版首选） / 布莱顿·破坏者（强力变体）",
       "variants": [
-        {"name": "布莱顿 Prime（Braton Prime）", "tag": "Prime 首选", "note": "常驻遗物极易获取，灵化后高火伤爆裂弹药 DPS 极高，强烈首选 P 版。"},
-        {"name": "布莱顿·破坏者（Braton Vandal）", "tag": "强力变体", "note": "精英圣殿突袭稀有掉落，基础暴率略高、灵化数值与 P 版各有千秋。"}
+        {
+          "name": "布莱顿 Prime（Braton Prime）",
+          "tag": "Prime 首选",
+          "note": "常驻遗物极易获取，灵化后高火伤爆裂弹药 DPS 极高，强烈首选 P 版。"
+        },
+        {
+          "name": "布莱顿·破坏者（Braton Vandal）",
+          "tag": "强力变体",
+          "note": "精英圣殿突袭稀有掉落，基础暴率略高、灵化数值与 P 版各有千秋。"
+        }
       ],
       "obtainHint": "常驻虚空遗物（P 版）/ 精英圣殿突袭（破坏者）；灵化底座在钢铁回廊第 1 周",
-      "scenarios": ["钢铁清图", "单体与中断攻坚", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚",
+        "双科研与长线"
+      ],
       "scenarioSummary": "性价比极高的常驻 P 版步枪！新手前期就能做出 P 版，后期拿到钢铁回廊灵化后直接摇身一变为高火伤微爆步枪。",
       "buildDirection": "P 版双暴病毒火（高切割/火焰直伤，可带猎人战备）",
       "coreMods": [
@@ -289,11 +391,22 @@
       "archetype": "prime",
       "recommendedVariant": "螺钉步枪 Prime（Boltor Prime · P 版首选） / 终极·螺钉步枪（强力变体）",
       "variants": [
-        {"name": "螺钉步枪 Prime（Boltor Prime）", "tag": "Prime 首选", "note": "射速与高触发均衡，配合镀层才能在灵化/普通形态均非常稳定。"},
-        {"name": "终极·螺钉步枪（Telos Boltor）", "tag": "强力变体", "note": "均衡仲裁者集团武器，暴击面板更高且自带「真相」集团回血爆发效果。"}
+        {
+          "name": "螺钉步枪 Prime（Boltor Prime）",
+          "tag": "Prime 首选",
+          "note": "射速与高触发均衡，配合镀层才能在灵化/普通形态均非常稳定。"
+        },
+        {
+          "name": "终极·螺钉步枪（Telos Boltor）",
+          "tag": "强力变体",
+          "note": "均衡仲裁者集团武器，暴击面板更高且自带「真相」集团回血爆发效果。"
+        }
       ],
       "obtainHint": "虚空遗物（P 版）/ 均衡仲裁者集团（终极版）；灵化底座在钢铁回廊第 7 周",
-      "scenarios": ["钢铁清图", "单体与中断攻坚"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
       "scenarioSummary": "经典穿刺钉枪，普通与灵化形态均为高多重倾泻弹幕；P 版综合触发强，终极版走纯暴击与集团爆发路线同样很强。",
       "buildDirection": "P 版双暴病毒火 / 终极版高暴直伤（两版配卡框架基本通用）",
       "coreMods": [
@@ -317,12 +430,24 @@
       "archetype": "adversary",
       "recommendedVariant": "信条·弧电离子枪（Tenet Arca Plasmor · 唯一高阶强力版，无 P 版）",
       "variants": [
-        {"name": "信条·弧电离子枪（Tenet Arca Plasmor）", "tag": "强力变体", "note": "帕尔沃斯姐妹武器，子弹撞墙弹跳+无限穿透敌人+最高 60% 基因元素，完胜氏族普通版。"},
-        {"name": "弧电离子枪（Arca Plasmor）", "tag": "过渡版", "note": "氏族能量实验室制作，水满 30 级即可，重极化留给信条版。"}
+        {
+          "name": "信条·弧电离子枪（Tenet Arca Plasmor）",
+          "tag": "强力变体",
+          "note": "帕尔沃斯姐妹武器，子弹撞墙弹跳+无限穿透敌人+最高 60% 基因元素，完胜氏族普通版。"
+        },
+        {
+          "name": "弧电离子枪（Arca Plasmor）",
+          "tag": "过渡版",
+          "note": "氏族能量实验室制作，水满 30 级即可，重极化留给信条版。"
+        }
       ],
       "progenitorElement": "毒素（Toxin，一步出病毒/腐蚀）或 磁力（Magnetic，多一种异况且破超宏防护/护盾）",
       "obtainHint": "帕尔沃斯姐妹（Sister of Parvos）狩猎获取",
-      "scenarios": ["钢铁清图", "仲裁与生存", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存",
+        "双科研与长线"
+      ],
       "scenarioSummary": "走廊清图爽感天花板！一发宽幅等离子冲击波穿透整条走廊还会弹墙二次命中，自带辐射+基因元素，配合镀层精通直伤炸裂。",
       "buildDirection": "双暴多异况直伤流（磁力基因+病毒/腐蚀，或毒素基因直接出病毒火）",
       "coreMods": [
@@ -346,12 +471,24 @@
       "archetype": "adversary",
       "recommendedVariant": "信条·冷冻光束步枪（Tenet Glaxion · 强力首选） / 破坏者版（平替过渡）",
       "variants": [
-        {"name": "信条·冷冻光束步枪（Tenet Glaxion）", "tag": "强力变体", "note": "帕尔沃斯姐妹武器，光束自带链式弹射清怪+60% 基因元素，堪称非灵化版小托里德。"},
-        {"name": "冷冻光束步枪·破坏者（Glaxion Vandal）", "tag": "平替过渡", "note": "虚空商人巴罗兑换，无链式光束特性，有信条版后直接投信条版。"}
+        {
+          "name": "信条·冷冻光束步枪（Tenet Glaxion）",
+          "tag": "强力变体",
+          "note": "帕尔沃斯姐妹武器，光束自带链式弹射清怪+60% 基因元素，堪称非灵化版小托里德。"
+        },
+        {
+          "name": "冷冻光束步枪·破坏者（Glaxion Vandal）",
+          "tag": "平替过渡",
+          "note": "虚空商人巴罗兑换，无链式光束特性，有信条版后直接投信条版。"
+        }
       ],
       "progenitorElement": "磁力（Magnetic，破罩+多异况）或 毒素（Toxin，直接融合自带冰出病毒）或 火焰（Heat）",
       "obtainHint": "帕尔沃斯姐妹（Sister of Parvos）狩猎获取（专属卡「光子过载」由午夜电波/交易获取）",
-      "scenarios": ["钢铁清图", "仲裁与生存", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存",
+        "双科研与长线"
+      ],
       "scenarioSummary": "不用等钢铁回廊也能爽玩的链式光束神枪！自带冰冻并链式弹射周围敌人，装上专属卡「光子过载（Photon Overcharge）」还能靠冰冻击杀产能量球，回蓝+清图一体。",
       "buildDirection": "链式光束双暴病毒火 / 纯冰冻「主要·霜冻」回蓝清图流",
       "coreMods": [
@@ -375,12 +512,23 @@
       "archetype": "adversary",
       "recommendedVariant": "赤毒·海克（Kuva Hek · 强力首选，四管齐发秒 Boss） / 勇气·海克（平替过渡）",
       "variants": [
-        {"name": "赤毒·海克（Kuva Hek）", "tag": "强力变体", "note": "赤毒玄骸武器，副射击一次性倾泻全部 4 管弹药，是执刑官/高血量 Boss 秒杀名器。"},
-        {"name": "勇气·海克（Vaykor Hek）", "tag": "平替过渡", "note": "钢铁防线集团武器，8 发弹匣续航好但缺少四管齐发爆发，综合优先投赤毒·海克。"}
+        {
+          "name": "赤毒·海克（Kuva Hek）",
+          "tag": "强力变体",
+          "note": "赤毒玄骸武器，副射击一次性倾泻全部 4 管弹药，是执刑官/高血量 Boss 秒杀名器。"
+        },
+        {
+          "name": "勇气·海克（Vaykor Hek）",
+          "tag": "平替过渡",
+          "note": "钢铁防线集团武器，8 发弹匣续航好但缺少四管齐发爆发，综合优先投赤毒·海克。"
+        }
       ],
       "progenitorElement": "毒素（Toxin，泛用病毒/腐蚀）或 火焰（Heat，配合打执刑官辐射/火）",
       "obtainHint": "赤毒玄骸（Kuva Lich）狩猎获取（普通版可装「分散正义」集团卡）",
-      "scenarios": ["Boss与执刑官", "单体与中断攻坚"],
+      "scenarios": [
+        "Boss与执刑官",
+        "单体与中断攻坚"
+      ],
       "scenarioSummary": "副射击四管齐发瞬时倾泻几十颗弹片，专治执刑官（Archon）、中断爆破手、玄骸/姐妹等超高血量单体。",
       "buildDirection": "四管齐发极限多重双暴流（打执刑官走辐射直伤，日常走病毒/腐蚀）",
       "coreMods": [
@@ -404,11 +552,18 @@
       "archetype": "adversary",
       "recommendedVariant": "赤毒·布拉玛（Kuva Bramma · 唯一强力版）",
       "variants": [
-        {"name": "赤毒·布拉玛（Kuva Bramma）", "tag": "强力变体", "note": "赤毒玄骸专属大范围集束爆炸弓，需解决 5 发总备弹的续航问题。"}
+        {
+          "name": "赤毒·布拉玛（Kuva Bramma）",
+          "tag": "强力变体",
+          "note": "赤毒玄骸专属大范围集束爆炸弓，需解决 5 发总备弹的续航问题。"
+        }
       ],
       "progenitorElement": "毒素（Toxin，一卡出病毒）或 火焰（Heat）",
       "obtainHint": "赤毒玄骸（Kuva Lich）狩猎获取",
-      "scenarios": ["钢铁清图", "仲裁与生存"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
       "scenarioSummary": "一箭命中后二次分裂 3 颗集束炸弹，大范围 AOE 清图极快；备弹少，必带「箭矢转换」且最好配合「顶天立地 Prime」防自炸击倒。",
       "buildDirection": "大范围双暴病毒切 + 必带箭矢转换（解决弹药续航）",
       "coreMods": [
@@ -432,11 +587,18 @@
       "archetype": "adversary",
       "recommendedVariant": "赤毒·征服榴炮（Kuva Tonkor · 强力首选，无 P 版）",
       "variants": [
-        {"name": "赤毒·征服榴炮（Kuva Tonkor）", "tag": "强力变体", "note": "相比赤毒布拉玛/沙皇备弹充裕得多，单发即换弹手感丝滑，是当前最舒服的赤毒榴弹炮。"}
+        {
+          "name": "赤毒·征服榴炮（Kuva Tonkor）",
+          "tag": "强力变体",
+          "note": "相比赤毒布拉玛/沙皇备弹充裕得多，单发即换弹手感丝滑，是当前最舒服的赤毒榴弹炮。"
+        }
       ],
       "progenitorElement": "毒素（Toxin，一步出病毒）",
       "obtainHint": "赤毒玄骸（Kuva Lich）狩猎获取",
-      "scenarios": ["钢铁清图", "仲裁与生存"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
       "scenarioSummary": "弹药限制改版后性价比最高的赤毒爆炸武器：30 发充裕备弹、高暴击、快速装填，清图与日常开核桃极省心。",
       "buildDirection": "大范围双暴病毒切（高暴击率配合猎人战备极稳）",
       "coreMods": [
@@ -460,11 +622,18 @@
       "archetype": "adversary",
       "recommendedVariant": "赤毒·鳄神（Kuva Sobek · 强力首选，配合「酸性弹药」全屏连锁炸怪）",
       "variants": [
-        {"name": "赤毒·鳄神（Kuva Sobek）", "tag": "强力变体", "note": "全面超越普通鳄神，插专属卡「酸性弹药（Acid Shells）」配毒妈（Saryn）或大嘴「毒液剂量/冥河夜神/Xata 低语」直接连锁清屏！"}
+        {
+          "name": "赤毒·鳄神（Kuva Sobek）",
+          "tag": "强力变体",
+          "note": "全面超越普通鳄神，插专属卡「酸性弹药（Acid Shells）」配毒妈（Saryn）或大嘴「毒液剂量/冥河夜神/Xata 低语」直接连锁清屏！"
+        }
       ],
       "progenitorElement": "毒素（Toxin，泛用病毒/腐蚀且适配毒妈增伤）或 火焰（Heat）",
       "obtainHint": "赤毒玄骸（Kuva Lich）狩猎获取（「酸性弹药」由塞德娜 Boss 掉落或交易获取）",
-      "scenarios": ["钢铁清图", "仲裁与生存"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
       "scenarioSummary": "配合专属卡「酸性弹药（Acid Shells）」击杀造成敌方最大生命值 45% 腐蚀爆炸，搭配 Saryn 剧毒鞭笞或 Oraxia/Cyte-09/战甲增伤可实现全屏秒怪连锁！",
       "buildDirection": "酸性弹药连锁爆破流（全自动双暴 + 酸性弹药 + 装填/射速）",
       "coreMods": [
@@ -488,11 +657,22 @@
       "archetype": "special",
       "recommendedVariant": "伊格尼斯·亡魂（Ignis Wraith · 强力首选，无 P 版）",
       "variants": [
-        {"name": "伊格尼斯·亡魂（Ignis Wraith）", "tag": "强力变体", "note": "9 段即可从氏族化学实验室直接复制蓝图，前期开图、扫箱子、普通星图到低层钢铁极度无脑舒适。"},
-        {"name": "伊格尼斯（Ignis）", "tag": "过渡版", "note": "水满 30 级即可，直接用亡魂版。"}
+        {
+          "name": "伊格尼斯·亡魂（Ignis Wraith）",
+          "tag": "强力变体",
+          "note": "9 段即可从氏族化学实验室直接复制蓝图，前期开图、扫箱子、普通星图到低层钢铁极度无脑舒适。"
+        },
+        {
+          "name": "伊格尼斯（Ignis）",
+          "tag": "过渡版",
+          "note": "水满 30 级即可，直接用亡魂版。"
+        }
       ],
       "obtainHint": "氏族道场化学实验室（10 级氏族免费复制蓝图）",
-      "scenarios": ["钢铁清图", "仲裁与生存"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
       "scenarioSummary": "新手到中期的头号懒人神器！大范围穿透火焰喷射不需要精确瞄准，开荒星图、打裂隙、找集团徽章/碎箱子体验一流（高层钢铁建议换信条冷冻光束或托里德）。",
       "buildDirection": "亡魂版双暴病毒火 + 猎人战备（简单实用、低造价成型）",
       "coreMods": [
@@ -516,10 +696,18 @@
       "archetype": "special",
       "recommendedVariant": "太始弓（Nataruk · 剧情赠送成品且自带土豆与多极化，无其他变体）",
       "variants": [
-        {"name": "太始弓（Nataruk）", "tag": "强力变体", "note": "完成主线《新纪之战》白送的毕业级弓箭，无限弹药、超高暴率与宽判定能量箭。"}
+        {
+          "name": "太始弓（Nataruk）",
+          "tag": "强力变体",
+          "note": "完成主线《新纪之战》白送的毕业级弓箭，无限弹药、超高暴率与宽判定能量箭。"
+        }
       ],
       "obtainHint": "完成主线任务《新纪之战》直接赠送（自带奥罗金催化剂）",
-      "scenarios": ["钢铁清图", "单体与中断攻坚", "Boss与执刑官"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚",
+        "Boss与执刑官"
+      ],
       "scenarioSummary": "零门槛白送的顶级毕业主武器！蓄力至黄金刻度（完美射击）自带 50% 基础暴率与无限穿透，一箭贯穿一条走廊轻松秒杀钢铁怪。",
       "buildDirection": "完美蓄力双暴病毒切（完美射击自带高暴+高触发，极少福马即可毕业）",
       "coreMods": [
@@ -543,10 +731,18 @@
       "archetype": "incarnon",
       "recommendedVariant": "凤殁（Phenmor · 扎里曼原生灵化，14 段常驻可造，无其他变体）",
       "variants": [
-        {"name": "凤殁（Phenmor）", "tag": "灵化载体", "note": "与奏凯同属扎里曼初代灵化，14 段随时从卡瓦莱罗买蓝图，无需等钢铁回廊轮换！"}
+        {
+          "name": "凤殁（Phenmor）",
+          "tag": "灵化载体",
+          "note": "与奏凯同属扎里曼初代灵化，14 段随时从卡瓦莱罗买蓝图，无需等钢铁回廊轮换！"
+        }
       ],
       "obtainHint": "扎里曼号 · 卡瓦莱罗声望兑换蓝图（14 段可用，常驻）",
-      "scenarios": ["Boss与执刑官", "单体与中断攻坚", "钢铁清图"],
+      "scenarios": [
+        "Boss与执刑官",
+        "单体与中断攻坚",
+        "钢铁清图"
+      ],
       "scenarioSummary": "14 段必做的全能重机枪！灵化后切换为高射速全自动激光机枪，靠进化 V「非暴击 2000% 增伤」轻松融化执刑官、爆破手与钢铁高甲单位。",
       "buildDirection": "非暴击 2000% 直伤流（进化 IV 降暴率 + 进化 V 非暴 2000% 增伤，切勿插暴率卡！）",
       "coreMods": [
@@ -570,10 +766,17 @@
       "archetype": "incarnon",
       "recommendedVariant": "逐枭（Felarx · 扎里曼原生灵化，14 段常驻可造，普通形态反而最强）",
       "variants": [
-        {"name": "逐枭（Felarx）", "tag": "灵化载体", "note": "14 段卡瓦莱罗常驻蓝图；罕见的「平时不用变灵化、普通霰弹模式就一枪秒执刑官」的怪兽级重霰弹。"}
+        {
+          "name": "逐枭（Felarx）",
+          "tag": "灵化载体",
+          "note": "14 段卡瓦莱罗常驻蓝图；罕见的「平时不用变灵化、普通霰弹模式就一枪秒执刑官」的怪兽级重霰弹。"
+        }
       ],
       "obtainHint": "扎里曼号 · 卡瓦莱罗声望兑换蓝图（14 段可用，常驻）",
-      "scenarios": ["Boss与执刑官", "单体与中断攻坚"],
+      "scenarios": [
+        "Boss与执刑官",
+        "单体与中断攻坚"
+      ],
       "scenarioSummary": "贴脸一枪秒杀执刑官与中断爆破手的顶级单体霰弹！同样依托进化 V 的「非暴击 2000% 增伤」，且不需要变灵化，直接普通形态近距离轰杀。",
       "buildDirection": "普通形态非暴击 2000% 贴脸爆发流（切勿插暴率卡；打执刑官配辐射，日常配病毒/腐蚀）",
       "coreMods": [
@@ -595,14 +798,26 @@
       "slot": "primary",
       "weaponClass": "电池双形态臂炮霰弹",
       "archetype": "adversary",
-      "recommendedVariant": "终幕·横痃重炮（Coda Bubonico · 终幕高阶首选） / 普通横痃重炮（氏族平替）",
+      "recommendedVariant": "终幕·横痃重炮（Coda Bubonico · Update 42 终幕升级版首选，满级 40 级且带额外基因元素！）",
       "variants": [
-        {"name": "终幕·横痃重炮（Coda Bubonico）", "tag": "强力变体", "note": "1999 科技细胞终幕对手武器，自带最高 60% 基因元素与更高面板，有终幕版直接投终幕版。"},
-        {"name": "横痃重炮（Bubonico）", "tag": "过渡版", "note": "氏族生物实验室制作，自带无限弹药+副射击三连病毒榴弹上毒，过渡极佳。"}
+        {
+          "name": "终幕·横痃重炮（Coda Bubonico）",
+          "tag": "终幕首选",
+          "note": "Update 42《绘影者》新增终幕变体，面板与基因元素全面升级，优先投入极化。"
+        },
+        {
+          "name": "横痃重炮（Bubonico）",
+          "tag": "过渡/氏族版",
+          "note": "氏族生物实验室蓝图，没刷出终幕版前已非常强力。"
+        }
       ],
-      "progenitorElement": "火焰（Heat）或 磁力（Magnetic，副射击自带病毒可一步叠多重异常）",
+      "progenitorElement": "火焰 / 磁力（副射自带病毒，配磁力或火焰轻松组多元素）",
       "obtainHint": "1999 科技细胞终幕兑换（终幕版）/ 氏族生物实验室（普通版）",
-      "scenarios": ["钢铁清图", "上毒与工具", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "上毒与工具",
+        "双科研与长线"
+      ],
       "scenarioSummary": "无限电池弹药臂炮！副射击一次轰出 3 颗范围病毒炸弹自动给怪上病毒，主射击高暴全自动连射收割，零弹药焦虑。",
       "buildDirection": "双暴多元素自上毒流（副射击自带病毒，主射击配腐蚀/火焰直伤或猎人战备）",
       "coreMods": [
@@ -626,11 +841,23 @@
       "archetype": "prime",
       "recommendedVariant": "葬铭 Prime（Epitaph Prime · P 版优先，蓄力暴击与范围手感全面升级）",
       "variants": [
-        {"name": "葬铭 Prime（Epitaph Prime）", "tag": "Prime 首选", "note": "全游戏最好用的副手工具兼蓄力狙击腕炮，强烈建议直接做 P 版。"},
-        {"name": "葬铭（Epitaph）", "tag": "过渡版", "note": "九重天虚空风暴掉落，上毒工具用法与 P 版几乎相同。"}
+        {
+          "name": "葬铭 Prime（Epitaph Prime）",
+          "tag": "Prime 首选",
+          "note": "全游戏最好用的副手工具兼蓄力狙击腕炮，强烈建议直接做 P 版。"
+        },
+        {
+          "name": "葬铭（Epitaph）",
+          "tag": "过渡版",
+          "note": "九重天虚空风暴掉落，上毒工具用法与 P 版几乎相同。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易（普通版由地球/金星/土星九重天虚空风暴掉落）",
-      "scenarios": ["上毒与工具", "单体与中断攻坚", "重击与辅助"],
+      "scenarios": [
+        "上毒与工具",
+        "单体与中断攻坚",
+        "重击与辅助"
+      ],
       "scenarioSummary": "近战与高难攻坚的必备搭档！① 轻点速射：超大范围强制冰冻减速 + 瞬间挂满 4～5 种异常，让近战「异况超量」伤害翻倍；② 蓄力射击：高暴击倍率直接配合「出血」秒杀重甲单体。",
       "buildDirection": "P 版双流派：① 速射全图上毒工具流（堆范围+多重+射速+病毒/磁力/辐射）；② 蓄力双暴出血单体流",
       "coreMods": [
@@ -651,11 +878,19 @@
       "archetype": "adversary",
       "recommendedVariant": "赤毒·努寇微波枪（Kuva Nukor · 唯一高阶强力版，无 P 版）",
       "variants": [
-        {"name": "赤毒·努寇微波枪（Kuva Nukor）", "tag": "强力变体", "note": "赤毒玄骸必刷神枪！自带辐射+隐藏「微波」异常，同时连锁 3 个目标，全游戏最强上毒王兼顶级输出副手。"}
+        {
+          "name": "赤毒·努寇微波枪（Kuva Nukor）",
+          "tag": "强力变体",
+          "note": "赤毒玄骸必刷神枪！自带辐射+隐藏「微波」异常，同时连锁 3 个目标，全游戏最强上毒王兼顶级输出副手。"
+        }
       ],
       "progenitorElement": "磁力（Magnetic，最强全能上毒+破超宏防护）或 火焰（Heat，专走次要·耀斑输出流）",
       "obtainHint": "赤毒玄骸（Kuva Lich）狩猎获取",
-      "scenarios": ["钢铁清图", "上毒与工具", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "上毒与工具",
+        "双科研与长线"
+      ],
       "scenarioSummary": "开服至今经久不衰的副手天花板之一！基础暴伤高达 5.0x，自带辐射+微波+磁力基因再配病毒火，瞬间给怪叠 5 种异常；配合「次要·弱化（Secondary Enervate）」还能把低暴率直接拉成满屏橙/红暴！",
       "buildDirection": "多异况病毒火输出流（强推配「次要·弱化」打暴击，或「次要·耀斑」叠 480% 基伤）",
       "coreMods": [
@@ -679,11 +914,19 @@
       "archetype": "adversary",
       "recommendedVariant": "信条·循环离子枪（Tenet Cycron · 唯一高阶强力版，无 P 版）",
       "variants": [
-        {"name": "信条·循环离子枪（Tenet Cycron）", "tag": "强力变体", "note": "帕尔沃斯姐妹武器，类似赤毒努寇但拥有「无限电池弹药」且基础暴率更高（20%），双暴清图极度安逸。"}
+        {
+          "name": "信条·循环离子枪（Tenet Cycron）",
+          "tag": "强力变体",
+          "note": "帕尔沃斯姐妹武器，类似赤毒努寇但拥有「无限电池弹药」且基础暴率更高（20%），双暴清图极度安逸。"
+        }
       ],
       "progenitorElement": "磁力（Magnetic，破罩+多异况）或 火焰（Heat，拉高火权重配合次要耀斑）",
       "obtainHint": "帕尔沃斯姐妹（Sister of Parvos）狩猎获取",
-      "scenarios": ["钢铁清图", "双科研与长线", "上毒与工具"],
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线",
+        "上毒与工具"
+      ],
       "scenarioSummary": "赤毒努寇的最佳姊妹替代！完全不需要捡弹药，链式火焰激光自带高暴率，配合「次要·耀斑」叠满 480% 基伤后无脑融化钢铁杂兵。",
       "buildDirection": "无限电池双暴病毒火 + 次要·耀斑融怪流",
       "coreMods": [
@@ -707,10 +950,17 @@
       "archetype": "special",
       "recommendedVariant": "视使之触（Ocucor · 必带专属卡「灵煞涌动 Sentient Surge」，无 P 版）",
       "variants": [
-        {"name": "视使之触（Ocucor）", "tag": "强力变体", "note": "氏族能量实验室制作；装上「灵煞涌动」后击杀自动回弹且长出 4 根自动锁敌高暴触须，按住左键不用瞄准就能清屏！"}
+        {
+          "name": "视使之触（Ocucor）",
+          "tag": "强力变体",
+          "note": "氏族能量实验室制作；装上「灵煞涌动」后击杀自动回弹且长出 4 根自动锁敌高暴触须，按住左键不用瞄准就能清屏！"
+        }
       ],
       "obtainHint": "氏族能量实验室蓝图 + 专属卡「灵煞涌动（Sentient Surge）」（午夜电波/玩家交易）",
-      "scenarios": ["钢铁清图", "仲裁与生存"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
       "scenarioSummary": "全游戏最省手、最无脑的自动锁敌清图副武器！只要不断击杀就能永久保持满层触须与超高暴率/触发，按住开火键逛街清全图。",
       "buildDirection": "灵煞涌动无限续航病毒火（不需换弹，专堆暴伤+多重+火伤触发）",
       "coreMods": [
@@ -734,11 +984,18 @@
       "archetype": "adversary",
       "recommendedVariant": "信条·漫射者（Tenet Plinx · 唯一高阶强力版，无 P 版）",
       "variants": [
-        {"name": "信条·漫射者（Tenet Plinx）", "tag": "强力变体", "note": "帕尔沃斯姐妹武器，无限电池弹药，副射击射出聚怪黑洞并引爆巨额暴击伤害。"}
+        {
+          "name": "信条·漫射者（Tenet Plinx）",
+          "tag": "强力变体",
+          "note": "帕尔沃斯姐妹武器，无限电池弹药，副射击射出聚怪黑洞并引爆巨额暴击伤害。"
+        }
       ],
       "progenitorElement": "毒素（Toxin，一步出病毒）或 火焰（Heat）",
       "obtainHint": "帕尔沃斯姐妹（Sister of Parvos）狩猎获取",
-      "scenarios": ["单体与中断攻坚", "钢铁清图"],
+      "scenarios": [
+        "单体与中断攻坚",
+        "钢铁清图"
+      ],
       "scenarioSummary": "极具爽感的电池高暴手枪：副射击先吸怪再引爆一发超大倍率暴击核弹，兼具聚怪清图与单体秒杀。",
       "buildDirection": "高暴直伤 + 副射击核弹爆发（主吃双暴、多重与强制冲击出血/病毒）",
       "coreMods": [
@@ -762,10 +1019,18 @@
       "archetype": "special",
       "recommendedVariant": "魔典（Grimoire · 剧情赠送唯一版，自带极化与催化剂）",
       "variants": [
-        {"name": "魔典（Grimoire）", "tag": "强力变体", "note": "《墙中低语》剧情赠送，专插「典籍 MOD（Tome Mods）」给战甲白嫖 +60% 技能强度、每秒 +10 回蓝、护盾回复等逆天辅助光环！"}
+        {
+          "name": "魔典（Grimoire）",
+          "tag": "强力变体",
+          "note": "《墙中低语》剧情赠送，专插「典籍 MOD（Tome Mods）」给战甲白嫖 +60% 技能强度、每秒 +10 回蓝、护盾回复等逆天辅助光环！"
+        }
       ],
       "obtainHint": "完成主线《墙中低语》赠送（典籍 MOD 由圣所镜像防御 C 轮掉落或商城组合包/交易获取）",
-      "scenarios": ["重击与辅助", "上毒与工具", "双科研与长线"],
+      "scenarios": [
+        "重击与辅助",
+        "上毒与工具",
+        "双科研与长线"
+      ],
       "scenarioSummary": "几乎所有技能流战甲（如毒妈、犀牛、幻影、大嘴增伤流）的顶级副手挂件！副射击一发闪电球穿过怪群瞬间拉满战甲技能强度与回蓝。",
       "buildDirection": "全辅助典籍工具流（攻速/多重拉满快速充能副射击，插满典籍增益卡）",
       "coreMods": [
@@ -788,11 +1053,23 @@
       "archetype": "incarnon",
       "recommendedVariant": "普通盗贼（Furis · 唯一可装灵化之源！）⚠️ 注意：盗贼双枪 Prime 不可装灵化！",
       "variants": [
-        {"name": "盗贼（Furis）", "tag": "灵化载体", "note": "仅单持普通盗贼（或 MK1-盗贼）可装钢铁回廊灵化之源！灵化后变成近距离喷火光束，是全游戏最恐怖的火伤融怪副手之一，还可带新世间集团卡「纯洁风雷」回血！"},
-        {"name": "盗贼双枪 Prime（Afuris Prime）", "tag": "平替过渡", "note": "属于独立双枪分类，【无法】安装盗贼灵化之源！想玩顶级火伤光束请务必留普通单持盗贼。"}
+        {
+          "name": "盗贼（Furis）",
+          "tag": "灵化载体",
+          "note": "仅单持普通盗贼（或 MK1-盗贼）可装钢铁回廊灵化之源！灵化后变成近距离喷火光束，是全游戏最恐怖的火伤融怪副手之一，还可带新世间集团卡「纯洁风雷」回血！"
+        },
+        {
+          "name": "盗贼双枪 Prime（Afuris Prime）",
+          "tag": "平替过渡",
+          "note": "属于独立双枪分类，【无法】安装盗贼灵化之源！想玩顶级火伤光束请务必留普通单持盗贼。"
+        }
       ],
       "obtainHint": "商城直接买普通盗贼蓝图；灵化底座来自钢铁无尽回廊第 2 周",
-      "scenarios": ["单体与中断攻坚", "钢铁清图", "Boss与执刑官"],
+      "scenarios": [
+        "单体与中断攻坚",
+        "钢铁清图",
+        "Boss与执刑官"
+      ],
       "scenarioSummary": "造价最便宜却伤害爆炸的副手怪兽！灵化后喷出超高触发纯火焰宽光束，配合「次要·耀斑」几秒烧穿钢铁爆破手与高甲精英，插「纯洁风雷」还能边打边吸血。",
       "buildDirection": "灵化纯火/病毒火高触发融怪流（配合次要·耀斑叠 480% 基伤）",
       "coreMods": [
@@ -816,11 +1093,23 @@
       "archetype": "prime",
       "recommendedVariant": "战刃 Prime（Glaive Prime · P 版首选，空中重击引爆强制高额切割）",
       "variants": [
-        {"name": "战刃 Prime（Glaive Prime）", "tag": "Prime 首选", "note": "全游戏最经典的近战投掷核弹，空中按中键重击引爆必定触发高额无视护甲切割流血！"},
-        {"name": "战刃（Glaive）", "tag": "过渡版", "note": "午夜电波兑换，面板远低于 P 版；没买 P 版前建议先用免费的「驱魔之刃（Xoris）」。"}
+        {
+          "name": "战刃 Prime（Glaive Prime）",
+          "tag": "Prime 首选",
+          "note": "全游戏最经典的近战投掷核弹，空中按中键重击引爆必定触发高额无视护甲切割流血！"
+        },
+        {
+          "name": "战刃（Glaive）",
+          "tag": "过渡版",
+          "note": "午夜电波兑换，面板远低于 P 版；没买 P 版前建议先用免费的「驱魔之刃（Xoris）」。"
+        }
       ],
       "obtainHint": "虚空遗物（入库轮换）/ 玩家交易",
-      "scenarios": ["钢铁清图", "单体与中断攻坚", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚",
+        "双科研与长线"
+      ],
       "scenarioSummary": "单手丢出、空中按重击引爆即可炸死整片钢铁重甲怪！强制触发的切割流血完全无视 Grineer 护甲，不需要叠连击就能一炸一片。",
       "buildDirection": "P 版重击投掷强制切割流（起手 2x 初始连击 + 蓄力提速 + 爆炸范围）",
       "coreMods": [
@@ -844,10 +1133,18 @@
       "archetype": "special",
       "recommendedVariant": "驱魔之刃（Xoris · 剧情白送唯一版，现版本配「近战·影响」强度比肩战刃 Prime！）",
       "variants": [
-        {"name": "驱魔之刃（Xoris）", "tag": "强力变体", "note": "完成支线《僵局协议》免费获得！自带无限连击时间与引爆强制电击，插上「近战·影响」一炸全屏 20 米电链清光！"}
+        {
+          "name": "驱魔之刃（Xoris）",
+          "tag": "强力变体",
+          "note": "完成支线《僵局协议》免费获得！自带无限连击时间与引爆强制电击，插上「近战·影响」一炸全屏 20 米电链清光！"
+        }
       ],
       "obtainHint": "完成支线任务《僵局协议》免费获得（切勿误卖！）",
-      "scenarios": ["钢铁清图", "仲裁与生存", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存",
+        "双科研与长线"
+      ],
       "scenarioSummary": "零白金成本的现版本清图真神！空中引爆强制触发电击直接稳定激活「近战·影响（Melee Influence）」，把高额电击/毒气伤害瞬间扩散到周围 20 米全部敌人。",
       "buildDirection": "近战·影响电链投掷爆破流（无限连击+重击引爆全屏电链）",
       "coreMods": [
@@ -871,12 +1168,27 @@
       "archetype": "prime",
       "recommendedVariant": "侍刃 Prime（Nikana Prime · P 版首选） / 龙之侍刃（紫卡顶配变体）",
       "variants": [
-        {"name": "侍刃 Prime（Nikana Prime）", "tag": "Prime 首选", "note": "无紫卡时综合面板最强、攻速与高切割极度丝滑，绝大多数玩家首选 P 版。"},
-        {"name": "龙之侍刃（Dragon Nikana）", "tag": "强力变体", "note": "裂罅倾向高达 5 星，只有手里握着极品紫卡时才推荐投入；无紫卡不如 P 版。"},
-        {"name": "Dex 侍刃（Dex Nikana）", "tag": "平替过渡", "note": "周年纪念免费赠送，未做出 P 版前非常好用的过渡侍刃。"}
+        {
+          "name": "侍刃 Prime（Nikana Prime）",
+          "tag": "Prime 首选",
+          "note": "无紫卡时综合面板最强、攻速与高切割极度丝滑，绝大多数玩家首选 P 版。"
+        },
+        {
+          "name": "龙之侍刃（Dragon Nikana）",
+          "tag": "强力变体",
+          "note": "裂罅倾向高达 5 星，只有手里握着极品紫卡时才推荐投入；无紫卡不如 P 版。"
+        },
+        {
+          "name": "Dex 侍刃（Dex Nikana）",
+          "tag": "平替过渡",
+          "note": "周年纪念免费赠送，未做出 P 版前非常好用的过渡侍刃。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易（龙之侍刃需由普通侍刃合成，切勿误卖普通侍刃）",
-      "scenarios": ["钢铁清图", "单体与中断攻坚"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
       "scenarioSummary": "拔刀斩手感极佳的经典太刀！既可以走 12x 传统平砍切割/近战影响，也可以利用侍刃重击「强制高额切割流血」打拔刀秒精英。",
       "buildDirection": "P 版 12x 连击切割 / 近战·影响电击平砍流（亦支持重击拔刀强制切割）",
       "coreMods": [
@@ -898,10 +1210,17 @@
       "archetype": "prime",
       "recommendedVariant": "皇家拐刃 Prime（Kronen Prime · P 版首选）",
       "variants": [
-        {"name": "皇家拐刃 Prime（Kronen Prime）", "tag": "Prime 首选", "note": "配合「君王架势（Sovereign Outcast）」超高多段判定与强制切割，经久不衰的 P 版平砍名器。"}
+        {
+          "name": "皇家拐刃 Prime（Kronen Prime）",
+          "tag": "Prime 首选",
+          "note": "配合「君王架势（Sovereign Outcast）」超高多段判定与强制切割，经久不衰的 P 版平砍名器。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易",
-      "scenarios": ["钢铁清图", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
       "scenarioSummary": "双拐架势多段打击极快，叠加连击与异常速度一流，既能走纯切割撕裂重甲，也能配「近战·影响」快速扩散电链。",
       "buildDirection": "P 版 12x 双暴高频平砍（近战·影响电击流 或 传统病毒切割流）",
       "coreMods": [
@@ -924,10 +1243,17 @@
       "archetype": "prime",
       "recommendedVariant": "关刀 Prime（Guandao Prime · P 版首选，高暴高范围长柄标杆）",
       "variants": [
-        {"name": "关刀 Prime（Guandao Prime）", "tag": "Prime 首选", "note": "32% 超高基础暴率 + 3米长攻击距离，长柄无脑按 E 平砍体验极佳。"}
+        {
+          "name": "关刀 Prime（Guandao Prime）",
+          "tag": "Prime 首选",
+          "note": "32% 超高基础暴率 + 3米长攻击距离，长柄无脑按 E 平砍体验极佳。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易（普通关刀在氏族天诺实验室）",
-      "scenarios": ["钢铁清图", "仲裁与生存"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
       "scenarioSummary": "大开大合的长柄旋风割草武器！高基础暴击率与大攻击范围让它在日常生存、防御与钢铁清图中手感非常畅快。",
       "buildDirection": "P 版 12x 大范围双暴平砍（配近战·影响电击 或 病毒切）",
       "coreMods": [
@@ -950,10 +1276,17 @@
       "archetype": "prime",
       "recommendedVariant": "欧特鲁斯 Prime（Orthos Prime · P 版首选，常驻遗物超亲民）",
       "variants": [
-        {"name": "欧特鲁斯 Prime（Orthos Prime）", "tag": "Prime 首选", "note": "常驻遗物最容易刷出的强力 P 版长柄！超高攻速与 36% 高基础触发，极其契合「近战·影响」电链流。"}
+        {
+          "name": "欧特鲁斯 Prime（Orthos Prime）",
+          "tag": "Prime 首选",
+          "note": "常驻遗物最容易刷出的强力 P 版长柄！超高攻速与 36% 高基础触发，极其契合「近战·影响」电链流。"
+        }
       ],
       "obtainHint": "常驻虚空遗物 / 极低白金玩家交易",
-      "scenarios": ["钢铁清图", "仲裁与生存"],
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
       "scenarioSummary": "萌新到老手都百搭的常驻 P 版长柄！造价极低、攻速极快、高触发与高切割占比，装上「近战·影响」立马就能爽刷钢铁。",
       "buildDirection": "P 版高触发高速平砍 + 近战·影响电链清图流",
       "coreMods": [
@@ -976,10 +1309,17 @@
       "archetype": "prime",
       "recommendedVariant": "收割者 Prime（Reaper Prime · 仅存在 P 版，镰刀重击强制切割经典）",
       "variants": [
-        {"name": "收割者 Prime（Reaper Prime）", "tag": "Prime 首选", "note": "高暴高爆伤镰刀，重击必定触发巨额切割流血，一刀砍死钢铁高甲精英与爆破手。"}
+        {
+          "name": "收割者 Prime（Reaper Prime）",
+          "tag": "Prime 首选",
+          "note": "高暴高爆伤镰刀，重击必定触发巨额切割流血，一刀砍死钢铁高甲精英与爆破手。"
+        }
       ],
       "obtainHint": "虚空遗物（入库轮换）/ 玩家交易",
-      "scenarios": ["单体与中断攻坚", "重击与辅助"],
+      "scenarios": [
+        "单体与中断攻坚",
+        "重击与辅助"
+      ],
       "scenarioSummary": "镰刀分类自带重击强制切割流血！收割者 Prime 面板均衡、起手极快，是经典的重击秒杀型近战。",
       "buildDirection": "P 版重击强制切割流（初始连击起手 + 双暴 + 镀层元素师放大流血）",
       "coreMods": [
@@ -1003,10 +1343,18 @@
       "archetype": "incarnon",
       "recommendedVariant": "憎恨（Hate · 追猎者掉落唯一版，可装灵化之源与专属卡「灼热憎恨」）",
       "variants": [
-        {"name": "憎恨（Hate）", "tag": "灵化载体", "note": "普通形态即是顶级重击强制切割镰刀；装上钢铁回廊第 2 周灵化后挥砍发射爆炸火焰刀波，兼顾单体与远程清图！"}
+        {
+          "name": "憎恨（Hate）",
+          "tag": "灵化载体",
+          "note": "普通形态即是顶级重击强制切割镰刀；装上钢铁回廊第 2 周灵化后挥砍发射爆炸火焰刀波，兼顾单体与远程清图！"
+        }
       ],
       "obtainHint": "追猎者（Stalker）稀有掉落蓝图（切勿误卖！）；灵化底座在钢铁回廊第 2 周",
-      "scenarios": ["单体与中断攻坚", "钢铁清图", "重击与辅助"],
+      "scenarios": [
+        "单体与中断攻坚",
+        "钢铁清图",
+        "重击与辅助"
+      ],
       "scenarioSummary": "普通形态靠重击强制切割秒杀精英，拿到灵化后平砍也能射出高暴火伤刀波，配合专属卡「灼热憎恨（Burning Hate）」输出极为炸裂。",
       "buildDirection": "重击强制切割流（未灵化） / 灵化平砍火波 + 近战·影响或折磨流",
       "coreMods": [
@@ -1028,10 +1376,18 @@
       "archetype": "special",
       "recommendedVariant": "和谐（Harmony · 玉影任务唯一版，独一无二的异常瞬间引爆机制）",
       "variants": [
-        {"name": "和谐（Harmony）", "tag": "强力变体", "note": "天王星升天任务（玉影版本）获取；重击命中时把敌人身上所有持续异常（切割/火/毒/电）的剩余伤害【瞬间一次性结算】，轻松一刀砍出千万/上亿核弹伤害！"}
+        {
+          "name": "和谐（Harmony）",
+          "tag": "强力变体",
+          "note": "天王星升天任务（玉影版本）获取；重击命中时把敌人身上所有持续异常（切割/火/毒/电）的剩余伤害【瞬间一次性结算】，轻松一刀砍出千万/上亿核弹伤害！"
+        }
       ],
       "obtainHint": "天王星「布鲁图斯（升天）」任务掉落 / 飞船奥迪斯微粒兑换",
-      "scenarios": ["单体与中断攻坚", "Boss与执刑官", "重击与辅助"],
+      "scenarios": [
+        "单体与中断攻坚",
+        "Boss与执刑官",
+        "重击与辅助"
+      ],
       "scenarioSummary": "一刀秒杀最高难度中断爆破手与高血精英的怪物级镰刀！不需要等切割慢慢跳完，重击直接瞬间引爆全部异常总伤害，还能吃「近战·折磨」翻倍结算。",
       "buildDirection": "重击异常核弹流（堆高异常持续时间+异常伤害+双暴+近战·折磨，引爆伤害翻几倍！）",
       "coreMods": [
@@ -1054,10 +1410,18 @@
       "archetype": "incarnon",
       "recommendedVariant": "双雄（Praedos · 扎里曼原生灵化，14 段常驻可造，全游戏第一跑酷+清图双拐）",
       "variants": [
-        {"name": "双雄（Praedos）", "tag": "灵化载体", "note": "14 段卡瓦莱罗常驻蓝图；进化词条直接给战甲常驻 +20% 跑酷速度与 +30% 滑行速度，就算不掏出来砍也是全游戏最强跑图挂件，掏出来配近战影响同样能秒钢铁！"}
+        {
+          "name": "双雄（Praedos）",
+          "tag": "灵化载体",
+          "note": "14 段卡瓦莱罗常驻蓝图；进化词条直接给战甲常驻 +20% 跑酷速度与 +30% 滑行速度，就算不掏出来砍也是全游戏最强跑图挂件，掏出来配近战影响同样能秒钢铁！"
+        }
       ],
       "obtainHint": "扎里曼号 · 卡瓦莱罗声望兑换蓝图（14 段可用，常驻）",
-      "scenarios": ["钢铁清图", "重击与辅助", "双科研与长线"],
+      "scenarios": [
+        "钢铁清图",
+        "重击与辅助",
+        "双科研与长线"
+      ],
       "scenarioSummary": "14 段必做神器！进化自带永久跑酷提速与滑行提速（只要背在背上就生效），刷图跑得飞快；近战切出来变灵化后攻击范围飙升，配「近战·影响」平砍横扫钢铁。",
       "buildDirection": "跑酷挂件 + 12x 高频平砍近战·影响电链流（进化优先选跑酷速度+范围）",
       "coreMods": [
@@ -1080,10 +1444,17 @@
       "archetype": "prime",
       "recommendedVariant": "格拉姆 Prime（Gram Prime · P 版首选，高暴高触发高切割经典巨剑）",
       "variants": [
-        {"name": "格拉姆 Prime（Gram Prime）", "tag": "Prime 首选", "note": "32% 暴率 + 32% 触发的顶级双修面板，缺点是基础攻速偏慢，插攻速卡后大风车砍瓜切菜。"}
+        {
+          "name": "格拉姆 Prime（Gram Prime）",
+          "tag": "Prime 首选",
+          "note": "32% 暴率 + 32% 触发的顶级双修面板，缺点是基础攻速偏慢，插攻速卡后大风车砍瓜切菜。"
+        }
       ],
       "obtainHint": "虚空遗物 / 玩家交易",
-      "scenarios": ["钢铁清图", "单体与中断攻坚"],
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
       "scenarioSummary": "老牌顶级重剑，双暴与双修面板非常扎实；配「撕裂鹤翼（Cleaving Whirlwind）」大风车转圈清怪视觉与手感都很带感。",
       "buildDirection": "P 版 12x 双修重剑平砍（必带攻速卡补手感，配近战·影响或病毒切）",
       "coreMods": [
@@ -1096,6 +1467,364 @@
       "arcane": "近战·影响（Melee Influence）或 近战·暴露（Melee Exposure）",
       "rivenPriority": "优先：攻击速度 / 攻击范围 / 暴击伤害 / 电击；无伤负：处决 / 滑暴",
       "sourceUrl": "https://wiki.warframe.com/w/Gram_Prime"
+    },
+    {
+      "id": "build:coda-bassocyst",
+      "english": "Coda Bassocyst",
+      "nameZh": "终幕·低音爆囊",
+      "slot": "primary",
+      "weaponClass": "声波发射霰弹枪",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·低音爆囊（Coda Bassocyst · 终幕系列最顶主武器之一，直接 5 福马升 40 级）",
+      "progenitorElement": "磁力（破卓越者超宏+独立元素）或 火焰/毒素",
+      "variants": [
+        {
+          "name": "终幕·低音爆囊（Coda Bassocyst）",
+          "tag": "终幕首选",
+          "note": "Update 38.5《科腐者安可》推出，击败科技细胞终幕者换活体心肌细胞于埃莉诺处兑换。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞（Live Heartcells）兑换",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "自带高额冲击与范围爆炸声波！副射击释放追踪声波标记敌人触发怜悯处决并给主射叠海量多重与伤害，清图和打精英都非常霸道。",
+      "buildDirection": "终幕版新版爆炸清屏 / 1999 磁力破超宏（副射标记叠伤 + 镀层地狱 + 镀层精通）",
+      "coreMods": [
+        "镀层地狱（Galvanized Hell）",
+        "镀层精通（Galvanized Savvy）",
+        "暴击减速（Critical Deceleration）",
+        "摧枯拉朽 Prime（Primed Ravage）",
+        "冷酷冰霜 + 炽烈装填（组爆炸）",
+        "磁力冲击（1999 磁力单卡破超宏）"
+      ],
+      "arcane": "主要·无情（Primary Merciless）或 主要·霜冻",
+      "rivenPriority": "优先：多重射击 / 暴击伤害 / 暴击几率 / 元素；无伤负：变焦 / 穿刺",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Bassocyst"
+    },
+    {
+      "id": "build:dual-coda-torxica",
+      "english": "Dual Coda Torxica",
+      "nameZh": "终幕·孢蚀双枪",
+      "slot": "secondary",
+      "weaponClass": "全自动孢子双枪",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·孢蚀双枪（Dual Coda Torxica · 终幕副武器人气王，直接极化至 40 级）",
+      "progenitorElement": "火焰（叠次要耀斑）或 磁力（1999 破超宏）",
+      "variants": [
+        {
+          "name": "终幕·孢蚀双枪（Dual Coda Torxica）",
+          "tag": "终幕首选",
+          "note": "Update 38.5 终幕系列独有双枪，击杀自动向周围扩散冰冻孢子触发控制与易伤！"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "击杀目标会爆出自动传染的孢子并给周围敌人挂冰冻异常！天然契合高暴伤冰冻增伤与「次要·耀斑 / 爆发」清图体系。",
+      "buildDirection": "终幕版高频爆炸/病毒火 + 自动冰孢子联动（兼顾控场与持续融怪）",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层射术（Galvanized Shot）",
+        "匍匐靶心（Creeping Bullseye）",
+        "弱点专精 Prime（Primed Target Cracker）",
+        "致命洪流（Lethal Torrent）",
+        "火焰装填 Prime + 磁力威力 / 毒冰元素"
+      ],
+      "arcane": "次要·耀斑（Secondary Cascadia Flare）或 次要·霜冻/爆发",
+      "rivenPriority": "优先：多重射击 / 暴击伤害 / 射速 / 毒素或火焰；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Dual_Coda_Torxica"
+    },
+    {
+      "id": "build:coda-pathocyst",
+      "english": "Coda Pathocyst",
+      "nameZh": "终幕·病囊飞刃",
+      "slot": "melee",
+      "weaponClass": "疫变战刃",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·病囊飞刃（Coda Pathocyst · Update 38.5 顶级战刃，自带病毒+高暴伤+蛆虫）",
+      "progenitorElement": "电击（激活近战影响！）或 火焰/毒素",
+      "variants": [
+        {
+          "name": "终幕·病囊飞刃（Coda Pathocyst）",
+          "tag": "终幕首选",
+          "note": "对比普通病囊飞刃暴击/触发/基础伤害全面暴涨，且电击基因完美对接近战·影响！"
+        },
+        {
+          "name": "病囊飞刃（Pathocyst）",
+          "tag": "过渡版",
+          "note": "热美亚/狂热主教掉落，水满过渡即可。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线",
+        "单体与中断攻坚"
+      ],
+      "scenarioSummary": "自带原生病毒伤害的顶级投掷战刃！引爆自带大范围爆炸与生成干扰蛆虫，选电击基因直接玩「病毒+近战影响电链」双扩散，强度比肩甚至反超战刃 Prime！",
+      "buildDirection": "电击基因 + 近战影响双扩散引爆（或高暴重击病毒爆裂流）",
+      "coreMods": [
+        "牺牲斩铁（Sacrificial Steel）",
+        "镀层元素师（Galvanized Elementalist）",
+        "易爆速返（Volatile Quick Return）",
+        "杀伤计数（Killing Blow）",
+        "肢解 Prime（Primed Pressure Point / Organ Shatter）",
+        "电击触点（纯电激活影响）"
+      ],
+      "arcane": "近战·影响（Melee Influence · 20米全屏扩散病毒+电）",
+      "rivenPriority": "优先：暴击伤害 / 暴击几率 / 初始连击 / 电击或基伤；无伤负：滑行暴击 / 穿刺",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Pathocyst"
+    },
+    {
+      "id": "build:coda-motovore",
+      "english": "Coda Motovore",
+      "nameZh": "终幕·噬轮",
+      "slot": "melee",
+      "weaponClass": "物理特化锯轮战锤",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·噬轮（Coda Motovore · 物理卡三倍收益奇观战锤）",
+      "progenitorElement": "电击（近战影响）或 毒素/磁力",
+      "variants": [
+        {
+          "name": "终幕·噬轮（Coda Motovore）",
+          "tag": "终幕首选",
+          "note": "Update 38.5 原创终幕武器，根据最高物理伤害类型赋予额外 3 倍物理 MOD 收益与范围/攻速/触发形态！"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "钢铁清图",
+        "重击与辅助"
+      ],
+      "scenarioSummary": "极富特色的物理机制战锤：插冲击卡变超大范围攻速轮、插切割卡拉满触发率与流血、插穿刺卡提暴击倍率，且享受 3 倍物理卡数值增幅！",
+      "buildDirection": "物理锯轮特化（切割/冲击卡吃 3 倍增幅）+ 近战影响电链或重击震地",
+      "coreMods": [
+        "重创 / 锯齿利刃（高额物理卡吃3倍特效！）",
+        "急进猛突（Blood Rush）",
+        "创口溃烂（Weeping Wounds）",
+        "镀层钢铁（Galvanized Steel）",
+        "电击触点（纯电影响）",
+        "狂战士之怒 + 剑风 Prime"
+      ],
+      "arcane": "近战·影响（Melee Influence）或 近战·暴怒",
+      "rivenPriority": "优先：暴击伤害 / 范围 / 攻速 / 物理伤或电击；无伤负：滑行暴击",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Motovore"
+    },
+    {
+      "id": "build:coda-sporothrix",
+      "english": "Coda Sporothrix",
+      "nameZh": "终幕·孢丝感染枪",
+      "slot": "primary",
+      "weaponClass": "延迟爆裂狙击枪",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·孢丝感染枪（Coda Sporothrix · 必配专属集团卡「不稳定变异体」清屏！）",
+      "progenitorElement": "火焰（组爆炸/病毒火）或 磁力",
+      "variants": [
+        {
+          "name": "终幕·孢丝感染枪（Coda Sporothrix）",
+          "tag": "终幕首选",
+          "note": "大幅补强了装填与触发面板，配专属集团卡「不稳定变异体」穿透+扩大爆炸半径直接变身清屏神器！"
+        },
+        {
+          "name": "孢丝感染枪（Sporothrix）",
+          "tag": "过渡版",
+          "note": "火卫二隔离库赏金掉落，零件极难刷，有终幕版直接换终幕版。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "极低基础暴率但逆天 3.0x 暴伤底子 + 超高触发率！插专属集团卡「不稳定变异体」后自带穿透与超大爆炸倒刺，走新版爆炸或配战甲固定暴率（主教/赋能复仇者/猫）伤害炸裂！",
+      "buildDirection": "专属集团卡「不稳定变异体」+ 新版爆炸/病毒火（或配赋能复仇者打固定暴击）",
+      "coreMods": [
+        "不稳定变异体（Volatile Variant · 核心集团卡！）",
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "步枪元素师（Rifle Elementalist）",
+        "白霜弹头 + 铝热焊弹（组新版爆炸！）",
+        "卑劣加速 + 低温弹头 Prime / 磁力弹容"
+      ],
+      "arcane": "主要·无情（Primary Merciless）或 主要·关键（配复仇者）",
+      "rivenPriority": "优先：多重射击 / 触发几率 / 暴击伤害（配复仇者）/ 元素；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Sporothrix"
+    },
+    {
+      "id": "build:ax-52",
+      "english": "AX-52",
+      "nameZh": "AX-52",
+      "slot": "primary",
+      "weaponClass": "1999 战术突击步枪",
+      "archetype": "special",
+      "recommendedVariant": "AX-52（1999 标志性步枪 · 必配专属「生物密码」集团卡玩爆头无限弹药！）",
+      "variants": [
+        {
+          "name": "AX-52",
+          "tag": "唯一主力",
+          "note": "霍瓦尼亚阿米尔声望兑换，腰射 +60% 弹药效率，瞄准爆头 +400% 额外暴率（配生物密码再给海量毒气/磁力与爆头免消耗）！"
+        }
+      ],
+      "obtainHint": "1999 霍瓦尼亚商场阿米尔（Amir）声望商店购买蓝图",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
+      "scenarioSummary": "极富打击感的 1999 经典步枪！瞄准爆头自带逆天暴击倍率加成，配合 1999 专属集团卡「生物密码（Biotic Rounds）」能同时挂病毒与磁力并大幅强化弱点输出。",
+      "buildDirection": "瞄准爆头暴伤流（配生物密码集团卡 + 主要·关键/死首）",
+      "coreMods": [
+        "生物密码（Biotic Rounds · 专属集团卡）",
+        "镀层膛室（Galvanized Chamber）",
+        "镀层瞄准（Galvanized Scope）",
+        "弱点感应（Vital Sense）",
+        "猎人战备 / 步枪元素师",
+        "低温弹头 Prime + 恶性力场（或纯火/爆炸）"
+      ],
+      "arcane": "主要·关键（Primary Crux · 1999 爆头弹药效率+300%触发）或 主要·死首",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 毒素或冰冻 / 射速；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/AX-52"
+    },
+    {
+      "id": "build:vesper-77",
+      "english": "Vesper 77",
+      "nameZh": "夜语者 77",
+      "slot": "secondary",
+      "weaponClass": "1999 弱点消音手枪",
+      "archetype": "special",
+      "recommendedVariant": "夜语者 77（Vesper 77 · 1999 弱点一枪秒神枪，必配专属「铅弹瞄具」集团卡！）",
+      "variants": [
+        {
+          "name": "夜语者 77（Vesper 77）",
+          "tag": "唯一主力",
+          "note": "1999 霍瓦尼亚赏金 / 阿米尔商店获取，开镜自动标红弱点并赋予巨额弱点暴伤，配铅弹瞄具打毒气/爆炸一枪清一片！"
+        }
+      ],
+      "obtainHint": "1999 霍瓦尼亚赏金任务或商场阿米尔处兑换",
+      "scenarios": [
+        "单体与中断攻坚",
+        "钢铁清图"
+      ],
+      "scenarioSummary": "专为精准弱点射击设计的消音神枪！配合专属集团卡「铅弹瞄具（Leaded Gas）」打中弱点立刻给周围挂毒气并叠加高额触发，一枪爆头就能靠毒气云秒杀成群钢铁重甲。",
+      "buildDirection": "弱点毒气核爆流（专属铅弹瞄具 + 次要·死首 / 精确）",
+      "coreMods": [
+        "铅弹瞄具（Leaded Gas · 专属核心集团卡）",
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层准星（Galvanized Crosshairs）",
+        "弱点专精 Prime（Primed Target Cracker）",
+        "手枪元素师（Pistol Elementalist）",
+        "致命洪流 + 火焰装填 Prime / 磁力威力"
+      ],
+      "arcane": "次要·死首（Secondary Deadhead）或 次要·精准",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 毒素或火焰；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Vesper_77"
+    },
+    {
+      "id": "build:thalys",
+      "english": "Thalys",
+      "nameZh": "大力士",
+      "slot": "melee",
+      "weaponClass": "织岛者灵化重型镰刀",
+      "archetype": "incarnon",
+      "recommendedVariant": "大力士（Thalys · Update 39《织岛者》专属灵化重型镰刀，无需转接器自带 5 档进化！）",
+      "variants": [
+        {
+          "name": "大力士（Thalys）",
+          "tag": "原生灵化",
+          "note": "Update 39《织岛者》全新原生灵化武器（类似双雄/凤殁，自带灵化进化，直接极化毕业）。"
+        }
+      ],
+      "obtainHint": "Update 39《织岛者》双衍王境「学者登陆点 / 织岛者」节点掉落蓝图与材料",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "Update 39《织岛者》重磅原生灵化重型镰刀！攻击可在敌人身上植入虚空玻璃碎片并引爆造成大范围爆发伤害，完美兼容重击强制切割与「近战·影响」电链双流派。",
+      "buildDirection": "灵化碎片引爆 + 近战·影响电链清屏（或重击强制切割秒精英）",
+      "coreMods": [
+        "异况超量（Condition Overload）",
+        "急进猛突（Blood Rush）",
+        "创口溃烂（Weeping Wounds）",
+        "镀层钢铁（Galvanized Steel）",
+        "镀层元素师（Galvanized Elementalist）",
+        "电击触点 + 剑风 Prime + 狂战士之怒"
+      ],
+      "arcane": "近战·影响（Melee Influence）或 近战·苦痛（重击流）",
+      "rivenPriority": "优先：暴击伤害 / 攻击范围 / 攻击速度 / 电击；无伤负：滑行暴击 / 穿刺",
+      "sourceUrl": "https://wiki.warframe.com/w/Thalys"
+    },
+    {
+      "id": "build:vinquibus",
+      "english": "Vinquibus",
+      "nameZh": "制胜者",
+      "slot": "primary",
+      "weaponClass": "双槽刺刀步枪（主+近）",
+      "archetype": "special",
+      "recommendedVariant": "制胜者（Vinquibus · Update 41《旧日和平》首款主+近联动刺刀武器！）",
+      "variants": [
+        {
+          "name": "制胜者（Vinquibus）",
+          "tag": "首款刺刀双槽",
+          "note": "Update 41《旧日和平》战甲 Uriel 标志性武器，同时占据主武器与近战武器槽，枪击与近战互相叠加巨额 Buff！"
+        }
+      ],
+      "obtainHint": "Update 41《旧日和平》相关活动与商店获取",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
+      "scenarioSummary": "游戏史上第一把「刺刀」双槽武器：精准枪击强化近战伤害与暴击，近战击杀反哺步枪输出与装填，适合喜欢枪刀无缝切换节奏的玩家。",
+      "buildDirection": "枪刀双向叠层循环（步枪端走爆头/磁力破超宏，近战端走电链或重击收割）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "致命延迟（Critical Delay）",
+        "弱点感应（Vital Sense）",
+        "磁力弹容（1999 磁力单卡）",
+        "白霜弹头 + 铝热焊弹（或病毒切）"
+      ],
+      "arcane": "主要·死首（或 主要·无情）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 射速；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Vinquibus"
+    },
+    {
+      "id": "build:enkaus",
+      "english": "Enkaus",
+      "nameZh": "绘墨",
+      "slot": "primary",
+      "weaponClass": "溶解光束步枪",
+      "archetype": "special",
+      "recommendedVariant": "绘墨（Enkaus · Update 42《绘影者》最新机制光束步枪）",
+      "variants": [
+        {
+          "name": "绘墨（Enkaus）",
+          "tag": "Update 42 新枪",
+          "note": "Update 42《绘影者》Follie 标志性光束步枪，可给敌人染墨并在低血线直接溶解处决目标！"
+        }
+      ],
+      "obtainHint": "Update 42《绘影者》任务与中继站相关商店获取",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "2026 年 Update 42 最新登场的墨水光束步枪！超高触发频率配合墨迹溶解处决机制，非常契合新版「爆炸」连环殉爆或「病毒+火/磁力」高速融怪。",
+      "buildDirection": "高触发新版爆炸连环溶解（或病毒火+1999磁力破超宏）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "卑劣加速（Vile Acceleration）",
+        "步枪元素师（Rifle Elementalist）",
+        "白霜弹头 + 铝热焊弹（组新版爆炸）",
+        "致命延迟 + 弱点感应"
+      ],
+      "arcane": "主要·关键（Primary Crux · 省弹药+300%触发）或 主要·无情",
+      "rivenPriority": "优先：多重射击 / 暴击伤害 / 触发几率 / 射速；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Enkaus"
     }
   ]
 }

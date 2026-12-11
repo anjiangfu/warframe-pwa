@@ -1,5 +1,7 @@
 import type {WarframeBuildGuide} from './warframe-builds';
+import {BESPOKE_WEAPON_LOADOUTS} from './weapon-arsenal-presets';
 import type {WeaponBuildGuide} from './weapon-builds';
+import {evaluateWeaponKeep} from './weapon-keep';
 
 export type ArsenalSlotKey = 'A' | 'B' | 'C';
 
@@ -148,403 +150,34 @@ function detectWeaponElement(guide: WeaponBuildGuide): {badge: string; tone: Ars
   return {badge: '🔥 病毒 + 火', tone: 'viral-heat'};
 }
 
-// Hand-tuned Arsenal Config A / B / C for iconic weapons
-const SIGNATURE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
-  'incarnon:torid': [
-    {
-      slot: 'A',
-      shortLabel: '配置 A · 病毒火通吃',
-      elementBadge: '🔥 病毒 + 火',
-      elementTone: 'viral-heat',
-      usageBadge: '日常 + 钢铁清图',
-      mods: [
-        m('镀层膛室', '多重射击', 'galv'),
-        m('致命延迟', '暴击几率', 'crit'),
-        m('弱点感应', '暴击伤害', 'crit'),
-        m('卑劣加速', '射速拉满', 'utility'),
-        m('低温弹头 Prime', '与自带毒组病毒', 'element'),
-        m('地狱火 / 铝热焊弹', '火焰半剥甲烧融', 'element'),
-        m('猎人战备', '暴击补切割', 'crit'),
-        m('镀层才能 / 步枪紫卡', '直伤或紫卡位', 'galv'),
-      ],
-      arcane: '主要·无情（Primary Merciless）',
-      exilus: '凶恶延伸（+光束射程）',
-      summary: '无脑通吃日常与钢铁之路：自带毒素只需插 1 张冰卡直接合成病毒，配火焰或猎人战备无需战甲剥甲也能秒怪。',
-    },
-    {
-      slot: 'B',
-      shortLabel: '配置 B · 腐蚀冰攻坚',
-      elementBadge: '🧪 腐蚀 + 冰',
-      elementTone: 'corrosive-cold',
-      usageBadge: '绿石 / 钢铁攻坚',
-      mods: [
-        m('镀层膛室', '多重射击', 'galv'),
-        m('致命延迟', '暴击几率', 'crit'),
-        m('弱点感应', '暴击伤害', 'crit'),
-        m('卑劣加速', '射速', 'utility'),
-        m('高压电流', '与自带毒组腐蚀', 'element'),
-        m('低温弹头 Prime', '纯冰冻触发霜冻', 'element'),
-        m('重口径 / 膛线', '高额基伤', 'galv'),
-        m('阵营歧视 Prime / 紫卡', '独立乘区', 'utility'),
-      ],
-      arcane: '主要·霜冻（Primary Frostbite · 暴伤+多重）',
-      exilus: '凶恶延伸（+光束射程）',
-      summary: '毒妈/绿石玩家天花板配卡：电+自带毒组腐蚀配合 2 绿石 100% 剥甲，冰冻直接叠满「主要·霜冻」海量暴伤与多重！',
-    },
-    {
-      slot: 'C',
-      shortLabel: '配置 C · 爆炸电清屏',
-      elementBadge: '💥 爆炸 + 毒',
-      elementTone: 'blast',
-      usageBadge: '高密怪生存割草',
-      mods: [
-        m('镀层膛室', '多重射击', 'galv'),
-        m('致命延迟', '暴击几率', 'crit'),
-        m('弱点感应', '暴击伤害', 'crit'),
-        m('卑劣加速', '极限叠层', 'utility'),
-        m('白霜弹头', '冰（合爆炸）', 'element'),
-        m('铝热焊弹', '火（合爆炸）', 'element'),
-        m('步枪元素师', '异常伤害+装填', 'element'),
-        m('火焰风暴 / 紫卡', '扩大链式范围', 'utility'),
-      ],
-      arcane: '主要·枯萎（Primary Blight · 暴伤+多重）',
-      exilus: '凶恶延伸',
-      summary: '护甲改版后高密生存极爽清屏玩法：光束瞬间叠满 10 层新版爆炸连环殉爆，自带毒素还能顺带触发「主要·枯萎」。',
-    },
-  ],
-  'incarnon:burston': [
-    {
-      slot: 'A',
-      shortLabel: '配置 A · 病毒火日常',
-      elementBadge: '🔥 病毒 + 火',
-      elementTone: 'viral-heat',
-      usageBadge: '日常 + 钢铁清图',
-      mods: [
-        m('镀层膛室', '多重射击', 'galv'),
-        m('镀层才能', '异况直伤', 'galv'),
-        m('致命延迟', '暴击几率', 'crit'),
-        m('弱点感应', '暴击伤害', 'crit'),
-        m('镀金真相', '集团卡 +80% 射速', 'augment'),
-        m('低温弹头 Prime', '冰（组病毒）', 'element'),
-        m('恶性力场', '毒（组病毒）', 'element'),
-        m('猎人战备 / 紫卡', '补切割或紫卡', 'crit'),
-      ],
-      arcane: '主要·无情（或 主要·死首）',
-      exilus: '稳如泰山 Prime',
-      summary: '灵化形态自带火焰伤害，插冰+毒直接变病毒火！装上「镀金真相」射速拉满，600 发激光泼水停不下来。',
-    },
-    {
-      slot: 'B',
-      shortLabel: '配置 B · 腐蚀火破甲',
-      elementBadge: '🧪 腐蚀 + 火',
-      elementTone: 'corrosive-cold',
-      usageBadge: '钢铁高波 / 科研',
-      mods: [
-        m('镀层膛室', '多重射击', 'galv'),
-        m('镀层才能', '异况直伤', 'galv'),
-        m('致命延迟', '暴击几率', 'crit'),
-        m('弱点感应', '暴击伤害', 'crit'),
-        m('镀金真相', '集团卡 +80% 射速', 'augment'),
-        m('风暴使者', '电（组腐蚀）', 'element'),
-        m('恶性力场', '毒（组腐蚀）', 'element'),
-        m('阵营歧视 / 撕裂 Prime', '穿透或歧视', 'utility'),
-      ],
-      arcane: '主要·死首（爆头高伤+低后坐）',
-      exilus: '稳如泰山 Prime',
-      summary: '战甲有「滋养」附病毒或插 2 颗绿源力石时切这套：腐蚀+自带火焰直接破全甲，单体融化 400 级爆破手。',
-    },
-  ],
-  'incarnon:dual-toxocyst': [
-    {
-      slot: 'A',
-      shortLabel: '配置 A · 病毒火耀斑',
-      elementBadge: '🔥 病毒 + 火',
-      elementTone: 'viral-heat',
-      usageBadge: '钢铁清图 + 攻坚',
-      mods: [
-        m('镀层扩散', '多重射击', 'galv'),
-        m('镀层射术', '异况直伤', 'galv'),
-        m('匍匐靶心', '暴击几率', 'crit'),
-        m('弱点专精 Prime', '暴击伤害', 'crit'),
-        m('致命洪流', '射速+多重', 'utility'),
-        m('深层冷冻', '与爆头毒组病毒', 'element'),
-        m('火焰装填 Prime', '高比重火焰', 'element'),
-        m('强力追踪 / 紫卡', '穿透或紫卡', 'utility'),
-      ],
-      arcane: '次要·耀斑（Secondary Cascadia Flare · +480% 基伤）',
-      exilus: '稳定手枪',
-      summary: '爆头自带毒素！单插冰卡自动合病毒，再配「火焰装填 Prime」瞬间叠满「次要·耀斑」，全游戏副手清图天花板。',
-    },
-    {
-      slot: 'B',
-      shortLabel: '配置 B · 腐蚀冰攻坚',
-      elementBadge: '🧪 腐蚀 + 冰',
-      elementTone: 'corrosive-cold',
-      usageBadge: '绿石 / 中断秒怪',
-      mods: [
-        m('镀层扩散', '多重射击', 'galv'),
-        m('镀层射术', '异况直伤', 'galv'),
-        m('匍匐靶心', '暴击几率', 'crit'),
-        m('弱点专精 Prime', '暴击伤害', 'crit'),
-        m('致命洪流', '射速+多重', 'utility'),
-        m('惊厥 Prime', '与爆头毒组腐蚀', 'element'),
-        m('低温弹头 / 冻伤', '补冰暴伤', 'element'),
-        m('神枪手 / 紫卡', '爆头或紫卡', 'utility'),
-      ],
-      arcane: '次要·死首（或 次要·爆发）',
-      exilus: '稳定手枪',
-      summary: '打高甲中断或配毒妈/肥宅滋养时切换：爆头自带毒自动变腐蚀，配合超高射速跳弹 1 秒融化重甲爆破手。',
-    },
-  ],
-  'incarnon:laetum': [
-    {
-      slot: 'A',
-      shortLabel: '配置 A · 病毒火非暴',
-      elementBadge: '🔥 病毒 + 火（2000%）',
-      elementTone: 'viral-heat',
-      usageBadge: '日常 + 钢铁通吃',
-      mods: [
-        m('镀层扩散', '多重射击', 'galv'),
-        m('镀层射术', '异况直伤', 'galv'),
-        m('致命洪流', '射速+多重', 'utility'),
-        m('黄蜂蛰刺', '高额基伤', 'galv'),
-        m('冻伤', '60/60 冰', 'element'),
-        m('瘟疫手枪', '60/60 毒', 'element'),
-        m('火焰装填 Prime', '高比重火焰', 'element'),
-        m('降暴紫卡 / 射速', '千万别插暴率卡！', 'utility'),
-      ],
-      arcane: '次要·耀斑（Secondary Cascadia Flare）',
-      exilus: '稳定手枪',
-      summary: '经典 2000% 非暴击核弹流：靠极高火焰比重与多重瞬间叠满耀斑，打钢铁杂兵与精英一路平推。',
-    },
-    {
-      slot: 'B',
-      shortLabel: '配置 B · 辐射火执刑官',
-      elementBadge: '☢ 辐射 + 火（Boss）',
-      elementTone: 'radiation',
-      usageBadge: '执刑官 / 科研 Boss',
-      mods: [
-        m('镀层扩散', '多重射击', 'galv'),
-        m('黄蜂蛰刺', '不吃叠层基伤', 'galv'),
-        m('致命洪流', '射速+多重', 'utility'),
-        m('神枪手 / 增压弹匣', '射速爆发', 'utility'),
-        m('惊厥 Prime', '电（组辐射）', 'element'),
-        m('火焰装填 Prime', '火（组辐射）', 'element'),
-        m('炽热焦点 / 降暴紫卡', '补充辐射/基伤', 'element'),
-        m('阵营歧视 Prime', '独立乘区', 'utility'),
-      ],
-      arcane: '次要·无情（或 耀斑）',
-      exilus: '稳定手枪',
-      summary: '专治执刑官与合一众：不依赖击杀叠层，全自动灵化形态一梭子直接打穿伤害衰减 Boss！',
-    },
-  ],
-  'build:kuva-sobek': [
-    {
-      slot: 'A',
-      shortLabel: '配置 A · 毒妈酸性核弹',
-      elementBadge: '🧪 酸性弹药 + 毒链',
-      elementTone: 'corrosive-cold',
-      usageBadge: '毒妈 / 狙男专配',
-      mods: [
-        m('酸性弹药', '核心：45%最大血量爆炸', 'augment'),
-        m('镀层地狱', '多重射击', 'galv'),
-        m('暴击减速', '暴击几率', 'crit'),
-        m('摧枯拉朽 Prime', '暴击伤害', 'crit'),
-        m('抵近射击 Prime', '基伤', 'galv'),
-        m('霰弹枪弹幕', '射速', 'utility'),
-        m('元素卡（配战甲附魔）', '毒/腐蚀/病毒', 'element'),
-        m('镀层精通 / 紫卡', '直伤或紫卡', 'galv'),
-      ],
-      arcane: '主要·无情（或 枯萎）',
-      exilus: '霰弹枪弹药转换',
-      summary: '公认全游戏最顶清屏组合之一：打死 1 个怪触发酸性弹药，吃毒妈「剧毒鞭笞」或牛甲「战吼」双算直接连锁炸穿全图！',
-    },
-    {
-      slot: 'B',
-      shortLabel: '配置 B · 病毒火单刷',
-      elementBadge: '🔥 病毒 + 火',
-      elementTone: 'viral-heat',
-      usageBadge: '任意战甲日常清图',
-      mods: [
-        m('酸性弹药', '群怪收割', 'augment'),
-        m('镀层地狱', '多重射击', 'galv'),
-        m('镀层精通', '异况直伤', 'galv'),
-        m('暴击减速', '暴击几率', 'crit'),
-        m('摧枯拉朽 Prime', '暴击伤害', 'crit'),
-        m('冷酷冰霜', '60/60 冰', 'element'),
-        m('毒性弹幕', '60/60 毒（或自带毒）', 'element'),
-        m('炽烈装填', '基伤+火焰', 'element'),
-      ],
-      arcane: '主要·无情（补装填）',
-      exilus: '霰弹枪弹药转换',
-      summary: '不带毒妈时单走配卡：标准双暴病毒火 + 酸性弹药补刀，日常刷图与低中层钢铁一样爽快。',
-    },
-  ],
-  'build:kuva-nukor': [
-    {
-      slot: 'A',
-      shortLabel: '配置 A · 全元素上毒',
-      elementBadge: '🧪 磁+辐+病毒+火（5异常）',
-      elementTone: 'primer',
-      usageBadge: '近战异况上毒工具',
-      mods: [
-        m('镀层扩散', '多重射击', 'galv'),
-        m('致命洪流', '射速+多重', 'utility'),
-        m('手枪狂暴 / 增压', '极限射速', 'utility'),
-        m('毁灭扩展', '延长连锁射程', 'utility'),
-        m('冻伤', '60/60 冰（组病毒）', 'element'),
-        m('瘟疫手枪', '60/60 毒（组病毒）', 'element'),
-        m('灼痕焦点', '60/60 火', 'element'),
-        m('次要·阻碍（赋能）', '可挂全元素', 'element'),
-      ],
-      arcane: '次要·阻碍（Secondary Encumber · 额外随机异常）',
-      exilus: '弹药转换',
-      summary: '磁力基因自带磁力 + 原生辐射 + 隐藏微波 + 病毒火 + 次要阻碍，0.5 秒给满屏怪挂满 8 种以上异常喂饱近战异况！',
-    },
-    {
-      slot: 'B',
-      shortLabel: '配置 B · 耀斑直伤清图',
-      elementBadge: '🔥 病毒 + 高火直伤',
-      elementTone: 'viral-heat',
-      usageBadge: '日常 + 钢铁清图',
-      mods: [
-        m('镀层扩散', '多重射击', 'galv'),
-        m('镀层射术', '异况直伤', 'galv'),
-        m('致命洪流', '射速+多重', 'utility'),
-        m('弱点专精 Prime', '超高 5x 暴伤底子', 'crit'),
-        m('冻伤', '60/60 冰', 'element'),
-        m('瘟疫手枪', '60/60 毒', 'element'),
-        m('火焰装填 Prime', '高比重火焰叠耀斑', 'element'),
-        m('毁灭扩展 / 赋能复仇者', '配合猫/复仇者出暴', 'utility'),
-      ],
-      arcane: '次要·耀斑（Secondary Cascadia Flare · +480% 基伤）',
-      exilus: '手枪弹药转换',
-      summary: '利用努寇自带逆天 5.0x 暴伤底子（配战甲赋能·复仇者或笑猫/阿达扎猫触发暴击）+ 满层耀斑，直接当主力清图激光枪！',
-    },
-  ],
-  'build:glaive': [
-    {
-      slot: 'A',
-      shortLabel: '配置 A · 引爆强制切割',
-      elementBadge: '🩸 强制切割 + 爆裂',
-      elementTone: 'viral-slash',
-      usageBadge: '日常 + 钢铁通吃',
-      mods: [
-        m('牺牲斩铁', '双倍重击暴率', 'crit'),
-        m('牺牲压迫点', '套装基伤+暴率', 'galv'),
-        m('肢解 Prime', '暴击伤害', 'crit'),
-        m('易爆速返', '+3 米爆炸半径核心', 'utility'),
-        m('杀伤计数', '重击+120%伤', 'crit'),
-        m('并合肢解 / 速攻', '蓄力投掷提速', 'utility'),
-        m('旋风', '飞行速度', 'utility'),
-        m('力量投掷 / 阵营歧视', '连丢3倍独立增伤', 'utility'),
-      ],
-      arcane: '近战·复仇（或 近战·暴怒）',
-      summary: '战刃 Prime 灵魂配卡：蓄力投出后按重击空中引爆，必触大范围无视护甲的强制切割流血，一炸清一片！',
-    },
-    {
-      slot: 'B',
-      shortLabel: '配置 B · 电链影响清屏',
-      elementBadge: '⚡ 纯电（近战影响）',
-      elementTone: 'electric',
-      usageBadge: '高密群怪割草',
-      mods: [
-        m('牺牲斩铁', '重击暴率', 'crit'),
-        m('牺牲压迫点', '基伤', 'galv'),
-        m('肢解 Prime', '暴击伤害', 'crit'),
-        m('易爆速返', '爆炸范围', 'utility'),
-        m('杀伤计数', '重击伤害', 'crit'),
-        m('电击触点', '纯电激活近战影响', 'element'),
-        m('镀层元素师', '异常伤+重击提速', 'element'),
-        m('并合肢解 / 旋风', '手感觉醒', 'utility'),
-      ],
-      arcane: '近战·影响（Melee Influence · 20 米扩散）',
-      summary: '高密度钢铁生存可选：用引爆电击激活「近战·影响」，把巨额切割+电击异常同步扩散给 20 米内所有敌人！',
-    },
-  ],
-  'build:harmony': [
-    {
-      slot: 'A',
-      shortLabel: '配置 A · 重击瞬爆流血',
-      elementBadge: '🩸 强制切割瞬结',
-      elementTone: 'viral-slash',
-      usageBadge: '刀男 / 狼妹 / 中断秒怪',
-      mods: [
-        m('镀层钢铁', '暴率+重击暴伤', 'crit'),
-        m('镀层反射', '初始连击起手5x', 'galv'),
-        m('镀层元素师', '异常伤害+蓄力速', 'element'),
-        m('杀伤计数', '重击伤害', 'crit'),
-        m('异况超量', '多异常天价基伤', 'galv'),
-        m('肢解 Prime', '暴击伤害', 'crit'),
-        m('近战苦痛（赋能核心）', '配合重击瞬间引爆', 'utility'),
-        m('阵营歧视 / 持久痛苦', '拉高异常结算倍增', 'utility'),
-      ],
-      arcane: '近战·苦痛（Melee Afflictions · 倒地叠加 6 层异常）',
-      summary: '和谐独有被动：重击瞬间把敌人身上所有持续异常一次性结算成千万级核爆直伤，配刀男 3+1 一刀清全屏！',
-    },
-    {
-      slot: 'B',
-      shortLabel: '配置 B · 腐蚀/毒直伤',
-      elementBadge: '🧪 腐蚀 + 暴击重击',
-      elementTone: 'corrosive-cold',
-      usageBadge: '免异常 Boss / 日常',
-      mods: [
-        m('镀层钢铁', '暴率+暴伤', 'crit'),
-        m('镀层反射', '常驻高连击', 'galv'),
-        m('牺牲压迫点', '不吃异况直伤', 'galv'),
-        m('杀伤计数', '重击伤害', 'crit'),
-        m('肢解 Prime', '暴击伤害', 'crit'),
-        m('并合肢解', '重击准备速度', 'utility'),
-        m('热病打击 Prime', '毒（组腐蚀）', 'element'),
-        m('电击触点', '电（组腐蚀）', 'element'),
-      ],
-      arcane: '近战·暴露（Melee Exposure · +240% 腐蚀）',
-      summary: '打不吃异常结算或快速割草日常时切这套：不需提前上毒，直接一记重击砸出高额腐蚀直伤。',
-    },
-  ],
-  'build:nataruk': [
-    {
-      slot: 'A',
-      shortLabel: '配置 A · 病毒切割完美弓',
-      elementBadge: '🩸 病毒 + 切割',
-      elementTone: 'viral-slash',
-      usageBadge: '钢铁清图 + 攻坚',
-      mods: [
-        m('镀层膛室', '多重射击', 'galv'),
-        m('镀层才能', '直伤（乘算加成！）', 'galv'),
-        m('致命延迟', '完美蓄力稳红暴', 'crit'),
-        m('弱点感应', '暴击伤害', 'crit'),
-        m('猎人战备', '红暴必触高额切割', 'crit'),
-        m('白霜弹头', '60/60 冰', 'element'),
-        m('恶性力场', '60/60 毒', 'element'),
-        m('卑劣加速 / 灵敏扳机', '加快拉弓节奏', 'utility'),
-      ],
-      arcane: '主要·死首（或 主要·无情）',
-      exilus: '终端速度（拉满箭速）',
-      summary: '白嫖剧情神弓！完美蓄力箭矢自带极高暴率与无限人体穿透，镀层才能对它有乘算收益，配病毒切一路穿死钢铁重甲。',
-    },
-    {
-      slot: 'B',
-      shortLabel: '配置 B · 腐蚀火直伤',
-      elementBadge: '🧪 腐蚀 + 火',
-      elementTone: 'corrosive-cold',
-      usageBadge: '日常瞬秒 / 磁妹泡',
-      mods: [
-        m('镀层膛室', '多重射击', 'galv'),
-        m('镀层才能', '乘算直伤', 'galv'),
-        m('致命延迟', '暴击几率', 'crit'),
-        m('弱点感应', '暴击伤害', 'crit'),
-        m('风暴使者', '电（组腐蚀）', 'element'),
-        m('感染弹匣', '毒（组腐蚀）', 'element'),
-        m('地狱火', '补火烧伤', 'element'),
-        m('灵敏扳机 / 膛线', '拉弓手感', 'utility'),
-      ],
-      arcane: '主要·长弓锐目（Longbow Sharpshot · +300% 爆头独立伤！）',
-      exilus: '终端速度',
-      summary: '配磁妹 2 技能磁吸泡或追求一箭直伤瞬秒（不等流血跳完）时切这套，「长弓锐目」提供逆天独立爆头增伤！',
-    },
-  ],
-};
+function buildFodderZeroFormaLoadout(guide: WeaponBuildGuide): WeaponArsenalLoadout {
+  const isMelee = guide.slot === 'melee';
+  const isSecondary = guide.slot === 'secondary';
+  const isShotgun = /霰弹/.test(guide.weaponClass);
+
+  return {
+    slot: 'A',
+    shortLabel: '配置 A · 零福马水段过渡',
+    elementBadge: '✅ 水满可卖 · 无需极化',
+    elementTone: 'neutral',
+    usageBadge: '0 福马 / 0 土豆水段',
+    mods: isMelee
+      ? [
+          m('压迫点', '基础近战伤害', 'galv'),
+          m('狂暴 / 速攻', '挥砍手感', 'utility'),
+          m('冰 + 毒元素卡', '随手组病毒水图', 'element'),
+          m('剑风', '顺手扩大范围', 'utility'),
+        ]
+      : [
+          m(isSecondary ? '黄蜂蛰刺' : isShotgun ? '抵近射击' : '膛线', '基础直伤', 'galv'),
+          m(isSecondary ? '弹头扩散' : isShotgun ? '地狱弹膛' : '分裂膛室', '基础多重', 'galv'),
+          m('冰 + 毒（或单插火）', '容量够插什么就插什么', 'element'),
+          m('射速 / 暴击卡（容量有余再补）', '无需上催化剂与福马', 'utility'),
+        ],
+    arcane: '无需安装赋能槽转接器（水满 30 级拿完段位经验即可出售腾格子）',
+    summary: '该武器属于常规过渡/水段装备（无高阶刚需或已有更强同族 P 版/终幕/灵化），随便插几张基础卡水满 30 级即可放心卖！',
+  };
+}
 
 function buildDerivedWeaponConfigB(
   guide: WeaponBuildGuide,
@@ -554,6 +187,7 @@ function buildDerivedWeaponConfigB(
   const isMelee = guide.slot === 'melee';
   const isSecondary = guide.slot === 'secondary';
   const isShotgun = /霰弹/.test(guide.weaponClass);
+  const isHighStatus = /纯触发|高触发|光束|烧融/.test(`${guide.buildDirection} ${guide.scenarioSummary}`);
   const isNonCrit = /非暴击|2000%/.test(`${guide.buildDirection} ${guide.coreMods.join(' ')}`);
 
   if (isNonCrit) {
@@ -569,12 +203,10 @@ function buildDerivedWeaponConfigB(
         m(isSecondary ? '致命洪流' : isShotgun ? '霰弹枪弹幕' : '卑劣加速', '拉满射速', 'utility'),
         m(isSecondary ? '惊厥 Prime' : isShotgun ? '带电枪管 Prime' : '风暴使者', '电（组辐射）', 'element'),
         m(isSecondary ? '火焰装填 Prime' : isShotgun ? '炽烈装填' : '地狱火', '火（组辐射）', 'element'),
-        m('元素伤 / 阵营歧视', '独立乘区', 'utility'),
-        m('装填 / 弹匣手感卡', '减少换弹空窗', 'utility'),
-        m('降暴紫卡 / 灵化进化补伤', '严禁插暴率卡', 'utility'),
+        m('阵营歧视 Prime', '独立乘区', 'utility'),
       ],
       arcane: isSecondary ? '次要·无情（或 耀斑）' : '主要·无情（Primary Merciless）',
-      summary: '不吃击杀叠层的 Boss 攻坚配置：换纯辐射直击执刑官/低语者弱点，全程保持非暴击触发 2000% 进化加成。',
+      summary: '不吃击杀叠层的 Boss 攻坚配置：换纯辐射直击执刑官/低语者弱点，严禁插暴率卡。',
     };
   }
 
@@ -582,22 +214,22 @@ function buildDerivedWeaponConfigB(
     if (primaryEl.tone === 'electric') {
       return {
         slot: 'B',
-        shortLabel: '配置 B · 病毒切单体',
-        elementBadge: '🩸 病毒 + 切割',
+        shortLabel: '配置 B · 重击强制切割',
+        elementBadge: '🩸 重击流血 / 单体',
         elementTone: 'viral-slash',
-        usageBadge: '中断 / 单体攻坚',
+        usageBadge: '中断 / 单体秒精英',
         mods: [
-          m('异况超量', '异常基伤', 'galv'),
-          m('急进猛突', '连击暴击率', 'crit'),
-          m('创口溃烂', '连击触发率', 'element'),
-          m('肢解 Prime / 镀层钢铁', '暴击伤害', 'crit'),
-          m('狂战士之怒 / 速攻', '近战攻速', 'utility'),
+          m('镀层钢铁', '暴率+重击暴伤', 'crit'),
+          m('镀层反射', '常驻高初始连击', 'galv'),
+          m('牺牲压迫点', '高额基伤', 'galv'),
+          m('杀伤计数', '重击+120%伤', 'crit'),
+          m('并合肢解', '重击蓄力提速', 'utility'),
+          m('镀层元素师', '放大流血跳伤', 'element'),
           m('恶毒冰霜', '60/60 冰（组病毒）', 'element'),
           m('剧毒灾害', '60/60 毒（组病毒）', 'element'),
-          m('剑风 Prime / 阵营歧视', '范围或歧视', 'utility'),
         ],
-        arcane: '近战·暴露（或 近战·复仇）',
-        summary: '面对单挑高甲爆破手或无法连锁清怪的 Boss 时切换：病毒增伤配合高触发切割稳杀单体。',
+        arcane: '近战·苦痛（或 近战·暴露）',
+        summary: '单挑高甲中断爆破手或免连锁 Boss 时切换，高倍率重击稳杀单体。',
       };
     }
     return {
@@ -605,69 +237,22 @@ function buildDerivedWeaponConfigB(
       shortLabel: '配置 B · 近战影响电链',
       elementBadge: '⚡ 纯电（近战影响）',
       elementTone: 'electric',
-      usageBadge: '高密怪清图割草',
+      usageBadge: '高密怪 20 米割草',
       mods: [
         m('异况超量', '异常基伤', 'galv'),
         m('急进猛突', '连击暴击率', 'crit'),
         m('创口溃烂', '拉满电击触发', 'element'),
-        m('镀层钢铁 / 肢解 Prime', '暴击伤害', 'crit'),
+        m('镀层钢铁', '暴击伤害', 'crit'),
         m('狂战士之怒', '高频攻速', 'utility'),
         m('剑风 Prime', '扩大顺劈范围', 'utility'),
         m('电击触点', '纯电激活近战影响', 'element'),
         m('镀层元素师', '异常伤害倍率', 'element'),
       ],
       arcane: '近战·影响（Melee Influence · 20 米电链扩散）',
-      summary: '高密度钢铁生存清图最优范式：单插电卡激活「近战·影响」，把所有元素伤害瞬间扩散至 20 米全屏！',
+      summary: '当前版本近战平砍清图天花板：单插电卡激活「近战·影响」，把元素伤害瞬间扩散至 20 米全屏！',
     };
   }
 
-  if (primaryEl.tone === 'primer') {
-    return {
-      slot: 'B',
-      shortLabel: '配置 B · 病毒火直伤',
-      elementBadge: '🔥 病毒 + 火',
-      elementTone: 'viral-heat',
-      usageBadge: '独立输出清图',
-      mods: [
-        m(isSecondary ? '镀层扩散' : '镀层膛室', '多重射击', 'galv'),
-        m(isSecondary ? '镀层射术' : '镀层才能', '异况直伤', 'galv'),
-        m(isSecondary ? '匍匐靶心' : '致命延迟', '暴击几率', 'crit'),
-        m(isSecondary ? '弱点专精 Prime' : '弱点感应', '暴击伤害', 'crit'),
-        m(isSecondary ? '冻伤' : '白霜弹头', '60/60 冰', 'element'),
-        m(isSecondary ? '瘟疫手枪' : '恶性力场', '60/60 毒', 'element'),
-        m(isSecondary ? '火焰装填 Prime' : '地狱火', '高比重火焰', 'element'),
-        m(isSecondary ? '致命洪流' : '卑劣加速', '射速提升', 'utility'),
-      ],
-      arcane: isSecondary ? '次要·耀斑（+480% 基伤）' : '主要·无情（Primary Merciless）',
-      summary: '不想只当上毒工具时切这套：补齐双暴与火焰赋能，日常图直接当主力清怪武器使用。',
-    };
-  }
-
-  // Standard Gun toggle: Viral+Heat/Slash <-> Corrosive+Cold (or Viral+Heat if primary was Corrosive/Radiation)
-  const makeViralHeat = primaryEl.tone === 'corrosive-cold' || primaryEl.tone === 'radiation' || primaryEl.tone === 'blast';
-  if (makeViralHeat) {
-    return {
-      slot: 'B',
-      shortLabel: '配置 B · 病毒火通用',
-      elementBadge: '🔥 病毒 + 火',
-      elementTone: 'viral-heat',
-      usageBadge: '日常 + 无剥甲钢铁',
-      mods: [
-        m(isSecondary ? '镀层扩散' : isShotgun ? '镀层地狱' : '镀层膛室', '多重射击', 'galv'),
-        m(isSecondary ? '镀层射术' : isShotgun ? '镀层精通' : '镀层才能', '异况直伤', 'galv'),
-        m(isSecondary ? '匍匐靶心' : isShotgun ? '暴击减速' : '致命延迟', '暴击几率', 'crit'),
-        m(isSecondary ? '弱点专精 Prime' : isShotgun ? '摧枯拉朽 Prime' : '弱点感应', '暴击伤害', 'crit'),
-        m(isSecondary ? '冻伤' : isShotgun ? '冷酷冰霜' : '白霜弹头', '60/60 冰（组病毒）', 'element'),
-        m(isSecondary ? '瘟疫手枪' : isShotgun ? '毒性弹幕' : '恶性力场', '60/60 毒（组病毒）', 'element'),
-        m(isSecondary ? '火焰装填 Prime' : isShotgun ? '炽烈装填' : '地狱火', '火焰半剥甲', 'element'),
-        m(isSecondary ? '致命洪流' : isShotgun ? '霰弹枪弹幕' : '卑劣加速', '射速/手感', 'utility'),
-      ],
-      arcane: isSecondary ? '次要·耀斑（Secondary Cascadia Flare）' : '主要·无情（Primary Merciless）',
-      summary: '任意战甲单刷通用配置：病毒放大 +325% 血量伤害、火焰削减 50% 护甲，日常和普通钢铁省心通吃。',
-    };
-  }
-
-  // Otherwise Config A is Viral+Heat or Viral+Slash -> Config B is Corrosive + Cold (Armor Strip / Frostbite)
   const coreNonElement = baseMods
     .filter(slot => slot.kind !== 'element' && !/猎人战备|内置出血/.test(slot.name))
     .slice(0, 4);
@@ -681,29 +266,60 @@ function buildDerivedWeaponConfigB(
           m(isSecondary ? '弱点专精 Prime' : isShotgun ? '摧枯拉朽 Prime' : '弱点感应', '暴击伤害', 'crit'),
         ];
 
+  // High-status / shotgun / beam inferred weapons -> Blast Rework + Primary Crux
+  if (isHighStatus || isShotgun) {
+    return {
+      slot: 'B',
+      shortLabel: '配置 B · 新版爆炸清屏',
+      elementBadge: '💥 新版爆炸 + 磁力',
+      elementTone: 'blast',
+      usageBadge: '高密群怪殉爆',
+      mods: [
+        ...fillerBase,
+        m(isSecondary ? '冻伤' : isShotgun ? '冷酷冰霜' : '白霜弹头', '60/60 冰（合爆炸）', 'element'),
+        m(isSecondary ? '灼痕焦点' : isShotgun ? '炽烈装填' : '铝热焊弹', '火（合爆炸）', 'element'),
+        m(isSecondary ? '手枪元素师' : isShotgun ? '霰弹枪元素师' : '步枪元素师', '放大爆炸伤害', 'element'),
+        m(isSecondary ? '磁力威力' : isShotgun ? '磁力冲击' : '磁力弹容', '1999 磁力单卡破超宏', 'element'),
+      ],
+      arcane: isSecondary
+        ? '次要·无情（或 次要·强化偷超宏）'
+        : '主要·关键（Primary Crux · 省弹药+300%触发）',
+      summary: '护甲改版后高触发武器首选清屏路线：瞬间叠满 10 层新版爆炸 5 米殉爆，顺带插 1999 磁力单卡克制卓越者！',
+    };
+  }
+
+  // Standard crit guns -> 1999 Magnetic Overguard + Viral/Heat or Radiation
   return {
     slot: 'B',
-    shortLabel: '配置 B · 腐蚀冰攻坚',
-    elementBadge: '🧪 腐蚀 + 冰',
-    elementTone: 'corrosive-cold',
-    usageBadge: '绿石 / 钢铁攻坚',
+    shortLabel: '配置 B · 1999 磁力破超宏',
+    elementBadge: '🧲 磁力 + 病毒火',
+    elementTone: 'primer',
+    usageBadge: '科研 / 卓越者攻坚',
     mods: [
       ...fillerBase,
-      m(isSecondary ? '惊厥 Prime' : isShotgun ? '带电枪管 Prime' : '风暴使者', '电（组腐蚀）', 'element'),
-      m(isSecondary ? '瘟疫手枪' : isShotgun ? '毒性弹幕' : '恶性力场', '毒（组腐蚀）', 'element'),
-      m(isSecondary ? '深层冷冻' : isShotgun ? '低温弹头' : '低温弹头 Prime', '纯冰叠霜冻/暴伤', 'element'),
-      m(isSecondary ? '致命洪流' : isShotgun ? '霰弹枪弹幕' : '卑劣加速 / 紫卡', '射速或紫卡', 'utility'),
+      m(isSecondary ? '磁力威力' : '磁力弹容', '1999 磁力单卡专撕超宏', 'element'),
+      m(isSecondary ? '冻伤' : '白霜弹头', '60/60 冰（组病毒）', 'element'),
+      m(isSecondary ? '瘟疫手枪' : '恶性力场', '60/60 毒（组病毒）', 'element'),
+      m(isSecondary ? '火焰装填 Prime' : '地狱火', '火焰半剥甲', 'element'),
     ],
     arcane: isSecondary
-      ? '次要·死首（或 次要·无情）'
-      : '主要·霜冻（Primary Frostbite · +120% 暴伤 +90% 多重）',
-    summary: '战甲带 2 颗绿源力石（14 层腐蚀 100% 剥甲）或移植「滋养」补病毒时切这套：腐蚀冰直伤上限高于病毒火！',
+      ? '次要·强化（Secondary Fortifier · 偷超宏）'
+      : '主要·死首（或 主要·无情）',
+    summary: '针对深层/时光科研大量卓越者环境：加入 1999 磁力单卡快速扒光超宏防护，兼顾病毒火本体输出。',
   };
 }
 
 export function buildWeaponArsenalLoadouts(guide: WeaponBuildGuide): WeaponArsenalLoadout[] {
-  const signature = SIGNATURE_WEAPON_LOADOUTS[guide.id];
-  if (signature) return signature;
+  const bespoke = BESPOKE_WEAPON_LOADOUTS[guide.id];
+  if (bespoke) return bespoke;
+
+  // For unlisted fodder weapons ("水满可卖"), skip heavy multi-Forma configs and show a clean 0-Forma leveling card
+  if (guide.isInferred) {
+    const keepEval = evaluateWeaponKeep(guide.nameZh, guide.english);
+    if (keepEval.verdict === 'sellable-after-max') {
+      return [buildFodderZeroFormaLoadout(guide)];
+    }
+  }
 
   const primaryEl = detectWeaponElement(guide);
   const parsedMods = parseModStrings(guide.coreMods);
