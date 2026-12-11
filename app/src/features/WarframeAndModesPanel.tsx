@@ -133,9 +133,22 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
             </div>
           </div>
 
-          <p className="microcopy">
-            当前显示 {filteredWarframes.length} / {WARFRAME_BUILDS.length} 个主流战甲；点战甲卡内的武器可直接跳查配卡，点武器卡内的战甲也可直接跳回此处。
-          </p>
+          <div className="console-card-head">
+            <p className="microcopy" style={{margin: 0}}>
+              当前显示 {filteredWarframes.length} / {WARFRAME_BUILDS.length} 个主流战甲；点战甲卡内的武器可直接跳查配卡，点武器卡内的战甲也可直接跳回此处。
+            </p>
+            {(wfQuery.trim() || wfRole !== 'all') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setWfQuery('');
+                  setWfRole('all');
+                }}
+              >
+                ✕ 显示全部战甲
+              </button>
+            )}
+          </div>
 
           {filteredWarframes.length === 0 ? (
             <p className="empty">未匹配到战甲，可清空筛选或切换「全部定位」浏览全部主流战甲。</p>
@@ -177,6 +190,17 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
                   {tier === 'all' ? '全部模式' : tier}
                 </button>
               ))}
+              {(modeQuery.trim() || modeTier !== 'all') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModeQuery('');
+                    setModeTier('all');
+                  }}
+                >
+                  ✕ 显示全部模式
+                </button>
+              )}
             </div>
           </div>
 

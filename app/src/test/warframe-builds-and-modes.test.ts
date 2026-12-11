@@ -104,5 +104,10 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
     expect(archonModes.map(m => m.id)).toEqual(
       expect.arrayContaining(['mode:archimedea', 'mode:archon-hunt']),
     );
+
+    // Exact target sorting: jumping to "Mag" must put Mag #1 ahead of Warframes mentioning "Magistar"
+    expect(filterWarframeBuilds('Mag')[0]?.english).toBe('Mag');
+    // Jumping to "中断" must put Disruption #1 ahead of modes mentioning "中断" in missionStructure
+    expect(filterGameModes('中断')[0]?.id).toBe('mode:disruption');
   });
 });

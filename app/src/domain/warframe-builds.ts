@@ -141,7 +141,8 @@ export function filterWarframeBuilds(
   role: 'all' | WarframeRole = 'all',
 ): WarframeBuildGuide[] {
   const q = query.trim().toLowerCase();
-  return WARFRAME_BUILDS.filter(wf => {
+  const qNorm = normWarframeName(q);
+  const matched = WARFRAME_BUILDS.filter(wf => {
     if (role !== 'all' && !wf.roles.includes(role)) return false;
     if (!q) return true;
     const hay = [
@@ -161,6 +162,17 @@ export function filterWarframeBuilds(
       .join(' ')
       .toLowerCase();
     return hay.includes(q);
+  });
+
+  if (!qNorm) return matched;
+  return matched.sort((a, b) => {
+    const score = (wf: WarframeBuildGuide) => {
+      const keys = [wf.english, wf.nameZh, ...wf.aliases].map(normWarframeName);
+      if (keys.includes(qNorm)) return 0;
+      if (keys.some(k => k.startsWith(qNorm))) return 1;
+      return 2;
+    };
+    return score(a) - score(b);
   });
 }
 
@@ -261,7 +273,7 @@ export function filterGameModes(
   tier: 'all' | GameModeTier = 'all',
 ): GameModeGuide[] {
   const q = query.trim().toLowerCase();
-  return GAME_MODES.filter(mode => {
+  const matched = GAME_MODES.filter(mode => {
     if (tier !== 'all' && mode.tier !== tier) return false;
     if (!q) return true;
     const hay = [
@@ -278,5 +290,17 @@ export function filterGameModes(
       .join(' ')
       .toLowerCase();
     return hay.includes(q);
+  });
+
+  if (!q) return matched;
+  return matched.sort((a, b) => {
+    const score = (m: GameModeGuide) => {
+      const zh = m.nameZh.toLowerCase();
+      const en = m.nameEn.toLowerCase();
+      if (zh.startsWith(q) || en.startsWith(q)) return 0;
+      if (zh.includes(q) || en.includes(q)) return 1;
+      return 2;
+    };
+    return score(a) - score(b);
   });
 }

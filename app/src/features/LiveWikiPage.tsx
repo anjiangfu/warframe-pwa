@@ -181,14 +181,14 @@ export function LiveWikiPage({
   const isPinned = selectedItem ? pinnedIds.has('wiki:' + selectedItem.id) : false;
 
   const openWarframeGuide = useCallback((warframeQuery: string, subtab: 'builds' | 'modes' = 'builds') => {
-    setWfPanelFocus({subtab, query: warframeQuery, nonce: Date.now()});
+    setWfPanelFocus(prev => ({subtab, query: warframeQuery, nonce: (prev?.nonce ?? 0) + 1}));
     setTab('warframes');
   }, []);
 
   const openWeaponBuildGuide = useCallback(
     (weaponQuery: string) => {
       if (findWeaponBuildGuide(weaponQuery, weaponQuery)) {
-        setWeaponKeepFocus({mode: 'builds', query: weaponQuery, nonce: Date.now()});
+        setWeaponKeepFocus(prev => ({mode: 'builds', query: weaponQuery, nonce: (prev?.nonce ?? 0) + 1}));
         setTab('keep');
       } else {
         void runSearch(weaponQuery);
