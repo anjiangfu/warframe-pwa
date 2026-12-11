@@ -57,6 +57,12 @@ function variantBadgeClass(tier: WeaponVariantItem['tier']): string {
   return 'variant-tag';
 }
 
+function extractZhLookupName(rawName: string | undefined, fallbackZh: string): string {
+  const candidate = (rawName ?? '').split(/[（(]/)[0]?.trim();
+  const base = candidate || fallbackZh;
+  return base.replace(/[·・]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 export function WeaponBuildCard({
   guide,
   compact = false,
@@ -136,7 +142,8 @@ export function WeaponBuildCard({
           {onLookupWeapon && (
             <button
               type="button"
-              onClick={() => onLookupWeapon(guide.variants[0]?.english ?? guide.english)}
+              onClick={() => onLookupWeapon(extractZhLookupName(guide.variants[0]?.name, guide.nameZh))}
+              data-testid="weapon-lookup-drops-btn"
             >
               查材料与掉落 ⌕
             </button>
@@ -255,11 +262,11 @@ export function WeaponBuildCard({
                 <div className="weapon-variant-head">
                   <span className={variantBadgeClass(v.tier)}>{v.tag}</span>
                   <b>{v.name}</b>
-                  {onLookupWeapon && v.english && (
+                  {onLookupWeapon && (
                     <button
                       type="button"
                       className="variant-jump-btn"
-                      onClick={() => onLookupWeapon(v.english!)}
+                      onClick={() => onLookupWeapon(extractZhLookupName(v.name, guide.nameZh))}
                     >
                       查此版本 ⌕
                     </button>

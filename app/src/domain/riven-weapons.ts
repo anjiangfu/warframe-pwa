@@ -172,3 +172,24 @@ export function resolveChineseWeaponToEnglish(query: string): string | null {
   if (!match) return null;
   return match.baseEn || match.en;
 }
+
+/**
+ * Resolves an English weapon name (e.g. "Torid", "Acceltra Prime", "Kuva Sobek") into its
+ * Chinese WFCD-searchable name (e.g. "托里德", "迅发电浆炮 Prime", "赤毒 鳄神") when an exact match exists.
+ */
+export function resolveEnglishWeaponToChinese(query: string): string | null {
+  const needle = compactName(query);
+  if (!needle) return null;
+  for (const weapon of RIVEN_WEAPON_CATALOG) {
+    if (compactName(weapon.en) === needle) {
+      return weapon.zh.replace(/[·・]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+  }
+  for (const weapon of RIVEN_WEAPON_CATALOG) {
+    const baseEn = stripWeaponVariant(weapon.en);
+    if (baseEn && compactName(baseEn) === needle && compactName(weapon.en) === needle) {
+      return weapon.zh.replace(/[·・]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+  }
+  return null;
+}

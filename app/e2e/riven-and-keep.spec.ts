@@ -193,6 +193,13 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('weapon-build-card:build:glaive')).toBeVisible();
   await expect(page.getByTestId('weapon-build-card:build:glaive')).toContainText('Glaive Prime');
 
+  // Clicking "查材料与掉落" on a weapon build card jumps to #wiki with Chinese name (not English)
+  await page.getByTestId('weapon-build-card:build:glaive').getByTestId('weapon-lookup-drops-btn').click();
+  await expect(page.getByTestId('live-wiki-input')).toHaveValue('战刃 Prime');
+  await page.getByTestId('nav-builds').click();
+  await page.getByTestId('builds-tab-weapons').click();
+  await page.getByTestId('keep-subtab-incarnon').click();
+
   await page.getByTestId('weapon-archetype-adversary').click();
   await page.getByTestId('incarnon-slot-secondary').click();
   await expect(page.getByTestId('weapon-build-card:build:kuva-nukor')).toBeVisible();

@@ -197,7 +197,7 @@ export function WeaponKeepPanel({
                   <button
                     key={v.name}
                     type="button"
-                    onClick={() => onLookupWeapon?.(v.english ?? v.name)}
+                    onClick={() => onLookupWeapon?.(v.name.split(/[（(]/)[0].replace(/[·・]/g, ' ').trim())}
                   >
                     {v.tag} · {v.name} ⌕
                   </button>
@@ -253,7 +253,7 @@ export function WeaponKeepPanel({
                         </button>
                       )}
                       {onLookupWeapon && (
-                        <button type="button" onClick={() => onLookupWeapon(row.english)}>
+                        <button type="button" onClick={() => onLookupWeapon(row.nameZh.replace(/[·・]/g, ' ').trim())}>
                           查获取与制作材料 ⌕
                         </button>
                       )}

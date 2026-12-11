@@ -48,7 +48,7 @@ export function WarframeBuildCard({
         </div>
         {onLookupWarframe && (
           <div className="wiki-detail-actions">
-            <button type="button" onClick={() => onLookupWarframe(guide.english)}>
+            <button type="button" onClick={() => onLookupWarframe(guide.nameZh)}>
               查部件与获取 ⌕
             </button>
           </div>
@@ -152,7 +152,7 @@ export function WarframeBuildCard({
                     <button
                       type="button"
                       className="variant-jump-btn"
-                      onClick={() => onLookupWeapon(w.english)}
+                      onClick={() => onLookupWeapon(w.nameZh)}
                     >
                       看武器配卡 ⌕
                     </button>

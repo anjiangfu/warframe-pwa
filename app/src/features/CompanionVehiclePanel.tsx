@@ -87,7 +87,10 @@ export function CompanionVehiclePanel({initialQuery = '', onLookupWiki}: Props) 
                 </div>
                 <div className="wiki-detail-actions">
                   {onLookupWiki && (
-                    <button type="button" onClick={() => onLookupWiki(item.english.split(' (')[0])}>
+                    <button
+                      type="button"
+                      onClick={() => onLookupWiki(item.nameZh.split(/[（(]/)[0].replace(/[·・]/g, ' ').trim())}
+                    >
                       查获取与材料 ⌕
                     </button>
                   )}

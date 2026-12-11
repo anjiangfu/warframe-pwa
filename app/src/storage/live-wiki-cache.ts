@@ -1,4 +1,7 @@
-import {resolveChineseWeaponToEnglish} from '../domain/riven-weapons';
+import {
+  resolveChineseWeaponToEnglish,
+  resolveEnglishWeaponToChinese,
+} from '../domain/riven-weapons';
 import type {PlannerDB} from './db';
 import {
   LIVE_WIKI_CACHE_TTL_MS,
@@ -14,10 +17,186 @@ export const LIVE_WIKI_CACHE_KEY = 'live-wiki-cache:v1';
 const MAX_CACHED_QUERIES = 30;
 const HAS_CJK = /[\u4e00-\u9fff]/;
 
+// Warframes keep English names inside WFCD's zh dataset (with Chinese descriptions & components),
+// while players search by Chinese nicknames or official translations.
+const WARFRAME_ZH_TO_EN: Record<string, string> = {
+  毒妈: 'Saryn',
+  剧毒之触: 'Saryn',
+  萨琳: 'Saryn',
+  小丑: 'Mirage',
+  幻影: 'Mirage',
+  刀男: 'Kullervo',
+  库勒沃: 'Kullervo',
+  高斯: 'Gauss',
+  花甲: 'Wisp',
+  小花: 'Wisp',
+  幽灵: 'Wisp',
+  电男: 'Volt',
+  伏特: 'Volt',
+  牛甲: 'Rhino',
+  犀牛: 'Rhino',
+  鬼甲: 'Revenant',
+  龙王: 'Revenant',
+  主教: 'Harrow',
+  鸟姐: 'Zephyr',
+  微风: 'Zephyr',
+  磁妹: 'Mag',
+  狼妹: 'Voruna',
+  沃鲁娜: 'Voruna',
+  但丁: 'Dante',
+  女枪: 'Mesa',
+  猫甲: 'Khora',
+  科拉: 'Khora',
+  摸尸: 'Nekros',
+  冥河夜神: 'Nekros',
+  亡灵: 'Nekros',
+  诺娃: 'Nova',
+  加速娃: 'Nova',
+  减速娃: 'Nova',
+  冰男: 'Frost',
+  蝶妹: 'Titania',
+  蝶甲: 'Titania',
+  猴子: 'Wukong',
+  悟空: 'Wukong',
+  音甲: 'Octavia',
+  船长: 'Sevagoth',
+  塞瓦格斯: 'Sevagoth',
+  狙男: 'Cyte-09',
+  '赛特-09': 'Cyte-09',
+  昆西: 'Cyte-09',
+  水男: 'Hydroid',
+  肥宅: 'Grendel',
+  格伦德尔: 'Grendel',
+  骨甲: 'Xaku',
+  扎库: 'Xaku',
+  茶妹: 'Protea',
+  普罗蒂娅: 'Protea',
+  姐贵: 'Hildryn',
+  希尔德林: 'Hildryn',
+  音妈: 'Banshee',
+  女妖: 'Banshee',
+  斯巴达: 'Styanax',
+  蛇甲: 'Lavos',
+  血妈: 'Garuda',
+  瓦喵: 'Valkyr',
+  奶妈: 'Trinity',
+  奶爸: 'Oberon',
+  火鸡: 'Ember',
+  电妹: 'Gyre',
+  哪吒: 'Nezha',
+  龙甲: 'Chroma',
+  蛆甲: 'Nidus',
+  弓妹: 'Ivara',
+  洛基: 'Loki',
+  灰烬: 'Ash',
+  咖喱: 'Excalibur',
+  圣剑: 'Excalibur',
+  玉甲: 'Jade',
+  水晶妹: 'Citrine',
+  李明博: 'Limbo',
+  工程: 'Vauban',
+  阴阳: 'Equinox',
+  脑妹: 'Nyx',
+};
+
+// Common companion / vehicle Chinese names -> English fallback for WFCD
+const COMPANION_ZH_TO_EN: Record<string, string> = {
+  鹦鹉螺: 'Nautilus',
+  虚空锐将: 'Voidrig',
+  骨骸寡妇: 'Bonewidow',
+  玛索隆: 'Mausolon',
+  阿梅莎: 'Amesha',
+  鞘翅: 'Itzal',
+  搬运者: 'Carrier',
+  太阳神: 'Helios',
+  死亡魔方: 'Dethcube',
+  蛟龙: 'Wyrm',
+  猎犬: 'Hound',
+  铁甲狐帕菲拉: 'Panzer Vulpaphyla',
+  笑面库娃: 'Smeeta Kavat',
+  阿达扎库娃: 'Adarza Kavat',
+  维尔格拉斯: 'Verglas',
+  塔兹科: 'Tazicor',
+};
+
 type CacheMap = Record<string, LiveSearchResult>;
 
 function normKey(q: string): string {
   return q.trim().toLowerCase();
+}
+
+function normalizeZhQuery(q: string): string {
+  return q.replace(/[·・]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function resolveWarframeEnFromZh(query: string): string | null {
+  const cleaned = query.trim();
+  const hasPrime = /\bprime\b/i.test(cleaned);
+  const base = cleaned.replace(/\s*prime\s*/i, '').trim();
+  const mapped = WARFRAME_ZH_TO_EN[base];
+  if (!mapped) return null;
+  return hasPrime ? `${mapped} Prime` : mapped;
+}
+
+export function resolveLiveWikiQueryPlan(rawQuery: string): {
+  primaryTerm: string;
+  primaryLang: 'zh' | 'en';
+  fallbackTerm: string;
+  fallbackLang: 'zh' | 'en';
+} {
+  const query = rawQuery.trim();
+  const isZh = HAS_CJK.test(query);
+
+  if (isZh) {
+    // 1. Check Warframe nickname/official Chinese name (WFCD zh indexes Warframes by English name!)
+    const wfEn = resolveWarframeEnFromZh(query);
+    if (wfEn) {
+      return {
+        primaryTerm: wfEn,
+        primaryLang: 'zh',
+        fallbackTerm: wfEn,
+        fallbackLang: 'en',
+      };
+    }
+
+    // 2. Normal Chinese query (weapon, material, mod, companion): normalize "赤毒·鳄神" -> "赤毒 鳄神"
+    const normalizedZh = normalizeZhQuery(query);
+    const companionBase = normalizedZh.replace(/\s*prime\s*/i, '').trim();
+    const mappedCompanion = COMPANION_ZH_TO_EN[companionBase];
+    const mappedWeapon = resolveChineseWeaponToEnglish(normalizedZh);
+    const fallbackEn = mappedCompanion
+      ? /\bprime\b/i.test(normalizedZh)
+        ? `${mappedCompanion} Prime`
+        : mappedCompanion
+      : mappedWeapon ?? normalizedZh;
+
+    return {
+      primaryTerm: normalizedZh,
+      primaryLang: 'zh',
+      fallbackTerm: fallbackEn,
+      fallbackLang: 'en',
+    };
+  }
+
+  // English input: if we know its exact Chinese weapon name, query WFCD zh FIRST for localized Chinese results;
+  // always pass explicit ?language=en on fallback so browser Accept-Language: zh-CN never returns empty []!
+  const mappedZh = resolveEnglishWeaponToChinese(query);
+  if (mappedZh) {
+    return {
+      primaryTerm: mappedZh,
+      primaryLang: 'zh',
+      fallbackTerm: query,
+      fallbackLang: 'en',
+    };
+  }
+
+  // English Warframe or item name: query explicit ?language=en first, fallback ?language=zh
+  return {
+    primaryTerm: query,
+    primaryLang: 'en',
+    fallbackTerm: query,
+    fallbackLang: 'zh',
+  };
 }
 
 export async function loadLiveWikiCacheMap(db?: PlannerDB): Promise<CacheMap> {
@@ -50,7 +229,9 @@ export async function saveLiveWikiCacheEntry(
 
 export async function loadRecentWikiEntries(db?: PlannerDB): Promise<LiveSearchResult[]> {
   const map = await loadLiveWikiCacheMap(db);
-  return Object.values(map).sort((a, b) => b.fetchedAt.localeCompare(a.fetchedAt)).slice(0, 12);
+  return Object.values(map)
+    .sort((a, b) => b.fetchedAt.localeCompare(a.fetchedAt))
+    .slice(0, 12);
 }
 
 /**
@@ -95,6 +276,12 @@ async function fetchJson(url: string, fetcher: typeof fetch, timeoutMs: number):
   }
 }
 
+function buildItemsUrl(term: string, lang: 'zh' | 'en'): string {
+  // Always include explicit ?language=zh or ?language=en so browser Accept-Language: zh-CN
+  // never overrides English lookups and causes empty [] responses.
+  return `${WFCD_ITEMS_BASE}${encodeURIComponent(term)}?language=${lang}`;
+}
+
 export async function searchLiveItems(
   rawQuery: string,
   db?: PlannerDB,
@@ -109,33 +296,33 @@ export async function searchLiveItems(
   const cacheMap = await loadLiveWikiCacheMap(db);
   const cached = cacheMap[key];
 
-  if (!options.forceRefresh && cached && Date.parse(cached.expiresAt) > nowMs) {
+  // Never serve stale/old 0-result cached entries so fixed queries immediately fetch fresh data.
+  if (
+    !options.forceRefresh &&
+    cached &&
+    cached.items.length > 0 &&
+    Date.parse(cached.expiresAt) > nowMs
+  ) {
     return {result: cached, fromCache: true, staleFallback: false};
   }
 
   const fetcher = options.fetcher ?? globalThis.fetch;
   const timeoutMs = options.timeoutMs ?? 12000;
-  const encoded = encodeURIComponent(query);
-  const preferZh = HAS_CJK.test(query);
+  const plan = resolveLiveWikiQueryPlan(query);
 
   try {
-    const primaryLang: 'zh' | 'en' = preferZh ? 'zh' : 'en';
-    const primaryUrl = primaryLang === 'zh' ? `${WFCD_ITEMS_BASE}${encoded}?language=zh` : `${WFCD_ITEMS_BASE}${encoded}`;
-    let items = parseLiveItemsPayload(await fetchJson(primaryUrl, fetcher, timeoutMs));
-    let usedLang: 'zh' | 'en' = primaryLang;
+    let items = parseLiveItemsPayload(
+      await fetchJson(buildItemsUrl(plan.primaryTerm, plan.primaryLang), fetcher, timeoutMs),
+    );
+    let usedLang: 'zh' | 'en' = plan.primaryLang;
 
     if (items.length === 0) {
-      const fallbackLang: 'zh' | 'en' = primaryLang === 'zh' ? 'en' : 'zh';
-      const mappedEn = preferZh ? resolveChineseWeaponToEnglish(query) : null;
-      const fallbackEncoded = mappedEn && fallbackLang === 'en' ? encodeURIComponent(mappedEn) : encoded;
-      const fallbackUrl =
-        fallbackLang === 'zh'
-          ? `${WFCD_ITEMS_BASE}${fallbackEncoded}?language=zh`
-          : `${WFCD_ITEMS_BASE}${fallbackEncoded}`;
-      const fallbackItems = parseLiveItemsPayload(await fetchJson(fallbackUrl, fetcher, timeoutMs));
+      const fallbackItems = parseLiveItemsPayload(
+        await fetchJson(buildItemsUrl(plan.fallbackTerm, plan.fallbackLang), fetcher, timeoutMs),
+      );
       if (fallbackItems.length > 0) {
         items = fallbackItems;
-        usedLang = fallbackLang;
+        usedLang = plan.fallbackLang;
       }
     }
 
@@ -146,10 +333,12 @@ export async function searchLiveItems(
       sourceLanguage: usedLang,
       items,
     };
-    await saveLiveWikiCacheEntry(db, result);
+    if (items.length > 0) {
+      await saveLiveWikiCacheEntry(db, result);
+    }
     return {result, fromCache: false, staleFallback: false};
   } catch (error) {
-    if (cached) {
+    if (cached && cached.items.length > 0) {
       return {result: cached, fromCache: true, staleFallback: true};
     }
     throw error;

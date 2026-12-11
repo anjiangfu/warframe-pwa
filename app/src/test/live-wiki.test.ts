@@ -7,7 +7,7 @@ import {
   parseLiveItemsPayload,
 } from '../domain/live-wiki';
 import {openDatabase} from '../storage/db';
-import {searchLiveItems} from '../storage/live-wiki-cache';
+import {resolveLiveWikiQueryPlan,searchLiveItems} from '../storage/live-wiki-cache';
 import {addPinnedTarget,loadPinnedTargets,removePinnedTarget} from '../storage/pinned-targets-store';
 import {LocalProvider} from '../catalog/provider';
 import {buildConsoleCandidates} from '../domain/session-planner';
@@ -88,6 +88,8 @@ describe('Live Companion Wiki & Helminth lookup', () => {
     try {
       const first = await searchLiveItems('犀牛', db, {fetcher: mockFetch});
       expect(calledUrls.length).toBe(2);
+      expect(calledUrls[0]).toContain('language=zh');
+      expect(calledUrls[1]).toContain('language=en');
       expect(first.fromCache).toBe(false);
       expect(first.result.items).toHaveLength(1);
 
@@ -95,6 +97,28 @@ describe('Live Companion Wiki & Helminth lookup', () => {
       expect(second.fromCache).toBe(true);
       expect(calledUrls.length).toBe(2);
       expect(await db.profiles.count()).toBe(0);
+
+      // Verify bilingual & nickname resolution plans
+      const toridPlan = resolveLiveWikiQueryPlan('Torid');
+      expect(toridPlan.primaryTerm).toBe('托里德');
+      expect(toridPlan.primaryLang).toBe('zh');
+      expect(toridPlan.fallbackLang).toBe('en');
+
+      const kuvasobekPlan = resolveLiveWikiQueryPlan('赤毒·鳄神');
+      expect(kuvasobekPlan.primaryTerm).toBe('赤毒 鳄神');
+      expect(kuvasobekPlan.primaryLang).toBe('zh');
+
+      const sarynPlan = resolveLiveWikiQueryPlan('毒妈');
+      expect(sarynPlan.primaryTerm).toBe('Saryn');
+      expect(sarynPlan.primaryLang).toBe('zh');
+      expect(sarynPlan.fallbackLang).toBe('en');
+
+      // Verify 0-item responses are never cached for 24 hours
+      const emptyFetch: typeof fetch = async () => new Response(JSON.stringify([]), {status: 200});
+      const emptyRes = await searchLiveItems('不存在的冷门武器', db, {fetcher: emptyFetch});
+      expect(emptyRes.result.items).toHaveLength(0);
+      const retryRes = await searchLiveItems('不存在的冷门武器', db, {fetcher: emptyFetch});
+      expect(retryRes.fromCache).toBe(false);
     } finally {
       db.close();
       await db.delete();
