@@ -129,6 +129,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
   const [visionResult, setVisionResult] = useState<ParsedRivenVision | null>(null);
   const [pingLoading, setPingLoading] = useState(false);
   const [pingStatus, setPingStatus] = useState('');
+  const pingSeqRef = useRef(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -395,29 +396,40 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
     if (negativeId === id) setNegativeId(null);
   }
 
+  function updateVisionConfig(next: VisionConfig) {
+    pingSeqRef.current += 1;
+    setVisionConfig(next);
+    setPingStatus('');
+    setPingLoading(false);
+  }
+
   function switchVisionProvider(provider: VisionProviderKind) {
     const preset = VISION_PRESETS[provider];
-    const next: VisionConfig = {
+    updateVisionConfig({
       ...visionConfig,
       provider,
       model: preset.defaultModel,
       baseUrl: preset.defaultBaseUrl,
-    };
-    setVisionConfig(next);
-    setPingStatus('');
+    });
   }
 
   async function handleTestVisionConnection() {
+    const seq = ++pingSeqRef.current;
+    const snapshot = {...visionConfig};
     setPingLoading(true);
     setPingStatus('');
     setVisionError('');
     try {
-      const {latencyMs} = await testVisionConnection(visionConfig);
-      setPingStatus(`✓ 连通成功（延迟 ${latencyMs}ms），可以直接传紫卡截图识别！`);
+      const {latencyMs} = await testVisionConnection(snapshot);
+      if (seq !== pingSeqRef.current) return;
+      setPingStatus(`✓ 文本接口连通成功（延迟 ${latencyMs}ms），可上传紫卡截图实测识图！`);
     } catch (e) {
+      if (seq !== pingSeqRef.current) return;
       setVisionError(e instanceof Error ? e.message : String(e));
     } finally {
-      setPingLoading(false);
+      if (seq === pingSeqRef.current) {
+        setPingLoading(false);
+      }
     }
   }
 
@@ -534,7 +546,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
                   autoComplete="off"
                   value={visionConfig.apiKey}
                   placeholder="粘贴你的免费 API Key"
-                  onChange={e => setVisionConfig({...visionConfig, apiKey: e.target.value})}
+                  onChange={e => updateVisionConfig({...visionConfig, apiKey: e.target.value})}
                   data-testid="vision-apikey-input"
                 />
               </label>
@@ -544,7 +556,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
                 <input
                   type="text"
                   value={visionConfig.model}
-                  onChange={e => setVisionConfig({...visionConfig, model: e.target.value})}
+                  onChange={e => updateVisionConfig({...visionConfig, model: e.target.value})}
                   data-testid="vision-model-input"
                 />
               </label>
@@ -557,7 +569,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
                     key={m}
                     type="button"
                     aria-pressed={visionConfig.model === m}
-                    onClick={() => setVisionConfig({...visionConfig, model: m})}
+                    onClick={() => updateVisionConfig({...visionConfig, model: m})}
                   >
                     选用 {m}
                   </button>
@@ -570,7 +582,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
               <input
                 type="url"
                 value={visionConfig.baseUrl}
-                onChange={e => setVisionConfig({...visionConfig, baseUrl: e.target.value})}
+                onChange={e => updateVisionConfig({...visionConfig, baseUrl: e.target.value})}
                 data-testid="vision-baseurl-input"
               />
             </label>
@@ -616,9 +628,8 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
               <button
                 type="button"
                 onClick={() => {
-                  setVisionConfig(clearVisionConfig());
+                  updateVisionConfig(clearVisionConfig());
                   setVisionError('');
-                  setPingStatus('');
                 }}
               >
                 清除本机 Key

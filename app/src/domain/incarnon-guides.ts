@@ -24,6 +24,7 @@ export interface IncarnonWeaponGuide {
   arcane: string;
   rivenPriority: string;
   sourceUrl: string;
+  unverified?: boolean;
 }
 
 export const INCARNON_GUIDE_META = {

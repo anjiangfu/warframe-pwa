@@ -58,7 +58,9 @@ export function IncarnonGuideCard({guide, compact = false, onLookupWeapon, onOpe
       </div>
 
       <div className="incarnon-evo-box">
-        <strong>灵化进化推荐（对照官方 Wiki）</strong>
+        <strong>
+          灵化进化参考（进化条目对照官方 Wiki{guide.unverified ? ' · 部分待核验' : ''}）
+        </strong>
         <ul>
           {guide.evolutions.map(evo => (
             <li key={evo.tier}>
@@ -72,7 +74,7 @@ export function IncarnonGuideCard({guide, compact = false, onLookupWeapon, onOpe
 
       <div className="incarnon-build-box">
         <p>
-          <b>主流配卡流派：</b>
+          <b>社区主流配卡流派：</b>
           {guide.buildDirection}
         </p>
         <div className="chips" style={{margin: '6px 0'}}>
@@ -91,11 +93,11 @@ export function IncarnonGuideCard({guide, compact = false, onLookupWeapon, onOpe
       </div>
 
       <small className="microcopy">
-        核验日期：{INCARNON_GUIDE_META.checkedAt} ·{' '}
+        进化条目核验日期：{INCARNON_GUIDE_META.checkedAt} ·{' '}
         <a href={guide.sourceUrl} target="_blank" rel="noreferrer">
           官方 Wiki 进化页 ↗
         </a>
-        （具体极化方案可按自身赋能与战甲灵活替换）
+        （配卡与场景属社区参考方案，具体极化与译名请以游戏内为准）
       </small>
     </article>
   );

@@ -9,6 +9,7 @@ import {
   callVisionRivenApi,
   formatVisionHttpError,
   formatVisionNetworkError,
+  isSafeApiEndpoint,
   testVisionConnection,
 } from '../domain/riven-vision';
 
@@ -139,14 +140,61 @@ describe('Vision API reliability, Gemini thinkingBudget, ping test & actionable 
         {fetcher: geoBlockFetch},
       ),
     ).rejects.toThrow(/香港\/澳门节点/);
+
+    // HTTP 200 with empty {} or missing candidates must fail instead of falsely returning OK
+    const empty200Fetch: typeof fetch = async () =>
+      new Response(JSON.stringify({}), {status: 200});
+
+    await expect(
+      testVisionConnection(
+        {
+          provider: 'gemini',
+          apiKey: 'demo-key',
+          model: 'gemini-2.5-flash',
+          baseUrl: VISION_PRESETS.gemini.defaultBaseUrl,
+        },
+        {fetcher: empty200Fetch},
+      ),
+    ).rejects.toThrow(/未包含有效 Gemini 模型回复/);
+
+    // AbortError while reading error response body must surface as timeout, not swallowed HTTP error
+    const abortingBodyFetch: typeof fetch = async () =>
+      ({
+        ok: false,
+        status: 502,
+        text: async () => {
+          const err = new Error('aborted during body read');
+          err.name = 'AbortError';
+          throw err;
+        },
+      }) as unknown as Response;
+
+    await expect(
+      testVisionConnection(
+        {
+          provider: 'gemini',
+          apiKey: 'demo-key',
+          model: 'gemini-2.5-flash',
+          baseUrl: VISION_PRESETS.gemini.defaultBaseUrl,
+        },
+        {fetcher: abortingBodyFetch, timeoutMs: 12000},
+      ),
+    ).rejects.toThrow(/请求超时（12秒）/);
   });
 
-  it('formats HTTP and network errors into actionable Chinese troubleshooting advice', () => {
+  it('validates Base URL strictly and formats HTTP and network errors per provider', () => {
+    expect(isSafeApiEndpoint('https://generativelanguage.googleapis.com/v1beta')).toBe(true);
+    expect(isSafeApiEndpoint('http://127.0.0.1:8080/v1')).toBe(true);
+    expect(isSafeApiEndpoint('https://proxy.example.com/v1?key=leak')).toBe(false);
+    expect(isSafeApiEndpoint('https://proxy.example.com/v1#frag')).toBe(false);
+    expect(isSafeApiEndpoint('https://user:pass@proxy.example.com/v1')).toBe(false);
+
     expect(
       formatVisionHttpError('gemini', 400, 'User location is not supported for the API use.'),
     ).toContain('日本 / 新加坡 / 美国 / 台湾');
     expect(formatVisionHttpError('gemini', 401, 'API key not valid')).toContain('API Key 无效');
     expect(formatVisionHttpError('gemini', 429, 'RESOURCE_EXHAUSTED')).toContain('gemini-2.5-flash-lite');
+    expect(formatVisionHttpError('siliconflow', 429, 'rate limit')).not.toContain('gemini-2.5-flash-lite');
     expect(formatVisionHttpError('siliconflow', 404, 'Model not found')).toContain('模型名称或接口地址不存在');
 
     const netMsg = formatVisionNetworkError('gemini', new TypeError('Failed to fetch'));

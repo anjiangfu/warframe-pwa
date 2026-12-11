@@ -67,7 +67,18 @@ const VALID_STAT_IDS = new Set(RIVEN_STATS.map(s => s.id));
 export function isSafeApiEndpoint(rawUrl: string): boolean {
   const trimmed = rawUrl.trim();
   if (!trimmed) return false;
-  return /^https:\/\/\S+$/i.test(trimmed) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/\S*)?$/i.test(trimmed);
+  try {
+    const parsed = new URL(trimmed);
+    const isHttps = parsed.protocol === 'https:';
+    const isLocalHttp =
+      parsed.protocol === 'http:' &&
+      (parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost');
+    if (!isHttps && !isLocalHttp) return false;
+    if (parsed.username || parsed.password || parsed.search || parsed.hash) return false;
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function buildRivenVisionPrompt(): string {
@@ -213,7 +224,8 @@ async function readUpstreamErrorMessage(res: Response): Promise<string> {
     } catch {
       return text.slice(0, 180);
     }
-  } catch {
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') throw err;
     return '';
   }
   return '';
@@ -232,7 +244,10 @@ export function formatVisionHttpError(
     return `API Key 无效（HTTP ${status}），请检查是否复制完整、前后没有多余空格或换行。`;
   }
   if (status === 429 || lower.includes('quota') || lower.includes('resource_exhausted') || lower.includes('rate limit')) {
-    return `触发接口免费速率或额度上限（HTTP ${status}）。请等 1 分钟再试，或切换模型为 gemini-2.5-flash-lite。`;
+    if (provider === 'gemini') {
+      return `触发 Gemini 免费速率或额度上限（HTTP ${status}）。请稍候重试，或切换模型为 gemini-2.5-flash-lite / 检查 Google AI Studio 配额。`;
+    }
+    return `触发接口速率或额度上限（HTTP ${status}）。请稍候重试，或在对应服务商控制台检查账号余额与速率限制。`;
   }
   if (status === 404 || lower.includes('not found')) {
     return `模型名称或接口地址不存在（HTTP ${status}）：${upstreamMsg || '请核对模型名与 Base URL'}`;
@@ -318,10 +333,21 @@ export async function testVisionConnection(
         const msg = await readUpstreamErrorMessage(res);
         throw new VisionFormattedError(formatVisionHttpError(config.provider, res.status, msg));
       }
-      const json = (await res.json()) as {
+      let json: {
         candidates?: Array<{content?: {parts?: Array<{text?: string}>}}>;
       };
-      const reply = json.candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('').trim() || 'OK';
+      try {
+        json = (await res.json()) as {
+          candidates?: Array<{content?: {parts?: Array<{text?: string}>}}>;
+        };
+      } catch (parseErr) {
+        if (parseErr instanceof Error && parseErr.name === 'AbortError') throw parseErr;
+        throw new VisionFormattedError('接口返回了 HTTP 200，但响应不是合法 JSON（请检查 Base URL 是否被反代或网关拦截）');
+      }
+      const reply = json.candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('').trim() ?? '';
+      if (!reply) {
+        throw new VisionFormattedError('接口返回了 HTTP 200，但未包含有效 Gemini 模型回复（请检查 Base URL 与模型名称）');
+      }
       return {latencyMs: Math.max(1, Date.now() - startedAt), reply};
     }
 
@@ -345,10 +371,28 @@ export async function testVisionConnection(
       const msg = await readUpstreamErrorMessage(res);
       throw new VisionFormattedError(formatVisionHttpError(config.provider, res.status, msg));
     }
-    const json = (await res.json()) as {
-      choices?: Array<{message?: {content?: string}}>;
+    let json: {
+      choices?: Array<{message?: {content?: string | Array<{text?: string}>}}>;
     };
-    const reply = String(json.choices?.[0]?.message?.content ?? 'OK').trim() || 'OK';
+    try {
+      json = (await res.json()) as {
+        choices?: Array<{message?: {content?: string | Array<{text?: string}>}}>;
+      };
+    } catch (parseErr) {
+      if (parseErr instanceof Error && parseErr.name === 'AbortError') throw parseErr;
+      throw new VisionFormattedError('接口返回了 HTTP 200，但响应不是合法 JSON（请检查 Base URL 是否被反代或网关拦截）');
+    }
+    const rawContent = json.choices?.[0]?.message?.content;
+    const reply = (
+      typeof rawContent === 'string'
+        ? rawContent
+        : Array.isArray(rawContent)
+          ? rawContent.map(p => p.text ?? '').join('')
+          : ''
+    ).trim();
+    if (!reply) {
+      throw new VisionFormattedError('接口返回了 HTTP 200，但未包含有效模型回复（请检查 Base URL 与模型名称）');
+    }
     return {latencyMs: Math.max(1, Date.now() - startedAt), reply};
   } catch (error) {
     if (error instanceof VisionFormattedError) throw error;
