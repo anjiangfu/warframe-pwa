@@ -1,0 +1,264 @@
+import {useEffect,useMemo,useState} from 'react';
+import {
+  GAME_MODES,
+  GAME_MODE_META,
+  GAME_MODE_TIER_FILTERS,
+  WARFRAME_BUILDS,
+  WARFRAME_BUILD_META,
+  WARFRAME_ROLE_FILTERS,
+  filterGameModes,
+  filterWarframeBuilds,
+  modeLabelToSearchKeyword,
+  type GameModeTier,
+  type WarframeRole,
+} from '../domain/warframe-builds';
+import {WarframeBuildCard} from './WarframeBuildCard';
+
+export interface WarframePanelFocus {
+  subtab?: 'builds' | 'modes';
+  query?: string;
+  nonce: number;
+}
+
+interface Props {
+  initialFocus?: WarframePanelFocus | null;
+  onLookupWiki?: (query: string) => void;
+  onOpenWeaponBuild?: (weaponQuery: string) => void;
+}
+
+export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponBuild}: Props) {
+  const [subtab, setSubtab] = useState<'builds' | 'modes'>(initialFocus?.subtab ?? 'builds');
+  const [wfQuery, setWfQuery] = useState(initialFocus?.subtab !== 'modes' ? (initialFocus?.query ?? '') : '');
+  const [wfRole, setWfRole] = useState<'all' | WarframeRole>('all');
+
+  const [modeQuery, setModeQuery] = useState(initialFocus?.subtab === 'modes' ? (initialFocus?.query ?? '') : '');
+  const [modeTier, setModeTier] = useState<'all' | GameModeTier>('all');
+
+  useEffect(() => {
+    if (!initialFocus) return;
+    const nextTab = initialFocus.subtab ?? 'builds';
+    setSubtab(nextTab);
+    if (nextTab === 'builds') {
+      setWfQuery(initialFocus.query ?? '');
+      setWfRole('all');
+    } else {
+      setModeQuery(initialFocus.query ?? '');
+      setModeTier('all');
+    }
+  }, [initialFocus]);
+
+  const filteredWarframes = useMemo(
+    () => filterWarframeBuilds(wfQuery, wfRole),
+    [wfQuery, wfRole],
+  );
+
+  const filteredModes = useMemo(
+    () => filterGameModes(modeQuery, modeTier),
+    [modeQuery, modeTier],
+  );
+
+  function jumpToWarframe(warframeEn: string) {
+    setWfQuery(warframeEn);
+    setWfRole('all');
+    setSubtab('builds');
+  }
+
+  function jumpToMode(modeName: string) {
+    setModeQuery(modeLabelToSearchKeyword(modeName));
+    setModeTier('all');
+    setSubtab('modes');
+  }
+
+  return (
+    <section
+      className="panel warframe-modes-panel"
+      aria-label="战甲配卡与核心玩法模式指南"
+      data-testid="warframe-modes-panel"
+    >
+      <div className="console-card-head">
+        <div>
+          <p className="eyebrow">WARFRAMES &amp; ENDGAME MODES · 战甲配卡 × 枪/刀架联动 × 模式攻略</p>
+          <h3>战甲配卡与核心玩法模式指南</h3>
+          <p className="microcopy">
+            {subtab === 'builds' ? WARFRAME_BUILD_META.note : GAME_MODE_META.note}
+          </p>
+        </div>
+        <div className="ws-fissure-filters" role="tablist" aria-label="战甲与模式子标签">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subtab === 'builds'}
+            aria-pressed={subtab === 'builds'}
+            onClick={() => setSubtab('builds')}
+            data-testid="wf-subtab-builds"
+          >
+            🛡 战甲配卡与枪/刀架 ({WARFRAME_BUILDS.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subtab === 'modes'}
+            aria-pressed={subtab === 'modes'}
+            onClick={() => setSubtab('modes')}
+            data-testid="wf-subtab-modes"
+          >
+            🧭 核心玩法模式攻略 ({GAME_MODES.length})
+          </button>
+        </div>
+      </div>
+
+      {subtab === 'builds' ? (
+        <div className="incarnon-browser" data-testid="warframe-builds-browser">
+          <div className="helminth-controls">
+            <input
+              type="search"
+              aria-label="搜索战甲名、俗称、枪架刀架或适配武器"
+              placeholder="搜战甲名/俗称/武器/大嘴（如：毒妈、库勒沃、亡魂、赤毒鳄神、和谐、滋养、战吼）…"
+              value={wfQuery}
+              onChange={e => setWfQuery(e.target.value)}
+              data-testid="wf-build-input"
+            />
+            <div className="ws-fissure-filters" role="group" aria-label="战甲定位筛选">
+              {WARFRAME_ROLE_FILTERS.map(role => (
+                <button
+                  key={role}
+                  type="button"
+                  aria-pressed={wfRole === role}
+                  onClick={() => setWfRole(role)}
+                  data-testid={`wf-role-${role}`}
+                >
+                  {role === 'all' ? '全部定位' : role}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <p className="microcopy">
+            当前显示 {filteredWarframes.length} / {WARFRAME_BUILDS.length} 个主流战甲；点战甲卡内的武器可直接跳查配卡，点武器卡内的战甲也可直接跳回此处。
+          </p>
+
+          {filteredWarframes.length === 0 ? (
+            <p className="empty">未匹配到战甲，可清空筛选或切换「全部定位」浏览全部主流战甲。</p>
+          ) : (
+            <div className="incarnon-guide-list">
+              {filteredWarframes.map(wf => (
+                <WarframeBuildCard
+                  key={wf.id}
+                  guide={wf}
+                  compact
+                  onLookupWarframe={onLookupWiki}
+                  onLookupWeapon={onOpenWeaponBuild ?? onLookupWiki}
+                  onOpenMode={jumpToMode}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="incarnon-browser" data-testid="game-modes-browser">
+          <div className="helminth-controls">
+            <input
+              type="search"
+              aria-label="搜索游戏模式、核心奖励或推荐战甲"
+              placeholder="搜模式或奖励（如：源力石、镀层、灵化、紫卡、中断、仲裁、内融核心、星币、三傻）…"
+              value={modeQuery}
+              onChange={e => setModeQuery(e.target.value)}
+              data-testid="game-mode-input"
+            />
+            <div className="ws-fissure-filters" role="group" aria-label="模式分类筛选">
+              {GAME_MODE_TIER_FILTERS.map(tier => (
+                <button
+                  key={tier}
+                  type="button"
+                  aria-pressed={modeTier === tier}
+                  onClick={() => setModeTier(tier)}
+                  data-testid={`mode-tier-${tier}`}
+                >
+                  {tier === 'all' ? '全部模式' : tier}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {filteredModes.length === 0 ? (
+            <p className="empty">未找到匹配的游戏模式，可清空关键词或切换「全部模式」。</p>
+          ) : (
+            <div className="incarnon-guide-list">
+              {filteredModes.map(mode => (
+                <article
+                  key={mode.id}
+                  className="incarnon-guide-card game-mode-card"
+                  data-testid={`game-mode-card:${mode.id}`}
+                >
+                  <div className="console-card-head" style={{marginBottom: 4}}>
+                    <div>
+                      <p className="eyebrow">🧭 {mode.tier} · {mode.nameEn}</p>
+                      <h4>{mode.nameZh}</h4>
+                    </div>
+                    <a href={mode.sourceUrl} target="_blank" rel="noreferrer">
+                      官方 Wiki ↗
+                    </a>
+                  </div>
+
+                  <div className="incarnon-meta-lines">
+                    <p>
+                      <b>解锁与入口：</b>
+                      {mode.unlockHint}
+                    </p>
+                    <p>
+                      <b>核心玩法：</b>
+                      {mode.gameplay}
+                    </p>
+                    <p>
+                      <b>任务构成与轮次：</b>
+                      {mode.missionStructure}
+                    </p>
+                  </div>
+
+                  <div className="incarnon-evo-box">
+                    <strong>🎁 核心必刷奖励</strong>
+                    <ul>
+                      {mode.rewards.map((r, idx) => (
+                        <li key={idx}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="weapon-variants-box">
+                    <strong>🛡 推荐主流战甲（点击直看战甲配卡与适配武器）</strong>
+                    <ul>
+                      {mode.recommendedWarframes.map(pick => (
+                        <li key={pick.warframeEn}>
+                          <div className="weapon-variant-head">
+                            <span className="variant-tag is-prime">{pick.role}</span>
+                            <b>
+                              {pick.warframeZh}（{pick.warframeEn}）
+                            </b>
+                            <button
+                              type="button"
+                              className="variant-jump-btn"
+                              onClick={() => jumpToWarframe(pick.warframeEn)}
+                              data-testid={`mode-wf-jump:${mode.id}:${pick.warframeEn}`}
+                            >
+                              看战甲配卡 ↗
+                            </button>
+                          </div>
+                          <small>{pick.reason}</small>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <p className="microcopy">
+                    <b>💡 实战贴士：</b>
+                    {mode.tips}
+                  </p>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

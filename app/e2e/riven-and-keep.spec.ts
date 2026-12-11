@@ -110,6 +110,8 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('Final Fusillade');
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('钢铁清图');
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('镀层膛室');
+  await expect(page.getByTestId('weapon-synergy-warframes')).toBeVisible();
+  await expect(page.getByTestId('weapon-synergy-warframes')).toContainText('剧毒之触');
 
   // Jump straight to Riven evaluator with Torid prefilled (including exact omegaAttenuation 1.25)
   await page.getByTestId('wiki-open-riven-btn').click();
@@ -191,13 +193,32 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('Tiberon Prime');
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('面板自动推演');
 
-  // Verify mobile 360px and 412px zero horizontal overflow on Riven, Keep, and Incarnon guides
+  // Verify Warframe builds, gun/melee platforms, and Game Modes tab + cross-jumps
+  await page.getByTestId('wiki-tab-warframes').click();
+  await expect(page.getByTestId('warframe-modes-panel')).toBeVisible();
+  await page.getByTestId('wf-role-刀架').click();
+  await expect(page.getByTestId('warframe-build-card:wf:kullervo')).toBeVisible();
+  await expect(page.getByTestId('warframe-build-card:wf:kullervo')).toContainText('和谐');
+
+  await page.getByTestId('wf-subtab-modes').click();
+  await page.getByTestId('mode-tier-终局周常').click();
+  await expect(page.getByTestId('game-mode-card:mode:archimedea')).toBeVisible();
+  await page.getByTestId('mode-wf-jump:mode:archimedea:Dante').click();
+  await expect(page.getByTestId('warframe-build-card:wf:dante')).toBeVisible();
+
+  // Verify mobile 360px and 412px zero horizontal overflow on Riven, Keep, Warframe Builds, and Modes
   for (const width of [360, 412]) {
     await page.setViewportSize({width, height: 860});
     await page.getByTestId('wiki-tab-riven').click();
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     await page.getByTestId('wiki-tab-keep').click();
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+    await page.getByTestId('wiki-tab-warframes').click();
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+    await page.getByTestId('wf-subtab-modes').click();
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
   }

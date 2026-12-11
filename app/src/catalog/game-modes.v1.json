@@ -1,0 +1,257 @@
+{
+  "catalogVersion": "2026.12.11.1",
+  "checkedAt": "2026-12-11",
+  "sourceUrl": "https://wiki.warframe.com/w/Mission",
+  "note": "汇总星际战甲 11 大核心玩法与终局模式的规则、任务构成、必刷奖励与主流战甲推荐；点击推荐战甲可直接查看对应配卡与适配武器。",
+  "modes": [
+    {
+      "id": "mode:steel-path-circuit",
+      "nameZh": "钢铁之路 & 钢铁无尽回廊",
+      "nameEn": "Steel Path & Duviri Circuit",
+      "tier": "终局周常",
+      "unlockHint": "解锁全部星图节点后找中继站泰辛开启钢铁之路；完成《双衍悖论》后从双衍王境进入钢铁回廊。",
+      "gameplay": "钢铁之路敌人等级 +100、血盾护甲大幅提升且资源/MOD 掉率 +100%，每约 5 分钟刷出侍僧掉落主/副手赋能与钢铁精华。钢铁无尽回廊每周随机提供 5 个灵化之源底座，玩家自选 2 个通过轮次刷满进度领取，战甲与武器每轮从随机池抽取并靠「王令（Decrees）」滚雪球变强。",
+      "missionStructure": "钢铁回廊：无限轮换 5 种无尽模式（歼灭 / 生存 / 挖掘 / 虚空洪流 / 防御），每完成 1 轮给阶段点数与 1 个王令；每周 10 级奖励（打满大约需 1～2 小时，可分段完成）。",
+      "rewards": [
+        "每周自选 2 个灵化之源（Incarnon Genesis）底座（如托里德、伯斯顿、拉特昂、毒囊双枪、执法者等）",
+        "钢铁精华（找泰辛每周换 8 周轮换的暗影福马 / 裂罅破解器 / 3 万赤毒 / 武器赋能槽连接器）",
+        "侍僧掉落全部基础主/副手赋能（主要无情/死首、次要无情/死首）"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "绝对无敌", "reason": "回廊抽到必选！2 技能无敌哪怕打到 3000 级也死不了。"},
+        {"warframeEn": "Dante", "warframeZh": "但丁", "role": "全队超宏", "reason": "全队几万层超宏护盾+334 清场，连队友都保住。"},
+        {"warframeEn": "Mesa", "warframeZh": "女枪 Prime", "role": "无脑清图", "reason": "配暴击/射速王令直接把回廊当靶场打。"},
+        {"warframeEn": "Kullervo", "warframeZh": "库勒沃", "role": "刀架核弹", "reason": "配合近战王令 3+1 一刀秒全场。"},
+        {"warframeEn": "Saryn", "warframeZh": "剧毒之触 Prime", "role": "武器平台", "reason": "随便抽把武器都能靠毒液剂量+剧毒鞭笞打出爆炸伤害。"}
+      ],
+      "tips": "回廊若选到不顺手的武器，尽量优先挑自带显赫武器或强技能的战甲（女枪、但丁、库勒沃、奥克塔维亚、泽菲尔）；挖掘轮次记得带护盾/控场免得挖掘机秒爆。",
+      "sourceUrl": "https://wiki.warframe.com/w/The_Circuit"
+    },
+    {
+      "id": "mode:archimedea",
+      "nameZh": "深层科研 & 时光科研（双科研）",
+      "nameEn": "Deep & Temporal Archimedea",
+      "tier": "终局周常",
+      "unlockHint": "深层科研：科维兽声望 5 级在解剖圣所找死灵洛德开启（消耗 2 次纺络脉冲）；时光科研：1999 霍瓦尼亚六人组 5 级找卡娅开启。",
+      "gameplay": "目前全游戏最高难度的每周终局挑战！进入后需连续打通 3 场高难任务（敌人 250～400+ 级、无法常规自救复活、附加苛刻词缀与个人减益），每周会指定 3 个备选战甲与武器组合，按勾选的限制条件数量结算最高档奖励。",
+      "missionStructure": "固定 3 连高难任务（常见组合：炼金 / 镜像防御 / 生存 / 刺杀 / 中断 / 歼灭），中途不能更换装备，每场带独立随机词缀与全局风险变量。",
+      "rewards": [
+        "最高概率直接掉落陶融（Tauforged）与普通执刑官源力石（红/蓝/黄）",
+        "近战稀有传奇赋能（近战·渐强 / 近战·复制）与全套圣所近战赋能（近战·影响 / 折磨）",
+        "时光科研专属 1999 稀有赋能与佩兰/六人组高价值奖励"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Dante", "warframeZh": "但丁", "role": "团队保底", "reason": "如果只放弃 1 项战甲条件带自由甲，但丁给全队刷几万超宏防护能把整队稳稳带过！"},
+        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "不死站桩", "reason": "带催眠护盾集团卡，全队蹭无敌层数容错拉满。"},
+        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "血量与攻速", "reason": "补全队血量回复、射速与控场，尤其适合镜像防御/生存。"},
+        {"warframeEn": "Frost", "warframeZh": "冰男 Prime", "role": "罩子+超宏", "reason": "镜像防御与护送神甲，4 技能全图剥甲加超宏。"},
+        {"warframeEn": "Octavia", "warframeZh": "音甲 Prime", "role": "无视词缀", "reason": "隐身+反伤不吃烂武器池，哪怕随机武器再差也能打通。"}
+      ],
+      "tips": "双科研拿满核心奖励通常可以「空出 1 个限制项」（比如放弃最后那点浮印/星币档，自由选 1 个核心战甲或 1 把毕业武器如托里德/但丁/亡魂），体验会舒服十倍！",
+      "sourceUrl": "https://wiki.warframe.com/w/Deep_Archimedea"
+    },
+    {
+      "id": "mode:arbitration",
+      "nameZh": "仲裁（Arbitration）",
+      "nameEn": "Arbitrations",
+      "tier": "核心日常",
+      "unlockHint": "解锁全部常规星图节点后在导航「警报」栏出现，每小时整点轮换 1 个无尽任务节点。",
+      "gameplay": "全游戏必刷的「毕业 MOD 起点」！每波会出现给周围怪套无敌的「仲裁无人机」，必须先打爆无人机（不吃战甲技能，需用武器或范围爆破武器打掉）；倒地会立刻阵亡，需队友捡满 5 个无人机掉落的复活币救活。每轮随机给 1 个战甲和 1 把武器 +300% 强度/伤害加成。",
+      "missionStructure": "每小时轮换 1 种无尽任务（防御 / 生存 / 拦截 / 挖掘 / 中断 / 叛逃 / 感染者清巢），奖励轮次为特殊「AABBCCCC...」（从第 5 轮起永久停在 C 轮，越往后越肥！）。",
+      "rewards": [
+        "生息精华（Vitus Essence）→ 中继站仲裁者商店兑换全套【镀层 MOD（Galvanized）】、翻滚防护、力量窜升、格伦德尔定位器",
+        "轮次直接掉落海量内融核心（Endo）、雕像（满槽 3450 Endo）、适应（Adaptation）、赋能·坦克/精确等",
+        "全游戏最稳定的内融核心与赤毒（生息精华可换赤毒）来源之一"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Nova", "warframeZh": "诺娃 Prime", "role": "加速提效", "reason": "防御/生存开加速让每波时间砍半，仲裁效率之王！"},
+        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "团队续航", "reason": "给全队极高血量与射速，大幅防止队友暴毙。"},
+        {"warframeEn": "Khora", "warframeZh": "科拉 Prime", "role": "控场刷精华", "reason": "配合贪婪穹顶高效守点并加速清怪。"},
+        {"warframeEn": "Saryn", "warframeZh": "剧毒之触 Prime", "role": "打无人机枪架", "reason": "强化武器迅速点爆仲裁无人机（注意纯技能打不到无人机！）。"},
+        {"warframeEn": "Mirage", "warframeZh": "幻影 Prime", "role": "AOE炸无人机", "reason": "配赤毒布拉玛/食人女魔/征服榴炮连人带无人机一起炸穿。"}
+      ],
+      "tips": "仲裁无人机免疫战甲技能！切忌只靠纯技能甲硬刮，务必带一把范围爆炸或链式武器（如赤毒征服榴炮/布拉玛、托里德、信条弧电）秒掉无人机；萌新先用生息精华把镀层多重/异况卡换齐，战力直接起飞。",
+      "sourceUrl": "https://wiki.warframe.com/w/Arbitrations"
+    },
+    {
+      "id": "mode:archon-hunt",
+      "nameZh": "执刑官猎杀（Archon Hunt）",
+      "nameEn": "Archon Hunt",
+      "tier": "终局周常",
+      "unlockHint": "完成主线《破障者（Veilbreaker）》后在导航右上角开启，每周一 UTC 00:00（北京时间周一 08:00）刷新。",
+      "gameplay": "类似高难版突击，每周固定 3 场连续高难任务（130～150 级合一众敌人，禁用常规原地复活、仅能被队友拉起或靠专精「最后喘息」自救），最终战刺杀本周轮换的执刑官（红北风 / 蓝阿玛尔 / 黄尼拉）。",
+      "missionStructure": "固定 3 阶段：① 常规高难任务（移动防御/间谍/挖掘/救援等）→ ② 常规高难任务（防御/拦截/生存等）→ ③ 执刑官刺杀（两阶段血条 + 召唤执事/回血机制）。",
+      "rewards": [
+        "必得 1 颗本周对应颜色的执刑官源力石（红/蓝/黄），且自带陶融（Tauforged）保底递增机制（每次未出 +20% 概率直至必出陶融！）",
+        "额外抽选：裂罅紫卡、传奇核心、福马、3 天加成、内融核心或赤毒"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "无敌站撸", "reason": "执刑官与合一众伤害极高且不能自救，亡魂 2 技能彻底杜绝翻车！"},
+        {"warframeEn": "Rhino", "warframeZh": "犀牛 Prime", "role": "战吼秒Boss", "reason": "铁皮免疫击倒+战吼配赤毒海克/逐枭/凤殁极速秒杀执刑官。"},
+        {"warframeEn": "Wukong", "warframeZh": "悟空 Prime", "role": "前两关速通", "reason": "遇到前两关间谍/救援/破坏直接筋斗云+洞察力秒过。"},
+        {"warframeEn": "Dante", "warframeZh": "但丁", "role": "全队防暴毙", "reason": "给全队套数万超宏，杜绝野队防御目标或队友倒地失败。"},
+        {"warframeEn": "Cyte-09", "warframeZh": "赛特-09", "role": "弱点秒杀", "reason": "透视弱点+辐射元素弹药高效击穿执刑官减伤。"}
+      ],
+      "tips": "执刑官吃「伤害衰减（Damage Attenuation）」，推荐带非暴击 2000% 武器（凤殁、逐枭、奏凯）或高爆发多弹片辐射霰弹（赤毒·海克）快速压血线；打执刑官前记得清掉给它套无敌的执事。",
+      "sourceUrl": "https://wiki.warframe.com/w/Archon_Hunt"
+    },
+    {
+      "id": "mode:void-fissures",
+      "nameZh": "虚空裂隙 & 钢铁全能裂隙（开核桃）",
+      "nameEn": "Void Fissures & Omnia Fissures",
+      "tier": "核心日常",
+      "unlockHint": "解锁地球-火星接合点后开启；全能裂隙（Omnia，可同时开古/前/中/后任意纪元遗物）位于扎里曼、月球合相生存、解剖圣所与九重天。",
+      "gameplay": "携带虚空遗物（核桃）进入裂隙任务，击杀被虚空裂缝腐化的敌人拾取 10 个「虚空反应物」即可打开遗物，结算时可从 4 名队友开出的奖励中任选 1 个（白嫖别人精炼出的稀有金件！）。钢铁裂隙还能同时刷钢铁精华与侍僧赋能。",
+      "missionStructure": "速刷型：捕获 / 歼灭 / 救援（1～2 分钟一局，最适合快速开完大批遗物）；长线无尽型：全能合相生存 / 虚空洪流 / 中断 / 挖掘（每开一轮叠加资源/经验/掉率加成，第 5 轮送 1 个发光遗物！）。",
+      "rewards": [
+        "全游戏 Prime 战甲与 Prime 武器部件（自用或卖白金 / 换奸商杜卡德金币）",
+        "福马蓝图（日常消耗量最大的硬通货！）",
+        "虚空光体（用于精炼遗物提高金/银件掉率）+ 钢铁精华（钢铁裂隙）"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Titania", "warframeZh": "蝶甲 Prime", "role": "捕获歼灭王", "reason": "配热能抽离 40 秒一局普通裂隙捕获/歼灭，全游戏最快开核桃！"},
+        {"warframeEn": "Gauss", "warframeZh": "高斯 Prime", "role": "全能速刷", "reason": "跑得飞快兼热能抽离清怪，低高难裂隙通吃。"},
+        {"warframeEn": "Volt", "warframeZh": "伏特 Prime", "role": "全队加速", "reason": "给全队开 2 技能极速冲刺，4 技能顺手清小怪。"},
+        {"warframeEn": "Wukong", "warframeZh": "悟空 Prime", "role": "稳健速通", "reason": "救援/捕获筋斗云直冲终点极度省心。"},
+        {"warframeEn": "Sevagoth", "warframeZh": "塞瓦格斯 Prime", "role": "钢铁全能生存", "reason": "打钢铁全能生存一边极速清怪一边顺手刷精华、赋能与开核桃！"}
+      ],
+      "tips": "想抽稀有金件记得在招募频道组「4 满光同核桃车（Radshare）」，出金率从 10% 提到 ~34%；千万注意队友没捡满 10 个反应物前别急着在撤离点把大家强拉结算！",
+      "sourceUrl": "https://wiki.warframe.com/w/Void_Fissure"
+    },
+    {
+      "id": "mode:sortie",
+      "nameZh": "每日突击（Sortie）",
+      "nameEn": "Sortie",
+      "tier": "核心日常",
+      "unlockHint": "完成主线《内战（The War Within）》后在导航栏解锁，每日 UTC 16:00（北京时间次日 00:00）刷新。",
+      "gameplay": "每日固定 3 场连续任务（等级依次为 50-60 / 65-80 / 80-100），每场带特殊词缀（如仅限弓箭、能量缩减、辐射灾害、元素强化、狙击限定），完成后抽取每日大奖池。",
+      "missionStructure": "固定 3 阶段任务，需用满级（30 级）战甲进入；遇间谍任务触发任意 1 个数据销毁即整局失败。",
+      "rewards": [
+        "未开裂罅 MOD（紫卡，约 28% 高概率产出！）",
+        "阿耶檀识阿南萨雕像 / 4000 内融核心 / 6000 赤毒",
+        "稀有：奥罗金催化剂/反应堆（土豆）、特殊功能槽连接器、3 天加成、传奇核心（0.18%）"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Wukong", "warframeZh": "悟空 Prime", "role": "间谍救援专武", "reason": "突击遇到间谍/救援，悟空筋斗云穿激光 + 洞察力秒解 0 失误！"},
+        {"warframeEn": "Mesa", "warframeZh": "女枪 Prime", "role": "武器限定破局", "reason": "遇到“仅限狙击/弓箭/近战”词缀？女枪直接拔 4 技能无视武器限制清场！"},
+        {"warframeEn": "Titania", "warframeZh": "蝶甲 Prime", "role": "无视武器词缀", "reason": "4 技能显赫双枪同样无视武器限定，极速过捕获/歼灭/刺杀。"},
+        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "防辐射误杀", "reason": "遇到「辐射灾害」词缀怕被队友误杀？开 2 技能彻底免疫辐射异常！"},
+        {"warframeEn": "Octavia", "warframeZh": "音甲 Prime", "role": "单刷移动防御", "reason": "隐身放槌子轻松稳过拦截/防御。"}
+      ],
+      "tips": "碰到「仅限XX武器」词缀时，带显赫武器战甲（女枪、蝶甲、但丁、库勒沃）可以直接无视限制；碰到「间谍」建议单人切悟空/洛基/弓妹打，避免野队拉警报重来。",
+      "sourceUrl": "https://wiki.warframe.com/w/Sortie"
+    },
+    {
+      "id": "mode:disruption",
+      "nameZh": "中断（Disruption · 刷遗物与赤毒之王）",
+      "nameEn": "Disruption (Apollo / Ur / Kappa / Armatus)",
+      "tier": "资源与养成",
+      "unlockHint": "火星（奥林匹斯前纪）、天王星（乌尔中纪）、赛德娜（凯尔皮高阶）、月球（阿波罗后纪）、火卫二圣所（武装库丹丁/武器）。",
+      "gameplay": "击杀小怪掉落 4 种颜色钥匙，插入对应导管后会刷出 1 只高血量「爆破手（Demolisher）」发出滴滴声冲向导管自爆（会定时发脉冲清除战甲增益技能！）。在爆破手炸毁导管前击杀它即算保住 1 根导管。",
+      "missionStructure": "全游戏最良心的**自控轮次机制**：第 1 轮保 4 根=B 轮；第 2 轮保 4 根=B 轮；第 3 轮保 4 根=C 轮；**第 4 轮起保 3～4 根永久停在 C 轮，只保 1～2 根则可控掉回 B 轮**（例如月球阿波罗刷后纪遗物：第 4 轮起故意放炸 1～2 根停在 B 轮，100% 必出后纪遗物！）。",
+      "rewards": [
+        "全游戏最快刷取各纪元遗物（月球阿波罗后纪、天王星乌尔中纪、火星奥林匹斯前纪）",
+        "赤毒要塞（塔姆）中断：高效刷赤毒",
+        "火卫二圣所（武装库）：但丁战甲部件、鲁沃克斯/奥诺斯蓝图与毛细管"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Kullervo", "warframeZh": "库勒沃", "role": "一刀秒爆破", "reason": "配和谐/执法者/憎恨，爆破手还没跑近就被 1 技能一刀秒杀！"},
+        {"warframeEn": "Gauss", "warframeZh": "高斯 Prime", "role": "极速跑导管", "reason": "在 4 根导管间高速奔跑插钥匙，极速射速融化爆破手。"},
+        {"warframeEn": "Mag", "warframeZh": "磁力 Prime", "role": "磁吸泡锁死", "reason": "2 技能磁吸泡直接减速并困住爆破手，配穿透武器瞬间绞杀。"},
+        {"warframeEn": "Nova", "warframeZh": "诺娃 Prime", "role": "减速+2倍易伤", "reason": "长按 4 技能大幅减慢爆破手奔跑速度并提供 2 倍易伤！"},
+        {"warframeEn": "Harrow", "warframeZh": "主教 Prime", "role": "铁链定身", "reason": "1 技能可以直接定住冲刺中的爆破手，从容爆头秒杀。"}
+      ],
+      "tips": "爆破手会间歇发出红圈驱散脉冲，别贴脸站着等它清掉你身上 Buff；打爆破手强推「葬铭/努寇上毒 + 奏凯/伯斯顿/毒囊双枪/和谐/执法者」或者大嘴移植「束缚陷阱（Ensnare）」/ 专精「马杜莱/泽努里」减速！",
+      "sourceUrl": "https://wiki.warframe.com/w/Disruption"
+    },
+    {
+      "id": "mode:adversaries",
+      "nameZh": "赤毒玄骸 / 帕尔沃斯姐妹 / 1999 终幕",
+      "nameEn": "Kuva Lich, Sisters of Parvos & Technocyte Coda",
+      "tier": "资源与养成",
+      "unlockHint": "玄骸：土星卡西尼捕获击杀幼体；姐妹：冥王星九头蛇进最高级格拉努虚空拿 1 阶以上击杀候选者；终幕：1999 霍瓦尼亚赏金拾取杀毒 CD。",
+      "gameplay": "生成专属宿敌并决定其武器自带的「基因元素」（由你生成宿敌时所用的战甲决定！如毒妈/亡灵/圣枪=毒素，磁力/高斯/梅萨=磁力，火鸡/小花/普罗蒂娅=火焰）。通过刷宿敌占领星球攒密语、装备 3 张正确顺序的「安魂 MOD」（终幕为「杀毒 MOD」）戳破 3 条血后，前往九重天终战选择「处决（拿武器）」或「感化（可交易）」。",
+      "missionStructure": "① 选对基因战甲生成目标武器宿敌 → ② 占领区任务收集密语/杀毒测试顺序（约 40～60 分钟）→ ③ 九重天终战节点击败宿敌领武器（重复同名武器可「效价融合」叠加至最高 60% 基因加成！）。",
+      "rewards": [
+        "赤毒顶级武器（赤毒·努寇微波枪、赤毒·海克、赤毒·布拉玛、赤毒·征服榴炮、赤毒·鳄神等）",
+        "信条顶级武器（信条·弧电离子枪、信条·冷冻光束步枪、信条·循环离子枪、信条·漫射者等）",
+        "1999 终幕武器（终幕·横痃重炮等）+ 稀有元素幻纹"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "终战0翻车", "reason": "5 级玄骸/姐妹抓人一摔秒脆皮，亡魂 2 技能彻底免疫伤害轻松打满终战。"},
+        {"warframeEn": "Rhino", "warframeZh": "犀牛 Prime", "role": "铁皮站撸", "reason": "铁皮免疫摔投控制，开战吼快速压死宿敌。"},
+        {"warframeEn": "Mesa", "warframeZh": "女枪 Prime", "role": "速刷格拉努", "reason": "进格拉努虚空开 4 技能 30 秒必打满击杀数召唤姐妹候选者！"},
+        {"warframeEn": "Wukong", "warframeZh": "悟空 Prime", "role": "速通捕获生成", "reason": "土星卡西尼 1 分钟一趟刷出你想要的玄骸武器幼体。"}
+      ],
+      "tips": "刷宿敌武器时，若幼体头上显示的武器不是你想要的，**千万不要按 X 处决**，直接跑到终点结算——该武器会从本轮随机池剔除，保证越刷越容易出你想要的那把！",
+      "sourceUrl": "https://wiki.warframe.com/w/Kuva_Lich"
+    },
+    {
+      "id": "mode:eso",
+      "nameZh": "精英圣殿突袭（ESO · 水武器与刷专精）",
+      "nameEn": "Elite Sanctuary Onslaught",
+      "tier": "资源与养成",
+      "unlockHint": "完成《新疑谜团》后在导航「集团」页直接进入（要求携带满 30 级战甲）。",
+      "gameplay": "每 2 分 30 秒开启传送门进入下一区域，必须高速击杀怪物维持「效率值」不归零。每进入新区域前 45 秒自动开启巨额「专精晶球倍率」，且队友击杀的经验 75% 会分摊到你的武器上——**水一把 0 级武器到 30 级通常只需蹭队友 2 轮（5 分钟）！**",
+      "missionStructure": "每 2 轮结算一次奖励（2/4/6/8 轮对应 AABC），水武器一般打 2～4 轮，刷专精/稀罕掉落可打至 8 轮。",
+      "rewards": [
+        "全游戏最快「水武器段位/极化练级」与「刷专精经验（Focus）」圣地",
+        "直接掉落已精炼的【发光虚空遗物（Radiant Relics）】",
+        "稀有独占：布莱顿·破坏者、拉托·破坏者、炽烈步骤幻纹、奇特晶核"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Saryn", "warframeZh": "剧毒之触 Prime", "role": "ESO清图王", "reason": "大范围孢子传染全图，8 轮稳拿最高杀敌与几十万专精！"},
+        {"warframeEn": "Volt", "warframeZh": "伏特 Prime", "role": "极速电核", "reason": "高范围 4 技能瞬间电清全图，野队最受欢迎的 ESO 专精车头！"},
+        {"warframeEn": "Mirage", "warframeZh": "幻影 Prime", "role": "爆弹清图", "reason": "插集团卡「炸裂戏法」把地上的球和弹药变成连锁地雷炸穿全图！"},
+        {"warframeEn": "Rhino", "warframeZh": "犀牛 Prime", "role": "蹭车辅助", "reason": "水武器时带犀牛给队友车头吼高倍率战吼，队友清得越快你武器满级越快！"},
+        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "水武器保命", "reason": "插花加血量与攻速，带 0 级武器混车绝不倒地。"}
+      ],
+      "tips": "去 ESO 水武器时，**把身上已经满级的其他武器全部卸掉**（只带 1 把要练的武器），这样队友分给你的 75% 武器经验全部 100% 灌进这一把武器里，速度直接翻三倍！",
+      "sourceUrl": "https://wiki.warframe.com/w/Sanctuary_Onslaught"
+    },
+    {
+      "id": "mode:eidolon-pt",
+      "nameZh": "夜灵三傻 & 利润收割者（赋能与刷钱）",
+      "nameEn": "Eidolon Tridolon & Profit-Taker",
+      "tier": "高难挑战",
+      "unlockHint": "三傻：夜灵平野夜晚找孔祝接赏金；利润收割者：索拉里斯联盟 5 级在福尔图娜密室接第 4 阶段赏金。",
+      "gameplay": "【夜灵三傻】夜灵平野 50 分钟夜晚内连续捕获兆力使、巨力使、水力使：用指挥官增幅器（配马杜莱虚空重击）破蓝盾 → 战甲用纯辐射狙击打爆关节 → 充能气球锁住防止瞬移并实现「捕获」掉落更高档赋能。【利润收割者】4 腿巨型机械蜘蛛，需用全属性武器轮流击破护盾循环，再用空战枪打腿与本体，单次掉 12.5 万星币（配合龙甲 4 技能+加成+同伴翻倍单局可赚 50 万～100 万星币！）。",
+      "missionStructure": "三傻：单轮 3 只夜灵捕获（熟练车队每晚可打 3×3～6×3）；利润收割者：单局 3～5 分钟速通循环。",
+      "rewards": [
+        "夜灵三傻：赋能·充沛（Arcane Energize）、赋能·复仇者、赋能·加速、赋能·优雅 + 巨量夜灵碎片（换专精经验突破每日上限！）",
+        "利润收割者：全游戏最快刷星币（现金）来源 + 索拉里斯声望圣环"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Volt", "warframeZh": "伏特 Prime", "role": "三傻/大蜘蛛核心", "reason": "三傻第一核心：电盾同时加成指挥官增幅器破盾与绝路 Prime 秒关节！"},
+        {"warframeEn": "Harrow", "warframeZh": "主教 Prime", "role": "三傻免磁暴", "reason": "4 技能精准挡住夜灵破关节后的磁力尖啸，并给队友拉满暴率。"},
+        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "护气球+射速", "reason": "1 技能奶满夜灵气球防爆，同时提速输出。"},
+        {"warframeEn": "Rhino", "warframeZh": "犀牛 Prime", "role": "新手稳健输出", "reason": "铁皮免疫磁力与击倒，带战吼稳打三傻与大蜘蛛。"}
+      ],
+      "tips": "现在如果只想要「赋能·充沛」但不想背三傻机制，也可以把平时刷钢铁/圣所多出来的垃圾赋能拿去解剖圣所找「洛德」分解成【赋能微粒】抽夜灵赋能包，同样能稳出充沛！",
+      "sourceUrl": "https://wiki.warframe.com/w/Eidolon_Hydrolyst"
+    },
+    {
+      "id": "mode:resource-farming",
+      "nameZh": "高效刷材料队 & 常规资源农耕",
+      "nameEn": "Resource & Endo Farming",
+      "tier": "资源与养成",
+      "unlockHint": "常驻黑区生存（如木星加百列/土星海伦/火卫二/谷神星加比）或钢铁黑区生存（自带 +100% 资源掉率！）。",
+      "gameplay": "Warframe 刷稀缺材料（奥罗金电池、塑钢、聚合物束、奥席金属、氩结晶、突变原样本、英择谛灯笼）的核心公式是**「钢铁黑区自带双倍 + 摸尸类战甲叠加掉率 + 加速娃把怪送进死胡同」**。注意同类摸尸（如两个亡灵）不叠加，但「亡灵尸体摸尸 + 猫甲/水男击杀增掉」可以叠加！",
+      "missionStructure": "找带狭窄死胡同的生存图（如钢铁黑区生存），全队抱团卡点不要分散刷怪点，持续 20～40 分钟收益极高。",
+      "rewards": [
+        "奥罗金电池（谷神星/土星黑区）、氩结晶（虚空捕获/生存）、奥席金属（木星伊奥防御）",
+        "海量基础制作材料（聚合物束、生物质、铁氧体、合金板、纳米孢子）",
+        "钢铁精华与额外 MOD 碎片"
+      ],
+      "recommendedWarframes": [
+        {"warframeEn": "Nekros", "warframeZh": "冥河夜神 Prime", "role": "尸体摸尸+54%", "reason": "必带 1 号位！配切割近战分尸还能多摸一次。"},
+        {"warframeEn": "Khora", "warframeZh": "科拉 Prime", "role": "穹顶增掉+65%", "reason": "与亡灵完美叠加！贪婪穹顶卡住洞口一鞭清屏。"},
+        {"warframeEn": "Hydroid", "warframeZh": "水男 Prime", "role": "触手增掉+100%", "reason": "贪夺触角高达 +100% 增掉，单人或双人刷材超好用（与猫甲二选一，均可与亡灵叠加）。"},
+        {"warframeEn": "Nova", "warframeZh": "诺娃 Prime", "role": "加速送怪", "reason": "轻按 4 技能加速全场怪物跑进死胡同，单位时间掉率直接翻倍！"},
+        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "回血+攻速", "reason": "4 号位补生存与攻速，避免挂机刷材减员。"}
+      ],
+      "tips": "同伴记得带【寻宝猎犬 / 笑猫（Smeeta）或 任意野兽配「资源拾取者（Resourceful Retriever）」MOD】，稳定触发 18% 概率掉落翻倍；再去中继站蹭一个祝福（资源掉率 +25%）收益更香！",
+      "sourceUrl": "https://wiki.warframe.com/w/Resources"
+    }
+  ]
+}

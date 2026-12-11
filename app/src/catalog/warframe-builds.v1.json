@@ -1,0 +1,723 @@
+{
+  "catalogVersion": "2026.12.11.1",
+  "checkedAt": "2026-12-11",
+  "sourceUrl": "https://wiki.warframe.com/w/Warframes",
+  "note": "收录 24 个当前版本最主流战甲的配卡思路、枪架/刀架定位与绝配武器；有 Prime 版默认优先推荐 P 版。配卡与源力石属社区主流参考，请结合自身赋能与大嘴技能微调。",
+  "warframes": [
+    {
+      "id": "wf:saryn",
+      "english": "Saryn",
+      "nameZh": "剧毒之触",
+      "aliases": ["毒妈", "萨琳", "Saryn Prime"],
+      "recommendedVariant": "剧毒之触 Prime（Saryn Prime · P 版优先，护甲与能量上限更高）",
+      "roles": ["枪架", "刀架", "技能清图"],
+      "platformType": "全能元素武器架（枪/刀通吃）",
+      "statPriority": "枪/刀架流：高强度 + 高持续（范围可舍弃）；孢子清图流：高范围 + 中强度",
+      "buildDirection": "三元素附魔武器平台流（1 技能集团卡「毒液剂量」给武器附腐蚀 + 3 技能「剧毒鞭笞」独立毒素段数 + 大嘴战吼/滋养/黯然失色）",
+      "coreMods": [
+        "毒液剂量（Venom Dose，1 技能集团卡核心：高额腐蚀附伤）",
+        "盲怒（Blind Rage）+ 瞬时坚毅（Transient Fortitude）或 暗影聚精会神",
+        "持久力 Prime（Primed Continuity）+ 狭隘心智（Narrow Minded，纯武器架可压范围换超长持续）",
+        "川流不息 Prime（Primed Flow）+ 翻滚防护（Rolling Guard）或 催化护盾（护盾保险保命）",
+        "均衡点（Equilibrium）"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）或 熔融活力（Molt Augmented）+ 赋能·加速 / 复仇者",
+      "helminth": "4 技能位替换：犀牛「战吼（Roar）」（双算毒素/酸性弹药核爆）或 格伦德尔「滋养（Nourish）」（直接三元素：病毒+腐蚀+独立毒）",
+      "archonShards": "推荐：2 颗绿源力石（增加腐蚀上限至 14 层实现 100% 全剥甲！）+ 强度红石 / 施法速度黄石",
+      "recommendedWeapons": [
+        {"english": "Kuva Sobek", "nameZh": "赤毒·鳄神", "reason": "剧毒鞭笞能让「酸性弹药」45% 最大生命爆炸触发独立毒素并连锁清屏，公认全游戏最顶配合之一！"},
+        {"english": "Torid", "nameZh": "托里德", "reason": "自带毒素叠加剧毒鞭笞与毒液剂量，绿石直接秒剥全甲。"},
+        {"english": "Nami Solo", "nameZh": "海波单剑", "reason": "3 技能剧毒鞭笞对近战伤害加成翻倍！配合近战·影响电链清图极猛。"},
+        {"english": "Praedos", "nameZh": "双雄", "reason": "跑图增速兼高频近战吃满双倍剧毒鞭笞附伤。"},
+        {"english": "Dual Toxocyst", "nameZh": "毒囊双枪", "reason": "高频跳弹配合三元素附魔瞬间融化重甲。"},
+        {"english": "Tenet Arca Plasmor", "nameZh": "信条·弧电离子枪", "reason": "宽幅穿透冲击波瞬间扩散腐蚀与毒素。"}
+      ],
+      "bestModes": ["精英圣殿突袭（ESO）", "钢铁之路与无尽回廊", "仲裁", "深层与时光科研"],
+      "sourceUrl": "https://wiki.warframe.com/w/Saryn/Prime"
+    },
+    {
+      "id": "wf:mirage",
+      "english": "Mirage",
+      "nameZh": "幻影",
+      "aliases": ["小丑", "米拉奇", "Mirage Prime"],
+      "recommendedVariant": "幻影 Prime（Mirage Prime · P 版优先，护盾与极性更优）",
+      "roles": ["枪架", "技能清图"],
+      "platformType": "顶级爆发枪架",
+      "statPriority": "枪架流：极限强度 + 高持续（忽略范围）；爆弹清图流：高范围 + 高强度",
+      "buildDirection": "1 技能分身多重射击 + 3 技能「黯然失色」手切高额武器增伤 / 90% 减伤（带集团卡「镜厅恶念」分身越杀越猛）",
+      "coreMods": [
+        "镜厅恶念（Hall of Malevolence，1 技能集团卡：分身伤害最高 +50%）",
+        "盲怒（Blind Rage）+ 瞬时坚毅（Transient Fortitude）+ 暗影聚精会神",
+        "持久力 Prime（Primed Continuity）+ 狭隘心智（Narrow Minded）",
+        "川流不息 Prime（Primed Flow）+ 翻滚防护（Rolling Guard）或 适应（配3技能减伤）",
+        "【低级/ESO核弹流】炸裂戏法（Explosive Legerdemain）+ 过度延展"
+      ],
+      "arcanes": "熔融活力（Molt Augmented）+ 赋能·复仇者（Arcane Avenger）或 充沛 / 精确",
+      "helminth": "4 技能位替换：格伦德尔「滋养（Nourish）」（补蓝+病毒）或 希尔德林「掠夺（Pillage）」（剥甲+护盾保险）",
+      "archonShards": "红石（技能强度 / 持续时间）+ 1 颗黄石（施法速度）",
+      "recommendedWeapons": [
+        {"english": "Torid", "nameZh": "托里德", "reason": "分身同步发射多股链式光束，配合黯然失色直接全图蒸发。"},
+        {"english": "Tenet Arca Plasmor", "nameZh": "信条·弧电离子枪", "reason": "多道巨型等离子波齐发铺满走廊，视觉与伤害双重天花板。"},
+        {"english": "Kuva Bramma", "nameZh": "赤毒·布拉玛", "reason": "分身同步射出多箭集束炸弹，大范围核弹清场。"},
+        {"english": "Kuva Tonkor", "nameZh": "赤毒·征服榴炮", "reason": "高备弹榴弹配合分身与黯然失色，清图续航极佳。"},
+        {"english": "Ocucor", "nameZh": "视使之触", "reason": "自带锁敌触须吃满黯然失色巨额增伤，逛街清钢铁。"},
+        {"english": "Trumna", "nameZh": "灭杀者", "reason": "副射击核弹球吃满黯然失色倍率，清屏一绝。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "精英圣殿突袭（ESO）", "仲裁", "虚空与钢铁裂隙"],
+      "sourceUrl": "https://wiki.warframe.com/w/Mirage/Prime"
+    },
+    {
+      "id": "wf:kullervo",
+      "english": "Kullervo",
+      "nameZh": "库勒沃",
+      "aliases": ["酷乐沃", "刀男", "红暴男"],
+      "recommendedVariant": "库勒沃（Kullervo · 目前无 P 版，直接投入福马毕业）",
+      "roles": ["刀架", "生存不死", "技能清图"],
+      "platformType": "全游戏第一近战刀架",
+      "statPriority": "高强度（1技能暴率突破 +400%）+ 适中范围（3技能连伤覆盖）+ 适中持续",
+      "buildDirection": "2 技能瞬叠海量超宏防护不死 + 3 技能「集体诅咒」锁链连伤（打死 1 个怪=全屏连锁暴毙）+ 1 技能「怒火进阶」赋予逆天固定近战暴率！",
+      "coreMods": [
+        "盲怒（Blind Rage）+ 暗影聚精会神（Umbral Intensify）+ 瞬时坚毅",
+        "延伸（Stretch）+ 预言通灵（Augur Reach，拉宽 3 技能锁链范围）",
+        "持久力 Prime（Primed Continuity）+ 川流不息 Prime（Primed Flow）",
+        "均衡点（Equilibrium，解决耗蓝）+ 挥发/怒火集团卡（如 乌克之怒 续超宏）"
+      ],
+      "arcanes": "赋能·狂怒（Arcane Fury，+180% 近战伤害）+ 熔融活力（Molt Augmented）或 赋能·充沛",
+      "helminth": "4 技能位可保留叠连击，或替换格伦德尔「滋养（Nourish）」（一键解决回蓝+全近战附病毒！）",
+      "archonShards": "5 颗紫源力石（近战暴击伤害翻倍！库勒沃专属天花板配置）或 红石（近战暴伤/强度）+ 1 颗黄石（施法速度）",
+      "recommendedWeapons": [
+        {"english": "Harmony", "nameZh": "和谐", "reason": "3 技能锁链连伤 + 1 技能超级红暴 + 和谐重击瞬间结算异常，全屏秒杀一切！"},
+        {"english": "Magistar", "nameZh": "执法者", "reason": "吃满 1 技能几百点固定暴率，一锤震地打出亿级红暴。"},
+        {"english": "Hate", "nameZh": "憎恨", "reason": "镰刀重击强制切割配合 1 技能瞬移重击与 3 技能连伤，刀刀秒精英。"},
+        {"english": "Nami Solo", "nameZh": "海波单剑", "reason": "满顺劈+近战影响电链再叠库勒沃红暴，平砍割草之王。"},
+        {"english": "Reaper Prime", "nameZh": "收割者 Prime", "reason": "完美契合库勒沃被动自带的高额重击效率与重击准备速度。"},
+        {"english": "Nikana", "nameZh": "侍刃", "reason": "高速拔刀重击与轻击红暴同样丝滑。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "中断", "深层与时光科研", "执刑官猎杀"],
+      "sourceUrl": "https://wiki.warframe.com/w/Kullervo"
+    },
+    {
+      "id": "wf:gauss",
+      "english": "Gauss",
+      "nameZh": "高斯",
+      "aliases": ["高思", "疾跑", "Gauss Prime"],
+      "recommendedVariant": "高斯 Prime（Gauss Prime · P 版优先，护盾与跑速更优）",
+      "roles": ["枪架", "刀架", "跑图速刷", "技能清图"],
+      "platformType": "全能攻速/射速枪刀双架",
+      "statPriority": "超高持续（直接拉高 4 技能射速/装填/攻速上限！）+ 范围（热能抽离清图）；强度保持 100% 即可！",
+      "buildDirection": "4 技能「赤限」拉满电池后享受 2 技能 100% 物理/冰/火/爆炸完全免疫 + 逆天射速、装填、近战攻速；3 技能冰火热能抽离 100% 剥甲并大范围核爆清图！",
+      "coreMods": [
+        "持久力 Prime（Primed Continuity）+ 狭隘心智（Narrow Minded，武器架）或 延伸+过度延展（热能核弹流）",
+        "百折不挠（Constitution）+ 预言启示（Augur Message）",
+        "快速充能（Fast Deflection）+ 义警活力（Vigilante Vigor，配合被动让护盾永动机不破！）",
+        "川流不息 Prime（Primed Flow）+ 热能传导（Thermal Transfer，3 技能集团卡给全武器附冰/火/爆炸伤！）"
+      ],
+      "arcanes": "赋能·神盾（Arcane Aegis，护盾永动不死）+ 赋能·加速 / 充沛 / 复仇者",
+      "helminth": "本身 4 个技能联动极度完美，建议原装不改；纯武器流可把 3 技能换「滋养（Nourish）」或「战吼（Roar）」",
+      "archonShards": "红石（技能持续时间）+ 1～2 颗黄石（施法速度，加快 3 技能冰火连拍手感）",
+      "recommendedWeapons": [
+        {"english": "Acceltra", "nameZh": "迅发电浆炮", "reason": "高斯标志武器，手持自带提速换弹，配合 4 技能装填飞快。"},
+        {"english": "Trumna", "nameZh": "灭杀者", "reason": "高斯超快装填与射速完美根治灭杀者换弹慢的唯一痛点！"},
+        {"english": "Burston", "nameZh": "伯斯顿", "reason": "超高射速倾泻灵化火伤弹幕，融怪如切黄油。"},
+        {"english": "Nami Solo", "nameZh": "海波单剑", "reason": "4 技能白送海量近战攻速，武器槽可直接省下攻速卡换增伤！"},
+        {"english": "Praedos", "nameZh": "双雄", "reason": "跑酷提速+极速近战，速刷体验无敌。"},
+        {"english": "Kuva Nukor", "nameZh": "赤毒·努寇微波枪", "reason": "极速叠异常，配合热能传导爆炸清怪。"}
+      ],
+      "bestModes": ["虚空与钢铁裂隙", "钢铁之路与无尽回廊", "中断", "精英圣殿突袭（ESO）"],
+      "sourceUrl": "https://wiki.warframe.com/w/Gauss/Prime"
+    },
+    {
+      "id": "wf:wisp",
+      "english": "Wisp",
+      "nameZh": "幽灵",
+      "aliases": ["小花", "花甲", "威斯普", "Wisp Prime"],
+      "recommendedVariant": "幽灵 Prime（Wisp Prime · P 版优先，护甲与能量上限更高）",
+      "roles": ["枪架", "刀架", "辅助回蓝", "生存不死"],
+      "platformType": "全队极速射速/攻速枪刀辅助架",
+      "statPriority": "极限技能强度（直接拉高 1 技能血量回复与射速/攻速倍率！）+ 适中持续",
+      "buildDirection": "1 技能插「融合储能池（Fused Reservoir）」一键放三花（巨额血量+回复、极速射速与近战攻速、电击控场）；2 技能短暂无敌；3 技能「裂口涌流」让武器伤害爆出百万辐射火花！",
+      "coreMods": [
+        "盲怒（Blind Rage）+ 瞬时坚毅（Transient Fortitude）+ 暗影聚精会神 + 暗影生命力",
+        "融合储能池（Fused Reservoir，特殊功能槽必带：一次插齐三朵花！）",
+        "持久力 Prime（Primed Continuity）+ 川流不息 Prime（Primed Flow）",
+        "适应（Adaptation）或 翻滚防护（Rolling Guard）+ 延伸（Stretch）"
+      ],
+      "arcanes": "熔融活力（Molt Augmented，叠满再插花吃快照）+ 赋能·充沛（Arcane Energize）或 赋能·加速 / 狂怒",
+      "helminth": "4 技能位必换：犀牛「战吼（Roar）」（团队终极增伤）或 格伦德尔「滋养（Nourish）」（全队病毒+回蓝）或 希尔德林「掠夺（Pillage）」（全图剥甲）",
+      "archonShards": "全红石（技能强度，让花环攻速与战吼倍率登顶！）+ 1 颗黄石（施法速度）",
+      "recommendedWeapons": [
+        {"english": "Burston", "nameZh": "伯斯顿", "reason": "吃满加速花射速 + 裂口涌流火花，清图与单体极猛。"},
+        {"english": "Dual Toxocyst", "nameZh": "毒囊双枪", "reason": "跳弹高频触发裂口涌流辐射火花连锁秒怪。"},
+        {"english": "Boar", "nameZh": "野猪", "reason": "多链光束配加速花与裂口涌流，钢铁生存极安逸。"},
+        {"english": "Fulmin", "nameZh": "雷霆", "reason": "小花标志武器，手持切形态更快，配加速花手感拉满。"},
+        {"english": "Nami Solo", "nameZh": "海波单剑", "reason": "加速花白嫖极高攻速，平砍近战影响停不下来。"},
+        {"english": "Kronen", "nameZh": "皇家拐刃", "reason": "高攻速高频多段打击触发裂口涌流。"}
+      ],
+      "bestModes": ["仲裁", "深层与时光科研", "钢铁之路与无尽回廊", "执刑官猎杀"],
+      "sourceUrl": "https://wiki.warframe.com/w/Wisp/Prime"
+    },
+    {
+      "id": "wf:volt",
+      "english": "Volt",
+      "nameZh": "伏特",
+      "aliases": ["电男", "伏特 Prime", "Volt Prime"],
+      "recommendedVariant": "伏特 Prime（Volt Prime · P 版优先，能量池翻倍达 300！）",
+      "roles": ["枪架", "刀架", "跑图速刷", "技能清图"],
+      "platformType": "电盾暴伤枪架 / 极速影响刀架 / 三傻专武",
+      "statPriority": "枪刀/三傻流：高强度 + 高持续；ESO 核弹流：极限范围 + 适中强度",
+      "buildDirection": "3 技能电盾隔盾射击自带 +200% 暴伤与电伤；2 技能极速近战攻速与跑速；1 技能集团卡「电击奇兵」直接给全武器附高额电击（完美引爆「近战·影响」）；4 技能集团卡「电容」全图过载护盾！",
+      "coreMods": [
+        "电击奇兵（Shock Trooper，1 技能集团卡：武器附电核心！）",
+        "电容（Capacitance，4 技能集团卡：清怪同时回满过载护盾保命）",
+        "盲怒 / 瞬时坚毅 / 暗影聚精会神（武器架与三傻）或 过度延展 + 延伸（核弹流）",
+        "持久力 Prime（Primed Continuity）+ 川流不息 Prime（Primed Flow）",
+        "翻滚防护（Rolling Guard）或 适应（Adaptation）"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）+ 熔融活力（Molt Augmented）或 赋能·狂怒（刀架）/ 赋能·零点（三傻防磁力）",
+      "helminth": "武器/三傻流把 4 技能换「黯然失色（Eclipse）」或「战吼（Roar）」或「滋养（Nourish）」；ESO 核弹流保留 4 技能可换 1 技能为「战吼」",
+      "archonShards": "黄石（施法速度，大幅改善 4 技能前摇）+ 紫石（电击技能/主武器电伤）或 红石（强度/持续）",
+      "recommendedWeapons": [
+        {"english": "Rubico", "nameZh": "绝路", "reason": "夜灵三傻经典绝配：隔电盾吃 +200% 暴伤与附电，一枪秒关节！"},
+        {"english": "Xoris", "nameZh": "驱魔之刃", "reason": "电击奇兵 + 近战影响电链，全图瞬间蒸发。"},
+        {"english": "Nami Solo", "nameZh": "海波单剑", "reason": "2 技能极速攻速 + 1 技能附电触发近战影响，刀架体验极爽！"},
+        {"english": "Okina", "nameZh": "翁", "reason": "高攻速追踪飞刃配电击奇兵全屏扩散。"},
+        {"english": "Orthos", "nameZh": "欧特鲁斯", "reason": "新手最亲民电男近战旋风搭档。"},
+        {"english": "Furis", "nameZh": "盗贼", "reason": "隔电盾喷火暴伤翻倍，轻松秒杀高难单体。"}
+      ],
+      "bestModes": ["夜灵三傻与利润收割者", "精英圣殿突袭（ESO）", "虚空与钢铁裂隙", "钢铁之路与无尽回廊"],
+      "sourceUrl": "https://wiki.warframe.com/w/Volt/Prime"
+    },
+    {
+      "id": "wf:rhino",
+      "english": "Rhino",
+      "nameZh": "犀牛",
+      "aliases": ["牛", "牛甲", "铁牛", "Rhino Prime"],
+      "recommendedVariant": "犀牛 Prime（Rhino Prime · P 版优先，更高护甲与移速）",
+      "roles": ["枪架", "刀架", "生存不死"],
+      "platformType": "全能原版战吼枪刀双架（免伤免控）",
+      "statPriority": "极限强度（拉高 3 技能原版战吼倍率 + 2 技能铁皮护甲）+ 高持续",
+      "buildDirection": "2 技能「钢化皮肤」免疫一切击倒/异常并吸收伤害生成数十万超宏防护；3 技能原版「战吼」拥有全游戏最高通用全局乘区（对切割/火/毒/电异常有双算平方增伤！），零操作门槛。",
+      "coreMods": [
+        "盲怒（Blind Rage）+ 瞬时坚毅（Transient Fortitude）+ 暗影聚精会神 + 暗影纤维",
+        "持久力 Prime（Primed Continuity）+ 狭隘心智（Narrow Minded）",
+        "钢化弹片（Reinforcing Stomp 或 Iron Shrapnel，随时刷新铁皮）+ 强化冲锋（Ironclad Charge，冲撞叠百万铁皮）",
+        "川流不息 Prime（Primed Flow）+ 均衡点（Equilibrium）"
+      ],
+      "arcanes": "熔融活力（Molt Augmented）+ 赋能·充沛（Arcane Energize）或 赋能·坦克/复仇者",
+      "helminth": "4 技能或 1 技能位换：格伦德尔「滋养（Nourish）」（补蓝+病毒，再叠战吼全武器起飞！）或 卡利班/希尔德林剥甲",
+      "archonShards": "红石（技能强度 / 持续时间）+ 1 颗黄石（施法速度）",
+      "recommendedWeapons": [
+        {"english": "Kuva Sobek", "nameZh": "赤毒·鳄神", "reason": "原版高倍率战吼直接放大酸性弹药连锁爆炸伤害！"},
+        {"english": "Glaive", "nameZh": "战刃", "reason": "战吼对强制切割流血双算平方增伤，且铁皮彻底免疫自炸击倒！"},
+        {"english": "Harmony", "nameZh": "和谐", "reason": "异常双算倍率让和谐重击结算伤害再翻几倍。"},
+        {"english": "Phantasma", "nameZh": "幻离子", "reason": "高倍率战吼双算放大海量火焰持续烧伤。"},
+        {"english": "Kuva Hek", "nameZh": "赤毒·海克", "reason": "开战吼+铁皮站撸贴脸四管齐发秒杀执刑官！"},
+        {"english": "Phenmor", "nameZh": "凤殁", "reason": "战吼作为独立派系乘区完美加成非暴击 2000% 伤害。"}
+      ],
+      "bestModes": ["执刑官猎杀", "钢铁之路与无尽回廊", "突击", "赤毒玄骸与姐妹终幕"],
+      "sourceUrl": "https://wiki.warframe.com/w/Rhino/Prime"
+    },
+    {
+      "id": "wf:revenant",
+      "english": "Revenant",
+      "nameZh": "亡魂",
+      "aliases": ["龙王", "不死甲", "莱文南特", "Revenant Prime"],
+      "recommendedVariant": "亡魂 Prime（Revenant Prime · P 版优先，护盾与能量更高且易获取）",
+      "roles": ["生存不死", "枪架"],
+      "platformType": "绝对无敌安逸枪架",
+      "statPriority": "极限强度（堆高 2 技能催眠皮肤层数至 20+ 层）+ 适中持续；完全不用堆血量与护甲！",
+      "buildDirection": "2 技能「催眠皮肤」只要还有层数就 100% 免疫任何伤害与异常并震晕攻击者，插集团卡「催眠护盾」还能顺带给全队白送 5 层无敌！全游戏最高容错的站桩武器平台。",
+      "coreMods": [
+        "催眠护盾（Mesmer Shield，2 技能集团卡：额外 +50% 强度给 2 技能且给全队送 5 层无敌！）",
+        "盲怒（Blind Rage）+ 瞬时坚毅（Transient Fortitude）+ 暗影聚精会神 + 预言秘密",
+        "持久力 Prime（Primed Continuity）+ 川流不息 Prime（Primed Flow）",
+        "翻滚防护（Rolling Guard，补 2 技能空窗期无敌）+ 均衡点（Equilibrium）"
+      ],
+      "arcanes": "熔融活力（Molt Augmented）+ 赋能·充沛 / 精确 / 加速（按手头主武器选）",
+      "helminth": "4 技能位必换：犀牛「战吼（Roar）」或 格伦德尔「滋养（Nourish）」或 扎库「虚空低语（Xata's Whisper）」把纯坦甲变成顶级输出枪架！",
+      "archonShards": "红石（技能强度）+ 1～2 颗黄石（施法速度，防补 2 技能瞬间暴毙）",
+      "recommendedWeapons": [
+        {"english": "Torid", "nameZh": "托里德", "reason": "绝对无敌站桩扫射，单刷一切钢铁与科研最无脑组合。"},
+        {"english": "Burston", "nameZh": "伯斯顿", "reason": "吃满移植战吼/滋养持续输出，零生存压力。"},
+        {"english": "Phenmor", "nameZh": "凤殁", "reason": "执刑官猎杀与玄骸终战站撸神器。"},
+        {"english": "Felarx", "nameZh": "逐枭", "reason": "开无敌贴脸执刑官直接轰杀。"},
+        {"english": "Laetum", "nameZh": "奏凯", "reason": "14 段即可成型的不死副手攻坚组合。"},
+        {"english": "Kuva Hek", "nameZh": "赤毒·海克", "reason": "无视 Boss 伤害近距离稳稳瞄弱点四管齐发。"}
+      ],
+      "bestModes": ["执刑官猎杀", "深层与时光科研", "钢铁之路与无尽回廊", "赤毒玄骸与姐妹终幕", "突击"],
+      "sourceUrl": "https://wiki.warframe.com/w/Revenant/Prime"
+    },
+    {
+      "id": "wf:harrow",
+      "english": "Harrow",
+      "nameZh": "主教",
+      "aliases": ["圣枪", "哈罗", "Harrow Prime"],
+      "recommendedVariant": "主教 Prime（Harrow Prime · P 版优先，护盾与能量更高）",
+      "roles": ["枪架", "辅助回蓝"],
+      "platformType": "爆头红暴枪架 / 无限回蓝",
+      "statPriority": "高持续 + 适中强度 + 适中范围（保证 1 技能控怪回盾手感）",
+      "buildDirection": "1 技能铁链定身方便爆头并回满过载护盾 → 2 技能献盾换极高射速、装填速度与吸血 → 3 技能爆头击杀全队无限回蓝 → 4 技能无敌吸伤转为 +50%（爆头 +200%！）固定暴击率，把任何枪拉成满屏红暴！",
+      "coreMods": [
+        "永恒誓约（Lasting Covenant，4 技能集团卡：爆头击杀无限延长 +200% 暴率状态！）",
+        "持久力 Prime（Primed Continuity）+ 百折不挠（Constitution）",
+        "暗影聚精会神（Umbral Intensify）+ 盲怒或瞬时坚毅",
+        "延伸（Stretch）+ 川流不息 Prime（Primed Flow）",
+        "翻滚防护（Rolling Guard）+ 简化或天赋（Natural Talent）"
+      ],
+      "arcanes": "熔融活力（Molt Augmented）+ 赋能·精确 / 加速 / 护盾（Aegis）",
+      "helminth": "原装 4 技能闭环极佳；单刷嫌 3 技能充能慢可换「热能抽离（Thermal Sunder）」或「掠夺（Pillage）」剥甲",
+      "archonShards": "2 颗黄石（施法速度，极度改善 2/3/4 技能僵直！）+ 红石（技能持续 / 强度）",
+      "recommendedWeapons": [
+        {"english": "Dual Toxocyst", "nameZh": "毒囊双枪", "reason": "1 技能定身轻松爆头激活狂热，配合 4 技能 +200% 爆头暴率直接红暴跳弹清屏！"},
+        {"english": "Kuva Nukor", "nameZh": "赤毒·努寇微波枪", "reason": "5.0x 逆天基础暴伤吃满 4 技能固定暴击率，伤害直接质变！"},
+        {"english": "Burston", "nameZh": "伯斯顿", "reason": "1 技能定身极速爆头充能灵化，吃满 2 技能装填与射速。"},
+        {"english": "Sicarus", "nameZh": "暗杀者", "reason": "精准点射爆头轻松续满「永恒誓约」红暴。"},
+        {"english": "Lex", "nameZh": "雷克斯", "reason": "2 技能根治换弹慢，4 技能冲击波刀刀红暴。"},
+        {"english": "Nataruk", "nameZh": "太始弓", "reason": "宽判定箭矢轻松爆头无限续红暴。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "夜灵三傻与利润收割者", "中断", "深层与时光科研"],
+      "sourceUrl": "https://wiki.warframe.com/w/Harrow/Prime"
+    },
+    {
+      "id": "wf:zephyr",
+      "english": "Zephyr",
+      "nameZh": "微风",
+      "aliases": ["鸟姐", "风甲", "泽菲尔", "Zephyr Prime"],
+      "recommendedVariant": "微风 Prime（Zephyr Prime · P 版优先，更高护盾与能量）",
+      "roles": ["枪架", "挂机控场"],
+      "platformType": "龙卷风聚怪核爆枪架",
+      "statPriority": "高范围（拉大 4 技能龙卷风吸怪与 3 技能防弹风盾）+ 高持续；强度无需拉高（甚至可带过度延展）！",
+      "buildDirection": "被动滞空直接 +150% 暴击几率！3 技能风盾 100% 偏转几乎所有远程枪弹；4 技能长按放定点龙卷风把怪吸成一团，往龙卷风里开一枪会把 200% 暴伤同步传导给风内所有怪物！",
+      "coreMods": [
+        "延伸（Stretch）+ 过度延展（Overextended，龙卷风不吃强度！）",
+        "持久力 Prime（Primed Continuity）+ 百折不挠（Constitution）",
+        "川流不息 Prime（Primed Flow）+ 均衡点（Equilibrium）",
+        "目标锁定（Target Fixation，可选踩踏流）或 喷射气流（Jet Stream，提弹道速度与移速）",
+        "空气动力学（Aerodynamic）或 翻滚防护（防近战/毒雾）"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）+ 赋能·精确 / 复仇者 / 速度",
+      "helminth": "1 技能或 2 技能位可换：加拉「光谱虹吸（Spectrorage + 集团卡无限产蓝球）」或 格伦德尔「滋养」或 伏特「电击」",
+      "archonShards": "黄石（施法速度 / 跑酷）+ 蓝石（能量上限）或 红石（持续时间）",
+      "recommendedWeapons": [
+        {"english": "Latron", "nameZh": "拉特昂", "reason": "弹跳爆炸球打进龙卷风触发海量二次伤害与破甲，核爆清场！"},
+        {"english": "Nataruk", "nameZh": "太始弓", "reason": "一箭射穿龙卷风，配合滞空 +150% 暴率轻松红暴秒一团。"},
+        {"english": "Fulmin", "nameZh": "雷霆", "reason": "宽幅脉冲穿透龙卷风所有目标，触发高额连环暴击。"},
+        {"english": "Glaive", "nameZh": "战刃", "reason": "往龙卷风中心重击引爆，所有被卷敌人同步吃满流血与爆炸！"},
+        {"english": "Tenet Arca Plasmor", "nameZh": "信条·弧电离子枪", "reason": "大范围等离子波瞬间打满龙卷风内全部怪。"},
+        {"english": "Trumna", "nameZh": "灭杀者", "reason": "龙卷风击杀快速攒满副射击，核弹球直接清场。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "仲裁", "中断", "深层与时光科研"],
+      "sourceUrl": "https://wiki.warframe.com/w/Zephyr/Prime"
+    },
+    {
+      "id": "wf:mag",
+      "english": "Mag",
+      "nameZh": "磁力",
+      "aliases": ["磁妹", "麦格", "Mag Prime"],
+      "recommendedVariant": "磁力 Prime（Mag Prime · P 版优先，护盾与能量更优）",
+      "roles": ["枪架", "挂机控场"],
+      "platformType": "磁吸泡穿透枪架 / 全图剥甲",
+      "statPriority": "高范围（放大 2 技能磁吸泡与 4 技能全图剥甲）+ 134% 强度（4 技能集团卡一键 100% 剥甲！）",
+      "buildDirection": "2 技能「磁化」罩住敌人形成强力聚怪吸弹泡，带穿透的弹丸会在泡内无限绕圈反复贯穿所有怪！4 技能带集团卡「碾压破碎」直接全图 100% 永久剥甲并回满过载护盾。",
+      "coreMods": [
+        "碾压破碎（Fracturing Crush，4 技能集团卡必带：134% 强度即可一键 100% 剥甲+定身！）",
+        "磁化放电（Magnetized Discharge，2 技能集团卡：可手动引爆泡并 +45% 泡范围）",
+        "延伸（Stretch）+ 过度延展（Overextended）+ 暗影聚精会神 + 瞬时坚毅（把强度补回 ≥134%）",
+        "川流不息 Prime（Primed Flow）+ 均衡点（Equilibrium）+ 持久力 Prime"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）+ 赋能·神盾（Arcane Aegis，永动护盾）或 熔融活力",
+      "helminth": "1 技能或 3 技能位可换：幽灵「裂口涌流（Breach Surge）」（进磁吸泡无限递归百万火花，经典核爆组合！）或「滋养」",
+      "archonShards": "2 颗黄石（施法速度，极度关键！加快 4 技能剥甲回盾速度）+ 红石（强度/持续）",
+      "recommendedWeapons": [
+        {"english": "Tenet Arca Plasmor", "nameZh": "信条·弧电离子枪", "reason": "等离子波被磁吸泡困住反复来回穿透弹跳，磁力最著名招牌神枪！"},
+        {"english": "Nataruk", "nameZh": "太始弓", "reason": "无限穿透能量箭在磁吸泡内疯狂绕圈绞杀一切。"},
+        {"english": "Latron", "nameZh": "拉特昂", "reason": "灵化弹跳球在磁吸泡中高频连续弹射引爆。"},
+        {"english": "Lex", "nameZh": "雷克斯", "reason": "灵化宽幅穿透冲击波瞬间绞杀泡内全部重甲。"},
+        {"english": "Cedo", "nameZh": "塞多", "reason": "副射击战刃在泡内持续弹跳挂满异常，主射击收割。"},
+        {"english": "Laetum", "nameZh": "奏凯", "reason": "非暴击 2000% 弹幕配合磁吸泡瞬间秒杀中断爆破手。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "中断", "深层与时光科研", "突击"],
+      "sourceUrl": "https://wiki.warframe.com/w/Mag/Prime"
+    },
+    {
+      "id": "wf:voruna",
+      "english": "Voruna",
+      "nameZh": "沃鲁娜",
+      "aliases": ["狼妹", "狼甲"],
+      "recommendedVariant": "沃鲁娜（Voruna · 目前无 P 版，月球合相生存掉落，直接培养）",
+      "roles": ["刀架", "技能清图", "生存不死"],
+      "platformType": "隐身多异常刀架",
+      "statPriority": "高范围（放大 2 技能 5 种随机异常全屏扩散！）+ 高强度 + 适中持续",
+      "buildDirection": "1 技能永久隐身 + 破隐赋予近战 100% 固定暴率、暴伤与强制切割；2 技能扑击瞬间挂 5 种随机异常（击杀后扩散 25 米+）；3 技能近战击杀必掉血球配合均衡点永动无限蓝！",
+      "coreMods": [
+        "延伸（Stretch）+ 过度延展（Overextended，让异常扩散满屏）",
+        "暗影聚精会神 + 瞬时坚毅（补回强度）",
+        "均衡点（Equilibrium，配合 3 技能实现无限能量永动机！）",
+        "持久力 Prime（Primed Continuity）+ 川流不息 Prime",
+        "乌尔弗伦之耐（Ulfrun's Endurance，若玩 4 技能扑杀流必带）或 翻滚防护"
+      ],
+      "arcanes": "赋能·狂怒（Arcane Fury）+ 熔融活力（Molt Augmented）或 赋能·近战/充沛",
+      "helminth": "纯刀架流把 4 技能换：库勒沃「怒火进阶（Wrathful Advance）」（叠加 1 技能打造极致红暴刀架！）或「战吼（Roar）」",
+      "archonShards": "紫石（近战暴伤）+ 黄石（施法速度）+ 红石（持续/强度）",
+      "recommendedWeapons": [
+        {"english": "Harmony", "nameZh": "和谐", "reason": "2 技能瞬间挂满 10 层 5 种异常，和谐重击一刀结算毁天灭地！"},
+        {"english": "Nami Solo", "nameZh": "海波单剑", "reason": "配合 2 技能异况超量拉满与近战影响，全图清怪无压力。"},
+        {"english": "Praedos", "nameZh": "双雄", "reason": "高机动配隐身与异况超量，手感丝滑。"},
+        {"english": "Nikana", "nameZh": "侍刃", "reason": "吃满 1 技能固定暴率与切割加成。"},
+        {"english": "Kronen", "nameZh": "皇家拐刃", "reason": "高频多段斩击配合满层异况超量融化重甲。"},
+        {"english": "Hate", "nameZh": "憎恨", "reason": "2 技能叠火/切异常配合重击或灵化刀波极猛。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "中断", "深层与时光科研", "虚空与钢铁裂隙"],
+      "sourceUrl": "https://wiki.warframe.com/w/Voruna"
+    },
+    {
+      "id": "wf:dante",
+      "english": "Dante",
+      "nameZh": "但丁",
+      "aliases": ["大作家", "诗人", "魔典男"],
+      "recommendedVariant": "但丁（Dante · 目前无 P 版，圣所中断获取，现版本综合最强保底神甲之一）",
+      "roles": ["生存不死", "技能清图", "辅助回蓝"],
+      "platformType": "全队数万超宏护盾 + 切割核弹",
+      "statPriority": "高强度（拉高超宏防护上限与 334 核弹）+ 高范围（覆盖全场）+ 适中持续与效率",
+      "buildDirection": "2-2-4（光光终章）瞬间给全队叠出 3～5 万层超宏防护且免疫全部异常，击杀还自动续盾！3-3-4（暗暗终章）直接引爆范围内敌人身上所有切割/持续异常清屏！",
+      "coreMods": [
+        "盲怒（Blind Rage）或 暗影聚精会神 + 瞬时坚毅",
+        "延伸（Stretch）+ 预言通灵（Augur Reach）",
+        "川流不息 Prime（Primed Flow）+ 均衡点（Equilibrium）",
+        "持久力 Prime（Primed Continuity）+ 天赋（Natural Talent，或用黄源力石提施法速度）",
+        "精密聚精会神（Precision Intensify，专抬 4 技能终章超宏上限与核爆伤害！）"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）+ 熔融活力（Molt Augmented）",
+      "helminth": "原装 1 技能魔典（Noctua）还能插全套典籍辅助卡回蓝/加强度；若想进一步强化 334 核弹可把 1 技能换「战吼（Roar）」",
+      "archonShards": "2～3 颗黄石（施法速度，大幅提升 224/334 搓招流畅度！）+ 红石（技能强度）",
+      "recommendedWeapons": [
+        {"english": "Torid", "nameZh": "托里德", "reason": "但丁 2-3-4 猫头鹰让武器额外高额增伤与触发，配托里德安逸清场。"},
+        {"english": "Epitaph", "nameZh": "葬铭", "reason": "上异常配合 334 终章引爆，清怪速度翻倍。"},
+        {"english": "Kuva Nukor", "nameZh": "赤毒·努寇微波枪", "reason": "快速铺异常给 334 终章瞬间结算。"},
+        {"english": "Xoris", "nameZh": "驱魔之刃", "reason": "配合猫头鹰持续异常加成打全屏电链。"},
+        {"english": "Grimoire", "nameZh": "魔典", "reason": "主题绝配，补足回蓝与技能强度光环。"}
+      ],
+      "bestModes": ["深层与时光科研", "钢铁之路与无尽回廊", "仲裁", "执刑官猎杀", "突击"],
+      "sourceUrl": "https://wiki.warframe.com/w/Dante"
+    },
+    {
+      "id": "wf:mesa",
+      "english": "Mesa",
+      "nameZh": "女枪",
+      "aliases": ["梅萨", "枪妹", "Mesa Prime"],
+      "recommendedVariant": "女枪 Prime（Mesa Prime · P 版优先，护盾/血量更高且自带极化槽）",
+      "roles": ["技能清图", "生存不死"],
+      "platformType": "自瞄显赫双枪清图核心",
+      "statPriority": "高持续 + 高效率（降低 4 技能蓝耗）+ 130%+ 强度（拉满 3 技能 95% 远程减伤）",
+      "buildDirection": "常驻 2 技能卡枪控场 + 3 技能 95% 子弹减伤，跳起开 4 技能「和平使者」自动锁头清光视野内所有敌人！副手配「次要·爆发」+ 近战叠满 12x 连击可白嫖 +240% 双暴！",
+      "coreMods": [
+        "持久力 Prime（Primed Continuity）+ 狭隘心智（Narrow Minded）",
+        "川流不息 Prime（Primed Flow）+ 飞驰专业（Fleeting Expertise）或 简化（Streamline）",
+        "精密聚精会神（Precision Intensify，专加 4 技能和平使者伤害！）或 暗影聚精会神",
+        "女枪圆舞曲（Mesa's Waltz，特殊功能槽：开 4 技能可以移动与翻滚！）",
+        "适应（Adaptation）或 翻滚防护（Rolling Guard）"
+      ],
+      "arcanes": "赋能·速度（Arcane Velocity，灵魂必带：+120% 手枪射速让 4 技能变成加特林！）+ 赋能·充沛 / 复仇者",
+      "helminth": "1 技能位必换：格伦德尔「滋养（Nourish）」（直接给 4 技能附病毒+无限蓝！）或 希尔德林「掠夺（Pillage）」（全图剥甲+过载护盾）或「战吼」",
+      "archonShards": "5 颗橙源力石（火异常击杀永久叠加副武器暴击几率，和平使者配火伤直接红暴！）或 红石（副武器暴率）",
+      "recommendedWeapons": [
+        {"english": "Ceramic Dagger", "nameZh": "陶瓷匕首", "reason": "主武器击杀永久叠高初始连击，配合副手「次要·爆发」给女枪 4 技能直接白嫖 240% 双暴！"},
+        {"english": "Praedos", "nameZh": "双雄", "reason": "跑酷提速挂件，让女枪跑图与跳射更轻盈。"},
+        {"english": "Epitaph", "nameZh": "葬铭", "reason": "遇到免疫技能的目标（如罩子/Boss）快速上毒或切蓄力处理。"},
+        {"english": "Grimoire", "nameZh": "魔典", "reason": "开局攒能量与 +60% 强度光环。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "虚空与钢铁裂隙", "突击", "赤毒玄骸与姐妹终幕"],
+      "sourceUrl": "https://wiki.warframe.com/w/Mesa/Prime"
+    },
+    {
+      "id": "wf:khora",
+      "english": "Khora",
+      "nameZh": "科拉",
+      "aliases": ["猫甲", "鞭妹", "Khora Prime"],
+      "recommendedVariant": "科拉 Prime（Khora Prime · P 版优先，双同伴与更高面板）",
+      "roles": ["刷材摸尸", "挂机控场", "刀架"],
+      "platformType": "贪婪穹顶刷材王 / 长鞭核爆",
+      "statPriority": "刷材控场流：高范围 + 高持续；1 技能长鞭输出流：高范围 + 高效率 + 带双集团卡",
+      "buildDirection": "4 技能插集团卡「贪婪穹顶（Pilfering Strangledome）」提供 +65% 额外掉落！1 技能长鞭配合集团卡「蓄力长鞭」与连击倍率，一鞭下去打穿整个穹顶所有怪，是钢铁生存刷材料/刷钢铁精华第一主力。",
+      "coreMods": [
+        "贪婪穹顶（Pilfering Strangledome，4 技能集团卡：刷材料灵魂必带！）",
+        "蓄力长鞭（Accumulating Whipclaw，1 技能集团卡：最高 +350% 独立鞭伤）",
+        "延伸（Stretch）+ 过度延展（Overextended）",
+        "川流不息 Prime（Primed Flow）+ 持久力 Prime + 均衡点 / 简化",
+        "翻滚防护（Rolling Guard）或 催化护盾（高压图保命）"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）+ 赋能·暴露/狂怒/复仇者",
+      "helminth": "3 技能（薇娜丽指令，保留猫本身！）替换：格伦德尔「滋养（Nourish）」（补蓝+长鞭病毒）或 幽灵「裂口涌流」或 塞瓦格斯「凄惨幽影」",
+      "archonShards": "紫石（近战暴伤，大幅放大长鞭暴伤！）+ 蓝/黄石（能量/施法速度）",
+      "recommendedWeapons": [
+        {"english": "Magistar", "nameZh": "执法者", "reason": "高暴伤重击补刀卓越者与侍僧，与猫甲控场互补。"},
+        {"english": "Ceramic Dagger", "nameZh": "陶瓷匕首", "reason": "初始连击工具，开局极速拉满连击节奏。"},
+        {"english": "Epitaph", "nameZh": "葬铭", "reason": "隔着穹顶上病毒与破超宏防护。"},
+        {"english": "Torid", "nameZh": "托里德", "reason": "处理免疫穹顶控制的卓越者与侍僧极稳。"}
+      ],
+      "bestModes": ["刷材料与常规生存挖掘", "钢铁之路与无尽回廊", "仲裁", "中断"],
+      "sourceUrl": "https://wiki.warframe.com/w/Khora/Prime"
+    },
+    {
+      "id": "wf:nekros",
+      "english": "Nekros",
+      "nameZh": "冥河夜神",
+      "aliases": ["亡灵", "摸尸", "死灵", "Nekros Prime"],
+      "recommendedVariant": "冥河夜神 Prime（Nekros Prime · P 版优先，能量上限与护盾更高）",
+      "roles": ["刷材摸尸", "生存不死"],
+      "platformType": "常驻光环摸尸刷材核心",
+      "statPriority": "高范围（放大 3 技能亵渎覆盖全图尸体）+ 高生存；若用 2 技能全剥甲则补到 167% 强度",
+      "buildDirection": "开局按一下 3 技能（带集团卡「亵渎掠夺」耗血不耗蓝！）全程自动给周围尸体 +54% 额外掉落！搭配 4 技能集团卡「暗影护盾」实现 90% 伤害转移轻松站撸钢铁生存。",
+      "coreMods": [
+        "亵渎掠夺（Despoil，3 技能集团卡必带：改用血量维持亵渎，绝不断档！）",
+        "暗影护盾（Shield of Shadows，4 技能集团卡：配合 214% 强度达 90% 减伤+免控）",
+        "延伸（Stretch）+ 过度延展（纯刷材流）或 盲怒 + 暗影聚精会神（钢铁坦克流）",
+        "均衡点（Equilibrium，亵渎海量掉血球=无限回蓝！）+ 生命转换（Health Conversion，叠 1350 护甲）",
+        "适应（Adaptation）+ 持久力 Prime"
+      ],
+      "arcanes": "赋能·优雅 / 祝福（Arcane Blessing，吃血球白嫖 +1200 血上限！）+ 熔融活力 / 赋能·狂怒",
+      "helminth": "1 技能位必换：塞瓦格斯「凄惨幽影（Gloom）」（吸血+范围减速，钢铁挂机超稳）或 格伦德尔「滋养」或 希尔德林「掠夺」",
+      "archonShards": "黄石（施法速度，加快召唤 4 技能暗影）+ 蓝石（护甲）或 红石（强度）",
+      "recommendedWeapons": [
+        {"english": "Nami Solo", "nameZh": "海波单剑", "reason": "高切割占比能把敌人尸体一刀两断，让 3 技能亵渎对同一只怪摸两次材料！"},
+        {"english": "Orthos", "nameZh": "欧特鲁斯", "reason": "高切割大范围旋风分尸，新手刷材摸尸最亲民搭档。"},
+        {"english": "Nikana", "nameZh": "侍刃", "reason": "高切割轻松分尸提高摸尸收益。"},
+        {"english": "Torid", "nameZh": "托里德", "reason": "单刷钢铁生存一边挂亵渎一边轻松清怪。"},
+        {"english": "Ocucor", "nameZh": "视使之触", "reason": "无脑扫怪，站着不动就能刷满一地材料。"}
+      ],
+      "bestModes": ["刷材料与常规生存挖掘", "仲裁", "钢铁之路与无尽回廊"],
+      "sourceUrl": "https://wiki.warframe.com/w/Nekros/Prime"
+    },
+    {
+      "id": "wf:nova",
+      "english": "Nova",
+      "nameZh": "诺娃",
+      "aliases": ["加速娃", "减速娃", "Nova Prime"],
+      "recommendedVariant": "诺娃 Prime（Nova Prime · P 版优先，能量上限更高）",
+      "roles": ["挂机控场", "跑图速刷", "辅助回蓝"],
+      "platformType": "全图加速/减速 + 2 倍易伤核心",
+      "statPriority": "超高持续（直接决定 4 技能扩散半径与 1 技能 90% 减伤粒子数！）+ 150% 强度（拉满 75% 加速/减速上限！）",
+      "buildDirection": "重做后彻底告别两套配卡！4 技能「分子填充」轻按=全场敌人加速跑过来送死（刷防御/生存/仲裁效率翻倍！），长按=全场 75% 极速减速控场（中断/拦截/移动防御无脑过），且全部敌人自带 2 倍易伤 + 死亡爆炸！",
+      "coreMods": [
+        "持久力 Prime（Primed Continuity）+ 狭隘心智（Narrow Minded，最大化 4 技能波及距离！）",
+        "百折不挠（Constitution）+ 预言启示（Augur Message）",
+        "暗影聚精会神 + 力量窜升（把强度刚好堆到 ≥150% 吃满 75% 加/减速上限）",
+        "分子裂变（Molecular Fission，4 技能集团卡：击杀自动补满 1 技能 90% 减伤粒子！）",
+        "适应（Adaptation）+ 川流不息 Prime + 均衡点（配合被动产血/蓝球）"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）+ 熔融效率（Molt Efficiency，护盾在时 +36% 持续！）",
+      "helminth": "3 技能传送门（或 2 技能）可换：格伦德尔「滋养（Nourish）」（被摸反击全图挂病毒+回蓝）或 扎库「虚空低语」或 普罗蒂娅「补给站」",
+      "archonShards": "红石（技能持续时间）+ 1 颗黄石（施法速度）",
+      "recommendedWeapons": [
+        {"english": "Torid", "nameZh": "托里德", "reason": "加速波把怪拉过来，一束光束引爆 4 技能连锁爆炸瞬间清屏！"},
+        {"english": "Tenet Glaxion", "nameZh": "信条·冷冻光束步枪", "reason": "链式光束引爆分子爆炸，清防御波次极快。"},
+        {"english": "Kuva Tonkor", "nameZh": "赤毒·征服榴炮", "reason": "一发榴弹打爆一群加速冲来的 2 倍易伤怪。"},
+        {"english": "Xoris", "nameZh": "驱魔之刃", "reason": "近战影响叠加 2 倍易伤与分子爆炸，刷防御神速。"},
+        {"english": "Epitaph", "nameZh": "葬铭", "reason": "配合减速控场处理中断爆破手极稳。"}
+      ],
+      "bestModes": ["刷材料与常规生存挖掘", "仲裁", "中断", "钢铁之路与无尽回廊", "深层与时光科研"],
+      "sourceUrl": "https://wiki.warframe.com/w/Nova/Prime"
+    },
+    {
+      "id": "wf:frost",
+      "english": "Frost",
+      "nameZh": "冰男",
+      "aliases": ["霜甲", "弗罗斯特", "Frost Prime"],
+      "recommendedVariant": "冰男 Prime（Frost Prime · P 版优先，护盾更高）",
+      "roles": ["枪架", "挂机控场", "生存不死"],
+      "platformType": "全图剥甲超宏 + 200% 冰冻双暴枪架",
+      "statPriority": "167% 强度（4 技能一键 100% 全剥甲！）+ 高范围（大范围冻怪叠海量超宏防护）",
+      "buildDirection": "插双神级集团卡：「冰冷雪崩」让 4 技能全图 100% 剥甲同时给全队叠数万层超宏防护，「刺骨严寒」让武器打被冰冻的怪直接白嫖 +200% 暴击几率与 +200% 暴击伤害！",
+      "coreMods": [
+        "冰冷雪崩（Icy Avalanche，4 技能集团卡必带：全队海量超宏防护！）",
+        "刺骨严寒（Biting Frost，被动集团卡必带：对冰冻敌人直接 +200% 暴率与 +200% 暴伤！）",
+        "延伸（Stretch）+ 过度延展（Overextended）",
+        "盲怒 / 暗影聚精会神 + 精密聚精会神（确保 4 技能强度 ≥167% 一键全剥甲）",
+        "川流不息 Prime（Primed Flow）+ 均衡点（Equilibrium）"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）+ 熔融活力（Molt Augmented）",
+      "helminth": "2 技能位必换：幽灵「裂口涌流（Breach Surge）」（4 技能冻住全图再接 2 技能，全屏爆千万火花！）或「滋养（Nourish）」解决耗蓝",
+      "archonShards": "2 颗黄石（施法速度，极度改善 4 技能动画！）+ 蓝石（能量上限）+ 红石（强度）",
+      "recommendedWeapons": [
+        {"english": "Tenet Glaxion", "nameZh": "信条·冷冻光束步枪", "reason": "自带冰冻+链式光束吃满刺骨严寒 +200% 双暴，冰男本命神枪！"},
+        {"english": "Burston", "nameZh": "伯斯顿", "reason": "面对被剥甲且冰冻的敌人享受 +200% 双暴倾泻火伤。"},
+        {"english": "Dual Toxocyst", "nameZh": "毒囊双枪", "reason": "冰冻定身轻松爆头，跳弹全吃 +200% 双暴。"},
+        {"english": "Okina", "nameZh": "翁", "reason": "灵化冰冻追踪匕首完美联动刺骨严寒！"},
+        {"english": "Latron", "nameZh": "拉特昂", "reason": "冻住成片敌人后一发弹跳球直接红暴清场。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "深层与时光科研", "仲裁", "突击"],
+      "sourceUrl": "https://wiki.warframe.com/w/Frost/Prime"
+    },
+    {
+      "id": "wf:titania",
+      "english": "Titania",
+      "nameZh": "蝶甲",
+      "aliases": ["蝶妹", "泰坦妮娅", "Titania Prime"],
+      "recommendedVariant": "蝶甲 Prime（Titania Prime · P 版优先，更高能量上限与冲刺手感）",
+      "roles": ["跑图速刷", "技能清图"],
+      "platformType": "全游戏第一极速开核桃/速刷战甲",
+      "statPriority": "高效率 + 高持续（维持 4 技能超低蓝耗）；热能速刷流叠高范围 + 强度",
+      "buildDirection": "1 技能长按给自己免异常防撞墙昏迷 → 4 技能变小精灵配集团卡「剃刀之翼迅击」叠满极速飞行与射速，30～60 秒速通虚空捕获/歼灭裂隙开核桃！",
+      "coreMods": [
+        "剃刀之翼迅击（Razorwing Blitz，4 技能集团卡：每次放技能大幅提飞速与双枪射速！）",
+        "飞驰专业（Fleeting Expertise）+ 持久力 Prime（Primed Continuity）+ 川流不息 Prime",
+        "飞行员（Aviator，空中常驻 40% 减伤）+ 空气动力学 / 适应",
+        "【热能速刷裂隙流】延伸 + 过度延展 + 简化（配合大嘴热能抽离边飞边炸全图！）"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）+ 赋能·精确（Arcane Pistoleer，爆头 100% 弹药效率无限连射！）或 赋能·速度",
+      "helminth": "3 技能位换：高斯「热能抽离（Thermal Sunder）」（低中级虚空裂隙边飞边一秒清全图！）或 格伦德尔「滋养（Nourish）」（钢铁高难双枪病毒增伤）",
+      "archonShards": "黄石（施法速度 / 开局初始能量）+ 红石（持续 / 强度）",
+      "recommendedWeapons": [
+        {"english": "Praedos", "nameZh": "双雄", "reason": "切回人形时也能享受跑酷提速，开箱捡物更丝滑。"},
+        {"english": "Epitaph", "nameZh": "葬铭", "reason": "常规备用工具（实战 99% 时间保持 4 技能显赫双枪 Dex Pixia 形态）。"}
+      ],
+      "bestModes": ["虚空与钢铁裂隙", "突击", "赤毒玄骸与姐妹终幕"],
+      "sourceUrl": "https://wiki.warframe.com/w/Titania/Prime"
+    },
+    {
+      "id": "wf:wukong",
+      "english": "Wukong",
+      "nameZh": "悟空",
+      "aliases": ["猴子", "齐天大圣", "Wukong Prime"],
+      "recommendedVariant": "悟空 Prime（Wukong Prime · P 版优先，护甲与能量更高）",
+      "roles": ["跑图速刷", "生存不死"],
+      "platformType": "间谍/救援/突击万金油速刷甲",
+      "statPriority": "高持续（拉长 2 技能筋斗云飞行距离与时间）+ 高效率 + 适中生存",
+      "buildDirection": "2 技能「筋斗云」高速穿墙越障、回满血、解异常且**直接穿过所有间谍激光不触发警报**！自带 3 次被动免死复活与 1 技能分身自动打怪，单人日常跑图、突击间谍/救援/捕获省心天花板。",
+      "coreMods": [
+        "持久力 Prime（Primed Continuity）+ 狭隘心智（Narrow Minded）",
+        "飞驰专业（Fleeting Expertise）或 简化（Streamline）+ 川流不息 Prime",
+        "暗影生命力 + 暗影纤维 + 适应（Adaptation）",
+        "准备就绪（Preparation，开局满蓝直接起飞！）"
+      ],
+      "arcanes": "赋能·充沛 / 赋能·优雅 / 熔融效率",
+      "helminth": "4 技能位必换：大嘴自带「洞察力（Perspicacity）」（一键秒解任何突击/执刑官间谍终端！）或 犀牛「战吼」/ 格伦德尔「滋养」",
+      "archonShards": "黄石（开局能量 / 跑酷速度）+ 红石（技能持续时间）",
+      "recommendedWeapons": [
+        {"english": "Magistar", "nameZh": "执法者", "reason": "筋斗云高空下坠接震地重击，经典悟空震地速刷玩法！"},
+        {"english": "Kuva Tonkor", "nameZh": "赤毒·征服榴炮", "reason": "分身自动帮你开炮清怪，自己筋斗云直冲终点。"},
+        {"english": "Ignis", "nameZh": "伊格尼斯", "reason": "分身拿喷火器清日常裂隙与星图极度省心。"},
+        {"english": "Praedos", "nameZh": "双雄", "reason": "进一步拉满跑图与机动效率。"}
+      ],
+      "bestModes": ["突击", "虚空与钢铁裂隙", "赤毒玄骸与姐妹终幕", "执刑官猎杀"],
+      "sourceUrl": "https://wiki.warframe.com/w/Wukong/Prime"
+    },
+    {
+      "id": "wf:octavia",
+      "english": "Octavia",
+      "nameZh": "音甲",
+      "aliases": ["吟游", "DJ", "奥克塔维亚", "Octavia Prime"],
+      "recommendedVariant": "音甲 Prime（Octavia Prime · P 版优先，更高护盾与能量）",
+      "roles": ["挂机控场", "生存不死"],
+      "platformType": "无限成长反伤隐身单刷神甲",
+      "statPriority": "高持续（少补技能）+ 高范围（放大 1 技能反伤槌覆盖）+ 适中强度",
+      "buildDirection": "1 技能「槌音」吸收敌人火力并按倍率无限反伤（敌人等级越高死得越快，9999 级照样秒！），3 技能配满拍音乐蹲几下永久隐身，4 技能让反伤范围与伤害再翻倍，单刷生存/防御/拦截天花板。",
+      "coreMods": [
+        "持久力 Prime（Primed Continuity）+ 百折不挠（Constitution）+ 预言启示",
+        "延伸（Stretch）+ 过度延展（或只用延伸保持高强度）",
+        "暗影聚精会神 + 川流不息 Prime（Primed Flow）+ 均衡点 / 简化",
+        "翻滚防护（Rolling Guard，防流弹/毒气）"
+      ],
+      "arcanes": "熔融效率（Molt Efficiency）+ 赋能·充沛（Arcane Energize）",
+      "helminth": "2 技能球会乱跑有时带歪 1 技能反伤，单刷高频反伤可把 2 技能换「滋养（Nourish）」或「共鸣/战吼」",
+      "archonShards": "红石（技能持续时间）+ 黄石（施法速度）",
+      "recommendedWeapons": [
+        {"english": "Torid", "nameZh": "托里德", "reason": "隐身状态下补刀卓越者与侍僧极度安全。"},
+        {"english": "Laetum", "nameZh": "奏凯", "reason": "专处理不打 1 技能槌子的 Boss 与侍僧。"},
+        {"english": "Grimoire", "nameZh": "魔典", "reason": "挂机期间辅助叠加技能持续与强度。"},
+        {"english": "Praedos", "nameZh": "双雄", "reason": "隐身状态下跑酷捡生命维持器更快。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "突击", "仲裁", "中断"],
+      "sourceUrl": "https://wiki.warframe.com/w/Octavia/Prime"
+    },
+    {
+      "id": "wf:sevagoth",
+      "english": "Sevagoth",
+      "nameZh": "塞瓦格斯",
+      "aliases": ["死神", "船长", "Sevagoth Prime"],
+      "recommendedVariant": "塞瓦格斯 Prime（Sevagoth Prime · P 版优先，省海量福马且护甲/能量更优）",
+      "roles": ["技能清图", "枪架"],
+      "platformType": "双集团卡百分比核爆 + 暴率枪架",
+      "statPriority": "255%+ 强度（配合战吼实现 2-1 连锁 100% 最大生命秒杀！）+ 高范围",
+      "buildDirection": "双集团卡「暗影雾霾 + 黑暗传播」是当前版本最恐怖的清图核弹之一：先 2 技能种魂，再 1 技能放幽影引爆真实百分比伤害并自动向周围炸出更多高暴幽影，同时大幅提升武器固定暴率！",
+      "coreMods": [
+        "暗影雾霾（Shadow Haze，1 技能集团卡核心：+50% 基础固定暴击率并分裂追踪幽影！）",
+        "黑暗传播（Dark Propagation，2 技能集团卡核心：击杀自动向周围扩散 2 技能实现无限核爆连锁！）",
+        "盲怒（Blind Rage）+ 瞬时坚毅 + 暗影聚精会神",
+        "延伸（Stretch）+ 预言通灵（Augur Reach）",
+        "川流不息 Prime（Primed Flow）+ 均衡点（Equilibrium）+ 翻滚防护 / 催化护盾"
+      ],
+      "arcanes": "赋能·充沛（Arcane Energize）+ 熔融活力（Molt Augmented）",
+      "helminth": "4 技能（若专注本体双集团核爆）可换：犀牛「战吼（Roar）」（把 2-1 百分比伤害直接推过 100% 血量线一炸秒全图！）",
+      "archonShards": "黄石（施法速度）+ 红石（技能强度）+ 蓝石（能量上限）",
+      "recommendedWeapons": [
+        {"english": "Torid", "nameZh": "托里德", "reason": "吃满暗影雾霾固定暴击率，轻松收尾触发黑暗传播连锁。"},
+        {"english": "Dual Toxocyst", "nameZh": "毒囊双枪", "reason": "高频点杀触发全图暗影爆裂。"},
+        {"english": "Epitaph", "nameZh": "葬铭", "reason": "挂病毒易伤直接让 2-1 百分比核爆更容易秒杀。"},
+        {"english": "Nami Solo", "nameZh": "海波单剑", "reason": "近战同样享受暗影雾霾的高额固定暴率加成。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "虚空与钢铁裂隙", "深层与时光科研", "仲裁"],
+      "sourceUrl": "https://wiki.warframe.com/w/Sevagoth/Prime"
+    },
+    {
+      "id": "wf:cyte09",
+      "english": "Cyte-09",
+      "nameZh": "赛特-09",
+      "aliases": ["狙击甲", "昆西", "1999狙"],
+      "recommendedVariant": "赛特-09（Cyte-09 · 1999 版本新甲无 P 版，霍瓦尼亚赏金获取，直接投入）",
+      "roles": ["枪架", "生存不死"],
+      "platformType": "全能元素弹药箱穿墙枪架",
+      "statPriority": "高强度（拉高弱点增伤与 4 技能狙击）+ 高持续（稳续 3 技能爆头隐身）+ 适中范围",
+      "buildDirection": "1 技能全图透视弱点并赋予武器极高穿墙能力；2 技能随时空投**自选元素弹药箱**（瞬间补满主副弹药 + 给整匣子弹附带强制元素异常！）；3 技能隐身靠弱点爆头击杀无限续航，全游戏最独特的重火力与弹药无限枪架！",
+      "coreMods": [
+        "暗影聚精会神 + 盲怒（Blind Rage）+ 瞬时坚毅",
+        "持久力 Prime（Primed Continuity）+ 百折不挠（稳续 3 技能隐身时间）",
+        "延伸（Stretch，拉大 1 技能透视扫描范围）",
+        "川流不息 Prime（Primed Flow）+ 均衡点（Equilibrium）",
+        "翻滚防护（Rolling Guard）"
+      ],
+      "arcanes": "熔融活力（Molt Augmented）+ 赋能·绝妙/充沛/精确",
+      "helminth": "专注主武器枪架流可把 4 技能显赫狙换「战吼（Roar）」或「虚空低语（Xata's Whisper）」（配合赤毒鳄神酸性弹药直接全屏穿墙连锁！）",
+      "archonShards": "红石（技能强度 / 持续时间）+ 黄石（施法速度）",
+      "recommendedWeapons": [
+        {"english": "Kuva Sobek", "nameZh": "赤毒·鳄神", "reason": "2 技能自选电/毒/火弹药箱 + 1 技能穿墙透视，配合酸性弹药隔墙连锁清屏！"},
+        {"english": "Kuva Bramma", "nameZh": "赤毒·布拉玛", "reason": "2 技能空投弹药箱彻底解决布拉玛 5 发备弹焦虑！"},
+        {"english": "Latron", "nameZh": "拉特昂", "reason": "透视弱点轻松充能灵化并吃满弱点增伤。"},
+        {"english": "Burston", "nameZh": "伯斯顿", "reason": "透视爆头无限续隐身，全自动倾泻元素弹幕。"},
+        {"english": "Rubico", "nameZh": "绝路", "reason": "弱点增伤与强制元素让狙击单体爆发再上一档。"}
+      ],
+      "bestModes": ["钢铁之路与无尽回廊", "深层与时光科研", "中断", "执刑官猎杀"],
+      "sourceUrl": "https://wiki.warframe.com/w/Cyte-09"
+    },
+    {
+      "id": "wf:hydroid",
+      "english": "Hydroid",
+      "nameZh": "水男",
+      "aliases": ["惊涛骇浪", "海盗", "Hydroid Prime"],
+      "recommendedVariant": "水男 Prime（Hydroid Prime · P 版优先，护盾/能量上限更高）",
+      "roles": ["刷材摸尸", "枪架", "挂机控场"],
+      "platformType": "腐蚀全剥甲枪架 + 双倍掉落摸尸",
+      "statPriority": "高强度（拉高 3 技能掠夺的护甲与武器腐蚀伤害加成）+ 适中范围与持续",
+      "buildDirection": "重做后彻底翻身！被动让腐蚀异常自带 100% 全剥甲（别人需要绿源力石，水男天生自带！）；1 技能配集团卡「病毒暴雨」大范围叠病毒+腐蚀；3 技能「掠夺」白嫖高额护甲与几百点武器腐蚀伤；4 技能集团卡「贪夺触角」直接 +100% 额外掉落！",
+      "coreMods": [
+        "贪夺触角（Pilfering Swarm，4 技能集团卡：刷材料直接 +100% 额外掉落！）",
+        "病毒暴雨（Viral Tempest，1 技能集团卡：全图同时挂病毒与全剥甲腐蚀！）",
+        "盲怒 / 暗影聚精会神 + 瞬时坚毅",
+        "延伸（Stretch）+ 持久力 Prime（Primed Continuity）",
+        "川流不息 Prime + 适应（Adaptation，配合 3 技能高额护甲非常耐打）+ 均衡点"
+      ],
+      "arcanes": "熔融活力（Molt Augmented）+ 赋能·充沛（Arcane Energize）",
+      "helminth": "2 技能浪潮可换：格伦德尔「滋养（Nourish）」或 犀牛「战吼（Roar）」",
+      "archonShards": "黄石（施法速度）+ 红石（技能强度 / 持续时间）",
+      "recommendedWeapons": [
+        {"english": "Torid", "nameZh": "托里德", "reason": "吃满水男 3 技能几百点腐蚀附伤且自带 100% 腐蚀剥甲！"},
+        {"english": "Tenet Glaxion", "nameZh": "信条·冷冻光束步枪", "reason": "病毒暴雨+3技能腐蚀直接把敌方护甲融空，清图丝滑。"},
+        {"english": "Boar", "nameZh": "野猪", "reason": "高触发多链光束瞬间叠满水男被动 10 层腐蚀剥光全甲。"},
+        {"english": "Kuva Nukor", "nameZh": "赤毒·努寇微波枪", "reason": "配合水男被动直接把副手腐蚀叠到 100% 剥甲。"},
+        {"english": "Nami Solo", "nameZh": "海波单剑", "reason": "近战同样吃满 3 技能高额腐蚀加成，配合触手清怪刷材料极快。"}
+      ],
+      "bestModes": ["刷材料与常规生存挖掘", "钢铁之路与无尽回廊", "仲裁", "深层与时光科研"],
+      "sourceUrl": "https://wiki.warframe.com/w/Hydroid/Prime"
+    }
+  ]
+}

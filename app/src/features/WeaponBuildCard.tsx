@@ -1,4 +1,5 @@
 import {INCARNON_SLOT_LABELS} from '../domain/incarnon-guides';
+import {findSynergisticWarframesForWeapon} from '../domain/warframe-builds';
 import {
   WEAPON_BUILD_META,
   type WeaponBuildGuide,
@@ -10,6 +11,7 @@ interface Props {
   compact?: boolean;
   onLookupWeapon?: (query: string) => void;
   onOpenRiven?: (weaponEnglish: string, slot: WeaponBuildGuide['slot']) => void;
+  onOpenWarframe?: (warframeEnglish: string) => void;
 }
 
 function archetypeEyebrow(guide: WeaponBuildGuide): string {
@@ -34,12 +36,19 @@ function variantBadgeClass(tier: WeaponVariantItem['tier']): string {
   return 'variant-tag';
 }
 
-export function WeaponBuildCard({guide, compact = false, onLookupWeapon, onOpenRiven}: Props) {
+export function WeaponBuildCard({
+  guide,
+  compact = false,
+  onLookupWeapon,
+  onOpenRiven,
+  onOpenWarframe,
+}: Props) {
   const testId = !compact
     ? 'wiki-incarnon-guide-card'
     : guide.id.startsWith('incarnon:')
       ? `incarnon-guide-card:${guide.id}`
       : `weapon-build-card:${guide.id}`;
+  const synergyWarframes = findSynergisticWarframesForWeapon(guide.nameZh, guide.english, guide.slot);
 
   return (
     <article
@@ -161,6 +170,38 @@ export function WeaponBuildCard({guide, compact = false, onLookupWeapon, onOpenR
           {guide.rivenPriority}
         </p>
       </div>
+
+      {synergyWarframes.length > 0 && (
+        <div className="weapon-variants-box" data-testid="weapon-synergy-warframes">
+          <strong>
+            🧬 适配枪架 / 刀架战甲（点击直看战甲配卡）
+          </strong>
+          <ul>
+            {synergyWarframes.map(wf => (
+              <li key={wf.warframeId}>
+                <div className="weapon-variant-head">
+                  <span className={wf.isSpecific ? 'variant-tag is-prime' : 'variant-tag is-special'}>
+                    {wf.isSpecific ? '★ 绝配战甲' : guide.slot === 'melee' ? '通用刀架' : '通用枪架'}
+                  </span>
+                  <b>
+                    {wf.warframeZh}（{wf.warframeEn}）
+                  </b>
+                  {onOpenWarframe && (
+                    <button
+                      type="button"
+                      className="variant-jump-btn"
+                      onClick={() => onOpenWarframe(wf.warframeEn)}
+                    >
+                      看战甲配卡 ↗
+                    </button>
+                  )}
+                </div>
+                <small>{wf.reason}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <small className="microcopy">
         {guide.isInferred ? (

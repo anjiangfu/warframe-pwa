@@ -9,7 +9,8 @@ import {
   type LiveWikiItem,
 } from '../domain/live-wiki';
 import {findRivenWeapon} from '../domain/riven-weapons';
-import {buildWeaponGuideForLiveItem} from '../domain/weapon-builds';
+import {findWarframeBuild,modeLabelToSearchKeyword} from '../domain/warframe-builds';
+import {buildWeaponGuideForLiveItem,findWeaponBuildGuide} from '../domain/weapon-builds';
 import {evaluateWeaponKeep} from '../domain/weapon-keep';
 import type {PlannerDB} from '../storage/db';
 import {
@@ -20,8 +21,10 @@ import {
 import type {PinnedWikiTarget} from '../storage/pinned-targets-store';
 import {CnDropsPanel} from './CnDropsPanel';
 import {RivenEvaluatorPanel,type RivenPrefill} from './RivenEvaluatorPanel';
+import {WarframeAndModesPanel,type WarframePanelFocus} from './WarframeAndModesPanel';
+import {WarframeBuildCard} from './WarframeBuildCard';
 import {WeaponBuildCard} from './WeaponBuildCard';
-import {WeaponKeepPanel} from './WeaponKeepPanel';
+import {WeaponKeepPanel,type WeaponKeepFocus} from './WeaponKeepPanel';
 
 interface Props {
   initialFocus?: WikiFocus;
@@ -45,9 +48,11 @@ export function LiveWikiPage({
   onUnpinTarget,
   onOpenConsole,
 }: Props) {
-  const [tab, setTab] = useState<'items' | 'drops' | 'riven' | 'keep' | 'helminth'>('items');
+  const [tab, setTab] = useState<'items' | 'drops' | 'warframes' | 'riven' | 'keep' | 'helminth'>('items');
   const [dropsPrefillQuery, setDropsPrefillQuery] = useState('');
   const [rivenPrefill, setRivenPrefill] = useState<RivenPrefill | null>(null);
+  const [wfPanelFocus, setWfPanelFocus] = useState<WarframePanelFocus | null>(null);
+  const [weaponKeepFocus, setWeaponKeepFocus] = useState<WeaponKeepFocus | null>(null);
   const [query, setQuery] = useState(initialFocus?.query ?? '');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -175,6 +180,23 @@ export function LiveWikiPage({
   const guides = selectedItem ? buildExternalGuideLinks(selectedItem) : null;
   const isPinned = selectedItem ? pinnedIds.has('wiki:' + selectedItem.id) : false;
 
+  const openWarframeGuide = useCallback((warframeQuery: string, subtab: 'builds' | 'modes' = 'builds') => {
+    setWfPanelFocus({subtab, query: warframeQuery, nonce: Date.now()});
+    setTab('warframes');
+  }, []);
+
+  const openWeaponBuildGuide = useCallback(
+    (weaponQuery: string) => {
+      if (findWeaponBuildGuide(weaponQuery, weaponQuery)) {
+        setWeaponKeepFocus({mode: 'builds', query: weaponQuery, nonce: Date.now()});
+        setTab('keep');
+      } else {
+        void runSearch(weaponQuery);
+      }
+    },
+    [runSearch],
+  );
+
   return (
     <section className="live-wiki-page" aria-label="全能活百科与大嘴移植速查">
       <header className="section-heading">
@@ -213,11 +235,11 @@ export function LiveWikiPage({
           <button
             type="button"
             role="tab"
-            aria-selected={tab === 'riven'}
-            onClick={() => setTab('riven')}
-            data-testid="wiki-tab-riven"
+            aria-selected={tab === 'warframes'}
+            onClick={() => setTab('warframes')}
+            data-testid="wiki-tab-warframes"
           >
-            紫卡鉴别
+            战甲与玩法指南
           </button>
           <button
             type="button"
@@ -227,6 +249,15 @@ export function LiveWikiPage({
             data-testid="wiki-tab-keep"
           >
             留卖与全武器配卡
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'riven'}
+            onClick={() => setTab('riven')}
+            data-testid="wiki-tab-riven"
+          >
+            紫卡鉴别
           </button>
           <button
             type="button"
@@ -488,9 +519,23 @@ export function LiveWikiPage({
                           <WeaponBuildCard
                             guide={weaponGuide}
                             onLookupWeapon={q => void runSearch(q)}
+                            onOpenWarframe={wf => openWarframeGuide(wf, 'builds')}
                           />
                         )}
                       </>
+                    );
+                  })()}
+
+                  {/* 战甲详情页自动联动：战甲推荐配卡 + 枪/刀架适配武器 */}
+                  {selectedItem.category === 'Warframes' && (() => {
+                    const wfGuide = findWarframeBuild(selectedItem.name, selectedItem.englishName);
+                    if (!wfGuide) return null;
+                    return (
+                      <WarframeBuildCard
+                        guide={wfGuide}
+                        onLookupWeapon={openWeaponBuildGuide}
+                        onOpenMode={modeName => openWarframeGuide(modeLabelToSearchKeyword(modeName), 'modes')}
+                      />
                     );
                   })()}
 
@@ -660,6 +705,14 @@ export function LiveWikiPage({
 
       {tab === 'drops' && <CnDropsPanel db={db} online={online} initialQuery={dropsPrefillQuery} />}
 
+      {tab === 'warframes' && (
+        <WarframeAndModesPanel
+          initialFocus={wfPanelFocus}
+          onLookupWiki={term => void runSearch(term)}
+          onOpenWeaponBuild={openWeaponBuildGuide}
+        />
+      )}
+
       {tab === 'riven' && (
         <RivenEvaluatorPanel
           key={rivenPrefill ? `${rivenPrefill.weaponName}:${rivenPrefill.weaponKind}:${rivenPrefill.disposition}` : 'default'}
@@ -672,7 +725,9 @@ export function LiveWikiPage({
 
       {tab === 'keep' && (
         <WeaponKeepPanel
+          initialFocus={weaponKeepFocus}
           onLookupWeapon={term => void runSearch(term)}
+          onOpenWarframe={wf => openWarframeGuide(wf, 'builds')}
           onOpenRiven={(weaponEnglish, slot) => {
             const dictHit = findRivenWeapon(weaponEnglish);
             setRivenPrefill({

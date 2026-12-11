@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {INCARNON_SLOT_LABELS,type IncarnonSlot} from '../domain/incarnon-guides';
 import {
   ALL_WEAPON_BUILDS,
@@ -19,9 +19,17 @@ import {
 } from '../domain/weapon-keep';
 import {WeaponBuildCard} from './WeaponBuildCard';
 
+export interface WeaponKeepFocus {
+  mode?: 'keep' | 'builds';
+  query?: string;
+  nonce: number;
+}
+
 interface Props {
+  initialFocus?: WeaponKeepFocus | null;
   onLookupWeapon?: (query: string) => void;
   onOpenRiven?: (weaponEnglish: string, slot: IncarnonSlot) => void;
+  onOpenWarframe?: (warframeEnglish: string) => void;
 }
 
 const GROUP_TABS: {id: KeepFilterGroup; label: string}[] = [
@@ -31,16 +39,30 @@ const GROUP_TABS: {id: KeepFilterGroup; label: string}[] = [
   {id: 'incarnons', label: `⚡ 灵化之源 (${WEAPON_KEEP_CATALOG.incarnons.length})`},
 ];
 
-export function WeaponKeepPanel({onLookupWeapon, onOpenRiven}: Props) {
-  const [mode, setMode] = useState<'keep' | 'builds'>('keep');
+export function WeaponKeepPanel({initialFocus, onLookupWeapon, onOpenRiven, onOpenWarframe}: Props) {
+  const [mode, setMode] = useState<'keep' | 'builds'>(initialFocus?.mode ?? 'keep');
   const [checkInput, setCheckInput] = useState('');
   const [group, setGroup] = useState<KeepFilterGroup>('all');
 
   // Universal weapon build & variant filters
-  const [buildQuery, setBuildQuery] = useState('');
+  const [buildQuery, setBuildQuery] = useState(initialFocus?.mode === 'builds' ? (initialFocus.query ?? '') : '');
   const [slotFilter, setSlotFilter] = useState<'all' | IncarnonSlot>('all');
   const [archetypeFilter, setArchetypeFilter] = useState<'all' | Exclude<WeaponBuildArchetype, 'inferred'>>('all');
   const [scenarioFilter, setScenarioFilter] = useState<string>('全部场景');
+
+  useEffect(() => {
+    if (!initialFocus) return;
+    if (initialFocus.mode === 'builds') {
+      setMode('builds');
+      setBuildQuery(initialFocus.query ?? '');
+      setSlotFilter('all');
+      setArchetypeFilter('all');
+      setScenarioFilter('全部场景');
+    } else if (initialFocus.mode === 'keep') {
+      setMode('keep');
+      if (initialFocus.query !== undefined) setCheckInput(initialFocus.query);
+    }
+  }, [initialFocus]);
 
   const quickEval = useMemo(() => {
     const trimmed = checkInput.trim();
@@ -179,6 +201,7 @@ export function WeaponKeepPanel({onLookupWeapon, onOpenRiven}: Props) {
               compact
               onLookupWeapon={onLookupWeapon}
               onOpenRiven={onOpenRiven}
+              onOpenWarframe={onOpenWarframe}
             />
           )}
 
@@ -297,6 +320,7 @@ export function WeaponKeepPanel({onLookupWeapon, onOpenRiven}: Props) {
                   compact
                   onLookupWeapon={onLookupWeapon}
                   onOpenRiven={onOpenRiven}
+                  onOpenWarframe={onOpenWarframe}
                 />
               ))}
             </div>
