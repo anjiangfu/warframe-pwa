@@ -119,6 +119,10 @@ export function CompanionVehiclePanel({onLookupWiki}: Props) {
                 <strong>💡 为什么这样配（机制原理）</strong>
                 <p>{item.whyItWorks}</p>
               </div>
+
+              <small className="microcopy">
+                核验日期：{COMPANION_VEHICLE_META.checkedAt}（配卡属社区主流参考，具体极化可按个人习惯调整）
+              </small>
             </article>
           ))}
         </div>

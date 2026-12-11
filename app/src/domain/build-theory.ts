@@ -299,16 +299,23 @@ export function generateWeaponTutorialBuild(input: WeaponWorkshopInput): WeaponW
       '战刃 Prime、镰刀、侍刃重击自带「100% 强制切割流血（无视护甲）」，与其塞两张元素卡，不如插【镀层元素师 + 阵营歧视卡】直接让流血伤害平方翻倍！';
     elementMods = '镀层元素师（Galvanized Elementalist，+80% 异常伤害）+ 歧视卡/异况超量（副手用葬铭/努寇挂病毒）';
     elementBudget = '前期没副手上毒时，可先插 60/60 冰+毒（组病毒）补 +325% 血量易伤。';
-  } else if (scenario === 'daily' && hasAoeOrBeam && highStatus) {
-    elementTitle = '腐蚀+火 或 新版爆炸（日常极速清图）';
-    elementVerdict =
-      '护甲改版后，【爆炸（冰+火）】叠满或击杀会立刻产生小范围殉爆，非常适合高射速/光束武器在日常割草清群怪；想要泛用省心也可用【病毒+火】或【腐蚀+火】。';
+  } else if (scenario === 'daily' && hasAoeOrBeam) {
+    elementTitle = highStatus
+      ? '新版爆炸 / 腐蚀+火（日常高频清图）'
+      : '腐蚀+火 / 病毒+火（日常范围直伤清图）';
+    elementVerdict = highStatus
+      ? '护甲改版后，【爆炸（冰+火）】叠满或击杀会立刻产生小范围殉爆，非常适合高触发/光束武器在日常割草清群怪；想要泛用省心也可用【病毒+火】或【腐蚀+火】。'
+      : '日常割草（常规/裂隙/突击）范围武器优先「进图即秒」：推荐【腐蚀+火】或【病毒+火】直伤清场，不必等缓慢的切割流血跳完。';
     elementMods =
       weaponType === 'shotgun'
-        ? '60/60 冰+火（新版爆炸）或 60/60 冰+毒+火（病毒火）'
+        ? highStatus
+          ? '60/60 冰+火（新版爆炸）或 60/60 冰+毒+火（病毒火）'
+          : '90% 毒+电（腐蚀）+ 炽烈装填（火）'
         : weaponType === 'secondary'
           ? '60/60 冰+毒（病毒）+ 炽烈火焰 Prime（火）'
-          : '60/60 冰+火（爆炸）或 60/60 冰+毒+火（病毒火）';
+          : highStatus
+            ? '60/60 冰+火（爆炸）或 60/60 冰+毒+火（病毒火）'
+            : '90% 毒+电（腐蚀）+ 地狱火（火）或 病毒+火';
     elementBudget = '60/60 活动元素卡可从间谍/虚空奸商/腐化沃尔低价获取，过渡期先用 90% 银卡。';
   } else if (scenario === 'steel-path' && hasArmorStrip && highStatus) {
     elementTitle = '腐蚀 + 冰（配 2 颗绿石全剥甲 + 霜冻暴伤）';
@@ -403,8 +410,12 @@ export function generateWeaponTutorialBuild(input: WeaponWorkshopInput): WeaponW
       {
         slot: '3-4 号位 · 重击双暴乘区',
         bucket: '暴率 × 暴伤 × 重击速度',
-        modZh: '牺牲斩铁（Sacrificial Steel）+ 合并肢解（Amalgam Organ Shatter）',
-        why: '牺牲斩铁在重击时暴率加成翻倍（+440%！）；合并肢解同时加暴伤并大幅加快重击蓄力前摇！',
+        modZh: highCrit
+          ? '牺牲斩铁（Sacrificial Steel）+ 合并肢解（Amalgam Organ Shatter）'
+          : '合并肢解（提重击速度）+ 镀层元素师 / 纯元素（低暴重击武器若不配库勒沃刀架，不强堆暴率）',
+        why: highCrit
+          ? '牺牲斩铁在重击时暴率加成翻倍（+440%！）；合并肢解同时加暴伤并大幅加快重击蓄力前摇！'
+          : '面板暴率低于 20% 时单靠斩铁难稳定暴击，要么转异常/元素重击，要么配库勒沃 1 技能直接白嫖几百点固定暴率！',
         budgetAlt: '斩铁 + 普通肢解',
       },
       {
@@ -516,7 +527,9 @@ export function generateWeaponTutorialBuild(input: WeaponWorkshopInput): WeaponW
         : '日常清图选「主要·无情（+30% 装填极舒服）」，爆头流/精准点射选「主要·死首」。';
 
   const warframeAdvice = isMelee
-    ? '想把这把近战玩到极致：配「库勒沃（1技能满屏红暴）」或「高斯/伏特（极速攻速+附电）」或「毒妈（近战双倍剧毒鞭笞）」！'
+    ? hasArmorStrip
+      ? '战甲已带剥甲/绿石时，敌人护甲归零，纯电「近战·影响」或毒气/爆炸近战直伤收益拉满；配「库勒沃 / 高斯 / 伏特 / 毒妈」手感更爽！'
+      : '想把这把近战玩到极致：配「库勒沃（1技能满屏红暴）」或「高斯/伏特（极速攻速+附电）」或「毒妈（近战双倍剧毒鞭笞）」！'
     : !hasArmorStrip && scenario === 'steel-path'
       ? '当前没带剥甲：若武器本身无强力切割，建议战甲大嘴移植「掠夺（Pillage）」或「塔罗斯打击」，或带只「铁甲狐帕菲拉」全图自动挂病毒。'
       : '已有剥甲或非高甲环境：直接上「犀牛（战吼）」「幻影（分身+黯然）」「幽灵（加速花）」「亡魂（不死站桩）」任意枪架即可爽刷！';
