@@ -131,11 +131,37 @@ function normalizeZhQuery(q: string): string {
 
 function resolveWarframeEnFromZh(query: string): string | null {
   const cleaned = query.trim();
-  const hasPrime = /\bprime\b/i.test(cleaned);
-  const base = cleaned.replace(/\s*prime\s*/i, '').trim();
+  const hasPrime = /\bprime\b/i.test(cleaned) || /[（(]\s*prime\s*[）)]/i.test(cleaned) || /\s*p$/i.test(cleaned);
+  // Strip parenthetical qualifiers like "毒妈（Prime）" or "毒妈（Saryn）" and trailing Prime/P markers
+  const base = cleaned
+    .replace(/[（(][^）)]*[）)]/g, '')
+    .replace(/\s*prime\s*/gi, '')
+    .replace(/\s+p$/i, '')
+    .replace(/p$/i, '')
+    .trim();
   const mapped = WARFRAME_ZH_TO_EN[base];
   if (!mapped) return null;
   return hasPrime ? `${mapped} Prime` : mapped;
+}
+
+function buildPlanCacheKey(
+  query: string,
+  plan: {primaryTerm: string; primaryLang: 'zh' | 'en'},
+): string {
+  return `${normKey(query)}::${plan.primaryLang}:${plan.primaryTerm.toLowerCase()}`;
+}
+
+function hasDirectItemMatch(items: LiveSearchResult['items'], terms: string[]): boolean {
+  const needles = terms
+    .map(t => t.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, ''))
+    .filter(n => n.length >= 2);
+  if (needles.length === 0) return items.length > 0;
+  return items.some(item => {
+    const hay = `${item.name} ${item.englishName ?? ''}`
+      .toLowerCase()
+      .replace(/[^a-z0-9\u4e00-\u9fff]/g, '');
+    return needles.some(n => hay.includes(n));
+  });
 }
 
 export function resolveLiveWikiQueryPlan(rawQuery: string): {
@@ -213,10 +239,11 @@ export async function loadLiveWikiCacheMap(db?: PlannerDB): Promise<CacheMap> {
 export async function saveLiveWikiCacheEntry(
   db: PlannerDB | undefined,
   entry: LiveSearchResult,
+  cacheKey?: string,
 ): Promise<void> {
   if (!db || db.unavailable) return;
   const map = await loadLiveWikiCacheMap(db);
-  map[normKey(entry.query)] = entry;
+  map[cacheKey ?? normKey(entry.query)] = entry;
   const sortedKeys = Object.keys(map).sort((a, b) =>
     (map[b]?.fetchedAt ?? '').localeCompare(map[a]?.fetchedAt ?? ''),
   );
@@ -290,11 +317,12 @@ export async function searchLiveItems(
   const query = rawQuery.trim();
   if (!query) throw new Error('请输入要搜索的战甲、武器、材料、MOD 或遗物名称');
 
-  const key = normKey(query);
+  const plan = resolveLiveWikiQueryPlan(query);
+  const key = buildPlanCacheKey(query, plan);
   const nowDate = options.now?.() ?? new Date();
   const nowMs = nowDate.getTime();
   const cacheMap = await loadLiveWikiCacheMap(db);
-  const cached = cacheMap[key];
+  const cached = cacheMap[key] ?? cacheMap[normKey(query)];
 
   // Never serve stale/old 0-result cached entries so fixed queries immediately fetch fresh data.
   if (
@@ -308,7 +336,6 @@ export async function searchLiveItems(
 
   const fetcher = options.fetcher ?? globalThis.fetch;
   const timeoutMs = options.timeoutMs ?? 12000;
-  const plan = resolveLiveWikiQueryPlan(query);
 
   try {
     let items = parseLiveItemsPayload(
@@ -316,11 +343,17 @@ export async function searchLiveItems(
     );
     let usedLang: 'zh' | 'en' = plan.primaryLang;
 
-    if (items.length === 0) {
+    const primaryMatchedDirectly =
+      items.length > 0 && hasDirectItemMatch(items, [query, plan.primaryTerm, plan.fallbackTerm]);
+
+    if (items.length === 0 || !primaryMatchedDirectly) {
       const fallbackItems = parseLiveItemsPayload(
         await fetchJson(buildItemsUrl(plan.fallbackTerm, plan.fallbackLang), fetcher, timeoutMs),
       );
-      if (fallbackItems.length > 0) {
+      const fallbackMatchedDirectly =
+        fallbackItems.length > 0 &&
+        hasDirectItemMatch(fallbackItems, [query, plan.primaryTerm, plan.fallbackTerm]);
+      if (items.length === 0 ? fallbackItems.length > 0 : fallbackMatchedDirectly) {
         items = fallbackItems;
         usedLang = plan.fallbackLang;
       }
@@ -334,7 +367,7 @@ export async function searchLiveItems(
       items,
     };
     if (items.length > 0) {
-      await saveLiveWikiCacheEntry(db, result);
+      await saveLiveWikiCacheEntry(db, result, key);
     }
     return {result, fromCache: false, staleFallback: false};
   } catch (error) {

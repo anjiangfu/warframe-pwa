@@ -113,6 +113,10 @@ describe('Live Companion Wiki & Helminth lookup', () => {
       expect(sarynPlan.primaryLang).toBe('zh');
       expect(sarynPlan.fallbackLang).toBe('en');
 
+      expect(resolveLiveWikiQueryPlan('毒妈（Prime）').primaryTerm).toBe('Saryn Prime');
+      expect(resolveLiveWikiQueryPlan('毒妈P').primaryTerm).toBe('Saryn Prime');
+      expect(resolveLiveWikiQueryPlan('毒妈（Saryn）').primaryTerm).toBe('Saryn');
+
       // Verify 0-item responses are never cached for 24 hours
       const emptyFetch: typeof fetch = async () => new Response(JSON.stringify([]), {status: 200});
       const emptyRes = await searchLiveItems('不存在的冷门武器', db, {fetcher: emptyFetch});
