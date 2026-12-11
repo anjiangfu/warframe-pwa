@@ -490,11 +490,26 @@ export function LiveWikiPage({
                     return (
                       <>
                         <div
-                          className={`keep-verdict-card verdict-${keep.verdict}`}
+                          className={`keep-compact-strip verdict-${keep.verdict}`}
                           data-testid="wiki-weapon-keep-card"
                         >
-                          <div className="console-card-head">
+                          <div className="keep-compact-main">
                             <span className={`keep-badge verdict-${keep.verdict}`}>{keep.badge}</span>
+                            <span className="keep-compact-text">
+                              {keep.reasons[0] ?? keep.headline}
+                            </span>
+                          </div>
+                          <div className="keep-compact-actions">
+                            {keep.reasons.length > 1 && (
+                              <details className="keep-more-details">
+                                <summary>详情 ({keep.reasons.length})</summary>
+                                <ul>
+                                  {keep.reasons.map((reason, idx) => (
+                                    <li key={idx}>{reason}</li>
+                                  ))}
+                                </ul>
+                              </details>
+                            )}
                             <button
                               type="button"
                               data-testid="wiki-open-riven-btn"
@@ -524,17 +539,9 @@ export function LiveWikiPage({
                                 setTab('riven');
                               }}
                             >
-                              紫卡鉴别与行情 ↗
+                              紫卡鉴别 ↗
                             </button>
                           </div>
-                          <p className="keep-headline">{keep.headline}</p>
-                          {keep.reasons.length > 0 && (
-                            <ul>
-                              {keep.reasons.map((reason, idx) => (
-                                <li key={idx}>{reason}</li>
-                              ))}
-                            </ul>
-                          )}
                         </div>
                         {weaponGuide && (
                           <WeaponBuildCard

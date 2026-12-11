@@ -159,29 +159,33 @@ export function WeaponKeepPanel({
 
           {quickEval && (
             <article
-              className={`keep-verdict-card verdict-${quickEval.verdict}`}
+              className={`keep-compact-strip verdict-${quickEval.verdict}`}
               data-testid="weapon-keep-verdict"
             >
-              <div className="console-card-head">
-                <div>
-                  <span className={`keep-badge verdict-${quickEval.verdict}`}>{quickEval.badge}</span>
-                  <h4>「{checkInput.trim()}」清仓建议</h4>
-                </div>
+              <div className="keep-compact-main">
+                <span className={`keep-badge verdict-${quickEval.verdict}`}>{quickEval.badge}</span>
+                <span className="keep-compact-text">
+                  <b>「{checkInput.trim()}」</b>：{quickEval.headline}
+                  {quickEval.reasons[0] ? ` — ${quickEval.reasons[0]}` : ''}
+                </span>
+              </div>
+              <div className="keep-compact-actions">
+                {quickEval.reasons.length > 1 && (
+                  <details className="keep-more-details">
+                    <summary>更多原因 ({quickEval.reasons.length})</summary>
+                    <ul>
+                      {quickEval.reasons.map((r, i) => (
+                        <li key={i}>{r}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
                 {onLookupWeapon && (
                   <button type="button" onClick={() => onLookupWeapon(checkInput.trim())}>
-                    去全能速查核对配方与面板配卡 ⌕
+                    查配方与面板 ⌕
                   </button>
                 )}
               </div>
-              <p className="keep-headline">{quickEval.headline}</p>
-              <ul>
-                {quickEval.reasons.map((r, i) => (
-                  <li key={i}>{r}</li>
-                ))}
-              </ul>
-              <small>
-                必核清单：{quickEval.checklist.join(' ')}（核对日期：{WEAPON_KEEP_CATALOG.checkedAt}）
-              </small>
             </article>
           )}
 

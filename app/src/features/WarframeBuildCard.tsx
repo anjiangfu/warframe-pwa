@@ -1,3 +1,8 @@
+import {useEffect,useMemo,useState} from 'react';
+import {
+  buildWarframeArsenalLoadouts,
+  type ArsenalSlotKey,
+} from '../domain/arsenal-loadouts';
 import {analyzeWarframeProfiles} from '../domain/build-theory';
 import {WARFRAME_BUILD_META,type WarframeBuildGuide} from '../domain/warframe-builds';
 
@@ -16,7 +21,16 @@ export function WarframeBuildCard({
   onLookupWeapon,
   onOpenMode,
 }: Props) {
+  const loadouts = useMemo(() => buildWarframeArsenalLoadouts(guide), [guide]);
+  const [activeSlot, setActiveSlot] = useState<ArsenalSlotKey>('A');
+
+  useEffect(() => {
+    setActiveSlot('A');
+  }, [guide.id]);
+
+  const activeLoadout = loadouts.find(l => l.slot === activeSlot) ?? loadouts[0];
   const profileSplit = analyzeWarframeProfiles(guide);
+
   return (
     <article
       className="incarnon-guide-card warframe-build-card"
@@ -28,7 +42,7 @@ export function WarframeBuildCard({
           <h4>
             {guide.nameZh}（{guide.english}）
             {guide.aliases.length > 0 && (
-              <small className="wf-aliases"> 俗称：{guide.aliases.slice(0, 3).join(' / ')}</small>
+              <small className="wf-aliases"> 别名：{guide.aliases.slice(0, 2).join(' / ')}</small>
             )}
           </h4>
         </div>
@@ -41,7 +55,7 @@ export function WarframeBuildCard({
         )}
       </div>
 
-      <div className="candidate-tags" style={{marginBottom: 4}}>
+      <div className="candidate-tags" style={{marginBottom: 6}}>
         {guide.roles.map(role => (
           <span
             key={role}
@@ -50,52 +64,77 @@ export function WarframeBuildCard({
             {role}
           </span>
         ))}
+        <span className="arsenal-usage-pill">{guide.recommendedVariant.split('（')[0]}</span>
       </div>
 
-      <div className="incarnon-meta-lines">
-        <p>
-          <b>推荐版本：</b>
-          {guide.recommendedVariant}
-        </p>
-        <p>
-          <b>属性侧重：</b>
-          {guide.statPriority}
-        </p>
-      </div>
-
-      <div className="incarnon-build-box">
-        <p>
-          <b>主流配卡思路：</b>
-          {guide.buildDirection}
-        </p>
-        <div className="chips" style={{margin: '6px 0'}}>
-          {guide.coreMods.map(mod => (
-            <span key={mod}>{mod}</span>
+      {/* In-game Warframe Arsenal Config A / B / C Switcher */}
+      <div className="arsenal-panel is-warframe" data-testid="warframe-arsenal-panel">
+        <div className="arsenal-config-bar" role="tablist" aria-label="切换战甲配卡配置槽">
+          {loadouts.map(cfg => (
+            <button
+              key={cfg.slot}
+              type="button"
+              role="tab"
+              aria-selected={activeLoadout.slot === cfg.slot}
+              className={activeLoadout.slot === cfg.slot ? 'arsenal-tab is-active' : 'arsenal-tab'}
+              onClick={() => setActiveSlot(cfg.slot)}
+              data-testid={`wf-config-${cfg.slot}`}
+            >
+              <span className="arsenal-slot-letter">{cfg.slot}</span>
+              <span>{cfg.shortLabel.replace(/^配置 [A-C]\s*·\s*/, '')}</span>
+            </button>
           ))}
         </div>
-        <p>
-          <b>推荐赋能：</b>
-          {guide.arcanes}
-        </p>
-        <p>
-          <b>大嘴（Helminth）移植建议：</b>
-          {guide.helminth}
-        </p>
-        <p>
-          <b>执刑官源力石建议：</b>
-          {guide.archonShards}
-        </p>
+
+        <div className="arsenal-active-meta">
+          <span className={`element-pill wf-tone-${activeLoadout.tone}`} data-testid="wf-role-badge">
+            {activeLoadout.roleBadge}
+          </span>
+          <span className="arsenal-aura-pill">光环：{activeLoadout.aura}</span>
+          <div className="wf-stat-pills">
+            {activeLoadout.stats.map(st => (
+              <span key={st.label} className={`wf-stat-pill accent-${st.accent ?? 'mid'}`}>
+                {st.label} {st.value}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <p className="arsenal-summary-block">{activeLoadout.summary}</p>
+
+        <div className="arsenal-mod-grid" data-testid="wf-mod-grid">
+          {activeLoadout.mods.map((slot, idx) => (
+            <div key={`${activeLoadout.slot}-${slot.name}-${idx}`} className={`arsenal-mod-slot kind-${slot.kind}`}>
+              <span className="mod-slot-idx">{idx + 1}</span>
+              <strong className="mod-slot-name">{slot.name}</strong>
+              {slot.sub && <small className="mod-slot-sub">{slot.sub}</small>}
+            </div>
+          ))}
+        </div>
+
+        <div className="arsenal-arcane-bar">
+          <div className="arsenal-arcane-slot">
+            <small>赋能槽 1</small>
+            <b>✨ {activeLoadout.arcanes[0]}</b>
+          </div>
+          <div className="arsenal-arcane-slot">
+            <small>赋能槽 2</small>
+            <b>✨ {activeLoadout.arcanes[1]}</b>
+          </div>
+          <div className="arsenal-arcane-slot is-helminth">
+            <small>大嘴移植（Helminth）</small>
+            <b>🧬 {activeLoadout.helminth}</b>
+          </div>
+          <div className="arsenal-arcane-slot is-shards">
+            <small>执刑官源力石</small>
+            <b>💎 {activeLoadout.shards}</b>
+          </div>
+        </div>
       </div>
 
       <div className="build-explain-box" data-testid="warframe-profile-split">
-        <strong>⚖️ 日常 / 攻坚 / 枪刀架分流与专配建议</strong>
-        <p>{profileSplit.dailyConfig}</p>
-        <p>{profileSplit.endgameConfig}</p>
-        {profileSplit.platformConfig && <p>{profileSplit.platformConfig}</p>}
-        <p>
-          <b>专配结论：</b>
-          {profileSplit.dedicatedSlotAdvice}
-        </p>
+        <strong>⚖️ 是否需要分开配多套 / 专配建议</strong>
+        <p>{profileSplit.dedicatedSlotAdvice}</p>
       </div>
 
       {guide.recommendedWeapons.length > 0 && (
@@ -152,7 +191,6 @@ export function WarframeBuildCard({
         <a href={guide.sourceUrl} target="_blank" rel="noreferrer">
           官方 Wiki 战甲页 ↗
         </a>
-        （配卡与源力石属社区主流参考，请结合自身赋能与大嘴技能微调）
       </small>
     </article>
   );

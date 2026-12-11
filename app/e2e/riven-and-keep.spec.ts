@@ -110,8 +110,14 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('Final Fusillade');
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('钢铁清图');
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('镀层膛室');
+  await expect(page.getByTestId('weapon-arsenal-panel')).toBeVisible();
+  await expect(page.getByTestId('arsenal-element-badge')).toContainText('病毒 + 火');
+  await page.getByTestId('arsenal-config-B').click();
+  await expect(page.getByTestId('arsenal-element-badge')).toContainText('腐蚀 + 冰');
+  await expect(page.getByTestId('arsenal-arcane-slot')).toContainText('主要·霜冻');
+  await page.getByTestId('arsenal-config-A').click();
   await expect(page.getByTestId('weapon-synergy-warframes')).toBeVisible();
-  await expect(page.getByTestId('weapon-synergy-warframes')).toContainText('剧毒之触');
+  await expect(page.getByTestId('weapon-synergy-warframes')).toContainText('毒妈');
   await expect(page.getByTestId('weapon-build-explanation')).toBeVisible();
   await expect(page.getByTestId('weapon-build-explanation')).toContainText('元素逻辑');
   await expect(page.getByTestId('weapon-riven-targets')).toBeVisible();
@@ -220,7 +226,8 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('game-mode-card:mode:archimedea')).toBeVisible();
   await page.getByTestId('mode-wf-jump:mode:archimedea:Dante').click();
   await expect(page.getByTestId('warframe-build-card:wf:dante')).toBeVisible();
-  await expect(page.getByTestId('warframe-build-card:wf:dante')).toContainText('日常');
+  await page.getByTestId('warframe-build-card:wf:dante').getByTestId('wf-config-B').click();
+  await expect(page.getByTestId('warframe-build-card:wf:dante')).toContainText('翻滚防护');
 
   // Verify Companions / Archwing / Necramech tab inside #builds
   await page.getByTestId('builds-tab-companions').click();

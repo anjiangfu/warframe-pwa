@@ -1,4 +1,5 @@
 import {describe,expect,it} from 'vitest';
+import {buildWarframeArsenalLoadouts,buildWeaponArsenalLoadouts} from '../domain/arsenal-loadouts';
 import {
   GAME_MODES,
   WARFRAME_BUILDS,
@@ -8,7 +9,7 @@ import {
   findWarframeBuild,
   modeLabelToSearchKeyword,
 } from '../domain/warframe-builds';
-import {findWeaponBuildGuide} from '../domain/weapon-builds';
+import {ALL_WEAPON_BUILDS,findWeaponBuildGuide} from '../domain/weapon-builds';
 
 describe('Warframe builds, bidirectional weapon synergy, and game mode guides', () => {
   it('verifies referential integrity across all 24 Warframes, recommended weapons, and 11 game modes', () => {
@@ -54,12 +55,13 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
   });
 
   it('matches Warframes by official Chinese, English, Prime suffix, and community nicknames', () => {
-    expect(findWarframeBuild('毒妈')?.english).toBe('Saryn');
-    expect(findWarframeBuild('剧毒之触 Prime', 'Saryn Prime')?.english).toBe('Saryn');
-    expect(findWarframeBuild('小花')?.english).toBe('Wisp');
-    expect(findWarframeBuild('摸尸')?.english).toBe('Nekros');
+    expect(findWarframeBuild('毒妈')?.nameZh).toBe('毒妈');
+    expect(findWarframeBuild('剧毒之触 Prime', 'Saryn Prime')?.nameZh).toBe('毒妈');
+    expect(findWarframeBuild('小花')?.nameZh).toBe('花甲');
+    expect(findWarframeBuild('摸尸')?.nameZh).toBe('摸尸');
     expect(findWarframeBuild('加速娃')?.english).toBe('Nova');
-    expect(findWarframeBuild('', 'Kullervo')?.nameZh).toBe('库勒沃');
+    expect(findWarframeBuild('', 'Kullervo')?.nameZh).toBe('刀男');
+    expect(findWarframeBuild('库勒沃')?.english).toBe('Kullervo');
     expect(findWarframeBuild('不存在的战甲')).toBeNull();
   });
 
@@ -109,5 +111,41 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
     expect(filterWarframeBuilds('Mag')[0]?.english).toBe('Mag');
     // Jumping to "中断" must put Disruption #1 ahead of modes mentioning "中断" in missionStructure
     expect(filterGameModes('中断')[0]?.id).toBe('mode:disruption');
+  });
+
+  it('generates switchable Arsenal Config A/B(/C) loadouts for every weapon and warframe', () => {
+    for (const weapon of ALL_WEAPON_BUILDS) {
+      const cfgs = buildWeaponArsenalLoadouts(weapon);
+      expect(cfgs.length, `weapon ${weapon.id} should have >=2 configs`).toBeGreaterThanOrEqual(2);
+      expect(cfgs[0].slot).toBe('A');
+      expect(cfgs[1].slot).toBe('B');
+      for (const cfg of cfgs) {
+        expect(cfg.mods.length, `${weapon.id} config ${cfg.slot} mods`).toBeGreaterThanOrEqual(2);
+        expect(cfg.arcane.length).toBeGreaterThan(0);
+        expect(cfg.elementBadge.length).toBeGreaterThan(0);
+      }
+    }
+
+    const torid = findWeaponBuildGuide('托里德', 'Torid')!;
+    const toridCfgs = buildWeaponArsenalLoadouts(torid);
+    expect(toridCfgs).toHaveLength(3);
+    expect(toridCfgs[0].elementBadge).toContain('病毒 + 火');
+    expect(toridCfgs[1].elementBadge).toContain('腐蚀 + 冰');
+    expect(toridCfgs[1].arcane).toContain('主要·霜冻');
+
+    for (const wf of WARFRAME_BUILDS) {
+      const cfgs = buildWarframeArsenalLoadouts(wf);
+      expect(cfgs.length, `warframe ${wf.id} should have >=2 configs`).toBeGreaterThanOrEqual(2);
+      expect(cfgs[0].slot).toBe('A');
+      expect(cfgs[1].slot).toBe('B');
+      for (const cfg of cfgs) {
+        expect(cfg.mods.length).toBeGreaterThanOrEqual(2);
+        expect(cfg.arcanes[0].length).toBeGreaterThan(0);
+        expect(cfg.stats).toHaveLength(4);
+      }
+    }
+
+    const saryn = findWarframeBuild('毒妈')!;
+    expect(buildWarframeArsenalLoadouts(saryn)).toHaveLength(3);
   });
 });

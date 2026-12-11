@@ -18,11 +18,36 @@
         "侍僧掉落全部基础主/副手赋能（主要无情/死首、次要无情/死首）"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "绝对无敌", "reason": "回廊抽到必选！2 技能无敌哪怕打到 3000 级也死不了。"},
-        {"warframeEn": "Dante", "warframeZh": "但丁", "role": "全队超宏", "reason": "全队几万层超宏护盾+334 清场，连队友都保住。"},
-        {"warframeEn": "Mesa", "warframeZh": "女枪 Prime", "role": "无脑清图", "reason": "配暴击/射速王令直接把回廊当靶场打。"},
-        {"warframeEn": "Kullervo", "warframeZh": "库勒沃", "role": "刀架核弹", "reason": "配合近战王令 3+1 一刀秒全场。"},
-        {"warframeEn": "Saryn", "warframeZh": "剧毒之触 Prime", "role": "武器平台", "reason": "随便抽把武器都能靠毒液剂量+剧毒鞭笞打出爆炸伤害。"}
+        {
+          "warframeEn": "Revenant",
+          "warframeZh": "鬼甲 Prime",
+          "role": "绝对无敌",
+          "reason": "回廊抽到必选！2 技能无敌哪怕打到 3000 级也死不了。"
+        },
+        {
+          "warframeEn": "Dante",
+          "warframeZh": "但丁",
+          "role": "全队超宏",
+          "reason": "全队几万层超宏护盾+334 清场，连队友都保住。"
+        },
+        {
+          "warframeEn": "Mesa",
+          "warframeZh": "女枪 Prime",
+          "role": "无脑清图",
+          "reason": "配暴击/射速王令直接把回廊当靶场打。"
+        },
+        {
+          "warframeEn": "Kullervo",
+          "warframeZh": "刀男",
+          "role": "刀架核弹",
+          "reason": "配合近战王令 3+1 一刀秒全场。"
+        },
+        {
+          "warframeEn": "Saryn",
+          "warframeZh": "毒妈 Prime",
+          "role": "武器平台",
+          "reason": "随便抽把武器都能靠毒液剂量+剧毒鞭笞打出爆炸伤害。"
+        }
       ],
       "tips": "回廊若选到不顺手的武器，尽量优先挑自带显赫武器或强技能的战甲（女枪、但丁、库勒沃、奥克塔维亚、泽菲尔）；挖掘轮次记得带护盾/控场免得挖掘机秒爆。",
       "sourceUrl": "https://wiki.warframe.com/w/The_Circuit"
@@ -41,11 +66,36 @@
         "时光科研专属 1999 稀有赋能与佩兰/六人组高价值奖励"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Dante", "warframeZh": "但丁", "role": "团队保底", "reason": "如果只放弃 1 项战甲条件带自由甲，但丁给全队刷几万超宏防护能把整队稳稳带过！"},
-        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "不死站桩", "reason": "带催眠护盾集团卡，全队蹭无敌层数容错拉满。"},
-        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "血量与攻速", "reason": "补全队血量回复、射速与控场，尤其适合镜像防御/生存。"},
-        {"warframeEn": "Frost", "warframeZh": "冰男 Prime", "role": "罩子+超宏", "reason": "镜像防御与护送神甲，4 技能全图剥甲加超宏。"},
-        {"warframeEn": "Octavia", "warframeZh": "音甲 Prime", "role": "无视词缀", "reason": "隐身+反伤不吃烂武器池，哪怕随机武器再差也能打通。"}
+        {
+          "warframeEn": "Dante",
+          "warframeZh": "但丁",
+          "role": "团队保底",
+          "reason": "如果只放弃 1 项战甲条件带自由甲，但丁给全队刷几万超宏防护能把整队稳稳带过！"
+        },
+        {
+          "warframeEn": "Revenant",
+          "warframeZh": "鬼甲 Prime",
+          "role": "不死站桩",
+          "reason": "带催眠护盾集团卡，全队蹭无敌层数容错拉满。"
+        },
+        {
+          "warframeEn": "Wisp",
+          "warframeZh": "花甲 Prime",
+          "role": "血量与攻速",
+          "reason": "补全队血量回复、射速与控场，尤其适合镜像防御/生存。"
+        },
+        {
+          "warframeEn": "Frost",
+          "warframeZh": "冰男 Prime",
+          "role": "罩子+超宏",
+          "reason": "镜像防御与护送神甲，4 技能全图剥甲加超宏。"
+        },
+        {
+          "warframeEn": "Octavia",
+          "warframeZh": "音甲 Prime",
+          "role": "无视词缀",
+          "reason": "隐身+反伤不吃烂武器池，哪怕随机武器再差也能打通。"
+        }
       ],
       "tips": "双科研拿满核心奖励通常可以「空出 1 个限制项」（比如放弃最后那点浮印/星币档，自由选 1 个核心战甲或 1 把毕业武器如托里德/但丁/亡魂），体验会舒服十倍！",
       "sourceUrl": "https://wiki.warframe.com/w/Deep_Archimedea"
@@ -64,11 +114,36 @@
         "全游戏最稳定的内融核心与赤毒（生息精华可换赤毒）来源之一"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Nova", "warframeZh": "诺娃 Prime", "role": "加速提效", "reason": "防御/生存开加速让每波时间砍半，仲裁效率之王！"},
-        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "团队续航", "reason": "给全队极高血量与射速，大幅防止队友暴毙。"},
-        {"warframeEn": "Khora", "warframeZh": "科拉 Prime", "role": "控场刷精华", "reason": "配合贪婪穹顶高效守点并加速清怪。"},
-        {"warframeEn": "Saryn", "warframeZh": "剧毒之触 Prime", "role": "打无人机枪架", "reason": "强化武器迅速点爆仲裁无人机（注意纯技能打不到无人机！）。"},
-        {"warframeEn": "Mirage", "warframeZh": "幻影 Prime", "role": "AOE炸无人机", "reason": "配赤毒布拉玛/食人女魔/征服榴炮连人带无人机一起炸穿。"}
+        {
+          "warframeEn": "Nova",
+          "warframeZh": "诺娃 Prime",
+          "role": "加速提效",
+          "reason": "防御/生存开加速让每波时间砍半，仲裁效率之王！"
+        },
+        {
+          "warframeEn": "Wisp",
+          "warframeZh": "花甲 Prime",
+          "role": "团队续航",
+          "reason": "给全队极高血量与射速，大幅防止队友暴毙。"
+        },
+        {
+          "warframeEn": "Khora",
+          "warframeZh": "猫甲 Prime",
+          "role": "控场刷精华",
+          "reason": "配合贪婪穹顶高效守点并加速清怪。"
+        },
+        {
+          "warframeEn": "Saryn",
+          "warframeZh": "毒妈 Prime",
+          "role": "打无人机枪架",
+          "reason": "强化武器迅速点爆仲裁无人机（注意纯技能打不到无人机！）。"
+        },
+        {
+          "warframeEn": "Mirage",
+          "warframeZh": "小丑 Prime",
+          "role": "AOE炸无人机",
+          "reason": "配赤毒布拉玛/食人女魔/征服榴炮连人带无人机一起炸穿。"
+        }
       ],
       "tips": "仲裁无人机免疫战甲技能！切忌只靠纯技能甲硬刮，务必带一把范围爆炸或链式武器（如赤毒征服榴炮/布拉玛、托里德、信条弧电）秒掉无人机；萌新先用生息精华把镀层多重/异况卡换齐，战力直接起飞。",
       "sourceUrl": "https://wiki.warframe.com/w/Arbitrations"
@@ -86,11 +161,36 @@
         "额外抽选：裂罅紫卡、传奇核心、福马、3 天加成、内融核心或赤毒"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "无敌站撸", "reason": "执刑官与合一众伤害极高且不能自救，亡魂 2 技能彻底杜绝翻车！"},
-        {"warframeEn": "Rhino", "warframeZh": "犀牛 Prime", "role": "战吼秒Boss", "reason": "铁皮免疫击倒+战吼配赤毒海克/逐枭/凤殁极速秒杀执刑官。"},
-        {"warframeEn": "Wukong", "warframeZh": "悟空 Prime", "role": "前两关速通", "reason": "遇到前两关间谍/救援/破坏直接筋斗云+洞察力秒过。"},
-        {"warframeEn": "Dante", "warframeZh": "但丁", "role": "全队防暴毙", "reason": "给全队套数万超宏，杜绝野队防御目标或队友倒地失败。"},
-        {"warframeEn": "Cyte-09", "warframeZh": "赛特-09", "role": "弱点秒杀", "reason": "透视弱点+辐射元素弹药高效击穿执刑官减伤。"}
+        {
+          "warframeEn": "Revenant",
+          "warframeZh": "鬼甲 Prime",
+          "role": "无敌站撸",
+          "reason": "执刑官与合一众伤害极高且不能自救，亡魂 2 技能彻底杜绝翻车！"
+        },
+        {
+          "warframeEn": "Rhino",
+          "warframeZh": "牛甲 Prime",
+          "role": "战吼秒Boss",
+          "reason": "铁皮免疫击倒+战吼配赤毒海克/逐枭/凤殁极速秒杀执刑官。"
+        },
+        {
+          "warframeEn": "Wukong",
+          "warframeZh": "猴子 Prime",
+          "role": "前两关速通",
+          "reason": "遇到前两关间谍/救援/破坏直接筋斗云+洞察力秒过。"
+        },
+        {
+          "warframeEn": "Dante",
+          "warframeZh": "但丁",
+          "role": "全队防暴毙",
+          "reason": "给全队套数万超宏，杜绝野队防御目标或队友倒地失败。"
+        },
+        {
+          "warframeEn": "Cyte-09",
+          "warframeZh": "狙男",
+          "role": "弱点秒杀",
+          "reason": "透视弱点+辐射元素弹药高效击穿执刑官减伤。"
+        }
       ],
       "tips": "执刑官吃「伤害衰减（Damage Attenuation）」，推荐带非暴击 2000% 武器（凤殁、逐枭、奏凯）或高爆发多弹片辐射霰弹（赤毒·海克）快速压血线；打执刑官前记得清掉给它套无敌的执事。",
       "sourceUrl": "https://wiki.warframe.com/w/Archon_Hunt"
@@ -109,11 +209,36 @@
         "虚空光体（用于精炼遗物提高金/银件掉率）+ 钢铁精华（钢铁裂隙）"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Titania", "warframeZh": "蝶甲 Prime", "role": "捕获歼灭王", "reason": "配热能抽离 40 秒一局普通裂隙捕获/歼灭，全游戏最快开核桃！"},
-        {"warframeEn": "Gauss", "warframeZh": "高斯 Prime", "role": "全能速刷", "reason": "跑得飞快兼热能抽离清怪，低高难裂隙通吃。"},
-        {"warframeEn": "Volt", "warframeZh": "伏特 Prime", "role": "全队加速", "reason": "给全队开 2 技能极速冲刺，4 技能顺手清小怪。"},
-        {"warframeEn": "Wukong", "warframeZh": "悟空 Prime", "role": "稳健速通", "reason": "救援/捕获筋斗云直冲终点极度省心。"},
-        {"warframeEn": "Sevagoth", "warframeZh": "塞瓦格斯 Prime", "role": "钢铁全能生存", "reason": "打钢铁全能生存一边极速清怪一边顺手刷精华、赋能与开核桃！"}
+        {
+          "warframeEn": "Titania",
+          "warframeZh": "蝶妹 Prime",
+          "role": "捕获歼灭王",
+          "reason": "配热能抽离 40 秒一局普通裂隙捕获/歼灭，全游戏最快开核桃！"
+        },
+        {
+          "warframeEn": "Gauss",
+          "warframeZh": "高斯 Prime",
+          "role": "全能速刷",
+          "reason": "跑得飞快兼热能抽离清怪，低高难裂隙通吃。"
+        },
+        {
+          "warframeEn": "Volt",
+          "warframeZh": "电男 Prime",
+          "role": "全队加速",
+          "reason": "给全队开 2 技能极速冲刺，4 技能顺手清小怪。"
+        },
+        {
+          "warframeEn": "Wukong",
+          "warframeZh": "猴子 Prime",
+          "role": "稳健速通",
+          "reason": "救援/捕获筋斗云直冲终点极度省心。"
+        },
+        {
+          "warframeEn": "Sevagoth",
+          "warframeZh": "船长 Prime",
+          "role": "钢铁全能生存",
+          "reason": "打钢铁全能生存一边极速清怪一边顺手刷精华、赋能与开核桃！"
+        }
       ],
       "tips": "想抽稀有金件记得在招募频道组「4 满光同核桃车（Radshare）」，出金率从 10% 提到 ~34%；千万注意队友没捡满 10 个反应物前别急着在撤离点把大家强拉结算！",
       "sourceUrl": "https://wiki.warframe.com/w/Void_Fissure"
@@ -132,11 +257,36 @@
         "稀有：奥罗金催化剂/反应堆（土豆）、特殊功能槽连接器、3 天加成、传奇核心（0.18%）"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Wukong", "warframeZh": "悟空 Prime", "role": "间谍救援专武", "reason": "突击遇到间谍/救援，悟空筋斗云穿激光 + 洞察力秒解 0 失误！"},
-        {"warframeEn": "Mesa", "warframeZh": "女枪 Prime", "role": "武器限定破局", "reason": "遇到“仅限狙击/弓箭/近战”词缀？女枪直接拔 4 技能无视武器限制清场！"},
-        {"warframeEn": "Titania", "warframeZh": "蝶甲 Prime", "role": "无视武器词缀", "reason": "4 技能显赫双枪同样无视武器限定，极速过捕获/歼灭/刺杀。"},
-        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "防辐射误杀", "reason": "遇到「辐射灾害」词缀怕被队友误杀？开 2 技能彻底免疫辐射异常！"},
-        {"warframeEn": "Octavia", "warframeZh": "音甲 Prime", "role": "单刷移动防御", "reason": "隐身放槌子轻松稳过拦截/防御。"}
+        {
+          "warframeEn": "Wukong",
+          "warframeZh": "猴子 Prime",
+          "role": "间谍救援专武",
+          "reason": "突击遇到间谍/救援，悟空筋斗云穿激光 + 洞察力秒解 0 失误！"
+        },
+        {
+          "warframeEn": "Mesa",
+          "warframeZh": "女枪 Prime",
+          "role": "武器限定破局",
+          "reason": "遇到“仅限狙击/弓箭/近战”词缀？女枪直接拔 4 技能无视武器限制清场！"
+        },
+        {
+          "warframeEn": "Titania",
+          "warframeZh": "蝶妹 Prime",
+          "role": "无视武器词缀",
+          "reason": "4 技能显赫双枪同样无视武器限定，极速过捕获/歼灭/刺杀。"
+        },
+        {
+          "warframeEn": "Revenant",
+          "warframeZh": "鬼甲 Prime",
+          "role": "防辐射误杀",
+          "reason": "遇到「辐射灾害」词缀怕被队友误杀？开 2 技能彻底免疫辐射异常！"
+        },
+        {
+          "warframeEn": "Octavia",
+          "warframeZh": "音甲 Prime",
+          "role": "单刷移动防御",
+          "reason": "隐身放槌子轻松稳过拦截/防御。"
+        }
       ],
       "tips": "碰到「仅限XX武器」词缀时，带显赫武器战甲（女枪、蝶甲、但丁、库勒沃）可以直接无视限制；碰到「间谍」建议单人切悟空/洛基/弓妹打，避免野队拉警报重来。",
       "sourceUrl": "https://wiki.warframe.com/w/Sortie"
@@ -155,11 +305,36 @@
         "火卫二圣所（武装库）：但丁战甲部件、鲁沃克斯/奥诺斯蓝图与毛细管"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Kullervo", "warframeZh": "库勒沃", "role": "一刀秒爆破", "reason": "配和谐/执法者/憎恨，爆破手还没跑近就被 1 技能一刀秒杀！"},
-        {"warframeEn": "Gauss", "warframeZh": "高斯 Prime", "role": "极速跑导管", "reason": "在 4 根导管间高速奔跑插钥匙，极速射速融化爆破手。"},
-        {"warframeEn": "Mag", "warframeZh": "磁力 Prime", "role": "磁吸泡锁死", "reason": "2 技能磁吸泡直接减速并困住爆破手，配穿透武器瞬间绞杀。"},
-        {"warframeEn": "Nova", "warframeZh": "诺娃 Prime", "role": "减速+2倍易伤", "reason": "长按 4 技能大幅减慢爆破手奔跑速度并提供 2 倍易伤！"},
-        {"warframeEn": "Harrow", "warframeZh": "主教 Prime", "role": "铁链定身", "reason": "1 技能可以直接定住冲刺中的爆破手，从容爆头秒杀。"}
+        {
+          "warframeEn": "Kullervo",
+          "warframeZh": "刀男",
+          "role": "一刀秒爆破",
+          "reason": "配和谐/执法者/憎恨，爆破手还没跑近就被 1 技能一刀秒杀！"
+        },
+        {
+          "warframeEn": "Gauss",
+          "warframeZh": "高斯 Prime",
+          "role": "极速跑导管",
+          "reason": "在 4 根导管间高速奔跑插钥匙，极速射速融化爆破手。"
+        },
+        {
+          "warframeEn": "Mag",
+          "warframeZh": "磁妹 Prime",
+          "role": "磁吸泡锁死",
+          "reason": "2 技能磁吸泡直接减速并困住爆破手，配穿透武器瞬间绞杀。"
+        },
+        {
+          "warframeEn": "Nova",
+          "warframeZh": "诺娃 Prime",
+          "role": "减速+2倍易伤",
+          "reason": "长按 4 技能大幅减慢爆破手奔跑速度并提供 2 倍易伤！"
+        },
+        {
+          "warframeEn": "Harrow",
+          "warframeZh": "主教 Prime",
+          "role": "铁链定身",
+          "reason": "1 技能可以直接定住冲刺中的爆破手，从容爆头秒杀。"
+        }
       ],
       "tips": "爆破手会间歇发出红圈驱散脉冲，别贴脸站着等它清掉你身上 Buff；打爆破手强推「葬铭/努寇上毒 + 奏凯/伯斯顿/毒囊双枪/和谐/执法者」或者大嘴移植「束缚陷阱（Ensnare）」/ 专精「马杜莱/泽努里」减速！",
       "sourceUrl": "https://wiki.warframe.com/w/Disruption"
@@ -170,7 +345,7 @@
       "nameEn": "Kuva Lich, Sisters of Parvos & Technocyte Coda",
       "tier": "资源与养成",
       "unlockHint": "玄骸：土星卡西尼捕获击杀幼体；姐妹：冥王星九头蛇进最高级格拉努虚空拿 1 阶以上击杀候选者；终幕：1999 霍瓦尼亚赏金拾取杀毒 CD。",
-      "gameplay": "生成专属宿敌并决定其武器自带的「基因元素」（由你生成宿敌时所用的战甲决定！如毒妈/亡灵/圣枪=毒素，磁力/高斯/梅萨=磁力，火鸡/小花/普罗蒂娅=火焰）。通过刷宿敌占领星球攒密语、装备 3 张正确顺序的「安魂 MOD」（终幕为「杀毒 MOD」）戳破 3 条血后，前往九重天终战选择「处决（拿武器）」或「感化（可交易）」。",
+      "gameplay": "生成专属宿敌并决定其武器自带的「基因元素」（由你生成宿敌时所用的战甲决定！如毒妈/亡灵/圣枪=毒素，磁力/高斯/梅萨=磁力，火鸡/小花/茶妹=火焰）。通过刷宿敌占领星球攒密语、装备 3 张正确顺序的「安魂 MOD」（终幕为「杀毒 MOD」）戳破 3 条血后，前往九重天终战选择「处决（拿武器）」或「感化（可交易）」。",
       "missionStructure": "① 选对基因战甲生成目标武器宿敌 → ② 占领区任务收集密语/杀毒测试顺序（约 40～60 分钟）→ ③ 九重天终战节点击败宿敌领武器（重复同名武器可「效价融合」叠加至最高 60% 基因加成！）。",
       "rewards": [
         "赤毒顶级武器（赤毒·努寇微波枪、赤毒·海克、赤毒·布拉玛、赤毒·征服榴炮、赤毒·鳄神等）",
@@ -178,10 +353,30 @@
         "1999 终幕武器（终幕·横痃重炮等）+ 稀有元素幻纹"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Revenant", "warframeZh": "亡魂 Prime", "role": "终战0翻车", "reason": "5 级玄骸/姐妹抓人一摔秒脆皮，亡魂 2 技能彻底免疫伤害轻松打满终战。"},
-        {"warframeEn": "Rhino", "warframeZh": "犀牛 Prime", "role": "铁皮站撸", "reason": "铁皮免疫摔投控制，开战吼快速压死宿敌。"},
-        {"warframeEn": "Mesa", "warframeZh": "女枪 Prime", "role": "速刷格拉努", "reason": "进格拉努虚空开 4 技能 30 秒必打满击杀数召唤姐妹候选者！"},
-        {"warframeEn": "Wukong", "warframeZh": "悟空 Prime", "role": "速通捕获生成", "reason": "土星卡西尼 1 分钟一趟刷出你想要的玄骸武器幼体。"}
+        {
+          "warframeEn": "Revenant",
+          "warframeZh": "鬼甲 Prime",
+          "role": "终战0翻车",
+          "reason": "5 级玄骸/姐妹抓人一摔秒脆皮，亡魂 2 技能彻底免疫伤害轻松打满终战。"
+        },
+        {
+          "warframeEn": "Rhino",
+          "warframeZh": "牛甲 Prime",
+          "role": "铁皮站撸",
+          "reason": "铁皮免疫摔投控制，开战吼快速压死宿敌。"
+        },
+        {
+          "warframeEn": "Mesa",
+          "warframeZh": "女枪 Prime",
+          "role": "速刷格拉努",
+          "reason": "进格拉努虚空开 4 技能 30 秒必打满击杀数召唤姐妹候选者！"
+        },
+        {
+          "warframeEn": "Wukong",
+          "warframeZh": "猴子 Prime",
+          "role": "速通捕获生成",
+          "reason": "土星卡西尼 1 分钟一趟刷出你想要的玄骸武器幼体。"
+        }
       ],
       "tips": "刷宿敌武器时，若幼体头上显示的武器不是你想要的，**千万不要按 X 处决**，直接跑到终点结算——该武器会从本轮随机池剔除，保证越刷越容易出你想要的那把！",
       "sourceUrl": "https://wiki.warframe.com/w/Kuva_Lich"
@@ -200,11 +395,36 @@
         "稀有独占：布莱顿·破坏者、拉托·破坏者、炽烈步骤幻纹、奇特晶核"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Saryn", "warframeZh": "剧毒之触 Prime", "role": "ESO清图王", "reason": "大范围孢子传染全图，8 轮稳拿最高杀敌与几十万专精！"},
-        {"warframeEn": "Volt", "warframeZh": "伏特 Prime", "role": "极速电核", "reason": "高范围 4 技能瞬间电清全图，野队最受欢迎的 ESO 专精车头！"},
-        {"warframeEn": "Mirage", "warframeZh": "幻影 Prime", "role": "爆弹清图", "reason": "插集团卡「炸裂戏法」把地上的球和弹药变成连锁地雷炸穿全图！"},
-        {"warframeEn": "Rhino", "warframeZh": "犀牛 Prime", "role": "蹭车辅助", "reason": "水武器时带犀牛给队友车头吼高倍率战吼，队友清得越快你武器满级越快！"},
-        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "水武器保命", "reason": "插花加血量与攻速，带 0 级武器混车绝不倒地。"}
+        {
+          "warframeEn": "Saryn",
+          "warframeZh": "毒妈 Prime",
+          "role": "ESO清图王",
+          "reason": "大范围孢子传染全图，8 轮稳拿最高杀敌与几十万专精！"
+        },
+        {
+          "warframeEn": "Volt",
+          "warframeZh": "电男 Prime",
+          "role": "极速电核",
+          "reason": "高范围 4 技能瞬间电清全图，野队最受欢迎的 ESO 专精车头！"
+        },
+        {
+          "warframeEn": "Mirage",
+          "warframeZh": "小丑 Prime",
+          "role": "爆弹清图",
+          "reason": "插集团卡「炸裂戏法」把地上的球和弹药变成连锁地雷炸穿全图！"
+        },
+        {
+          "warframeEn": "Rhino",
+          "warframeZh": "牛甲 Prime",
+          "role": "蹭车辅助",
+          "reason": "水武器时带犀牛给队友车头吼高倍率战吼，队友清得越快你武器满级越快！"
+        },
+        {
+          "warframeEn": "Wisp",
+          "warframeZh": "花甲 Prime",
+          "role": "水武器保命",
+          "reason": "插花加血量与攻速，带 0 级武器混车绝不倒地。"
+        }
       ],
       "tips": "去 ESO 水武器时，**把身上已经满级的其他武器全部卸掉**（只带 1 把要练的武器），这样队友分给你的 75% 武器经验全部 100% 灌进这一把武器里，速度直接翻三倍！",
       "sourceUrl": "https://wiki.warframe.com/w/Sanctuary_Onslaught"
@@ -222,10 +442,30 @@
         "利润收割者：全游戏最快刷星币（现金）来源 + 索拉里斯声望圣环"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Volt", "warframeZh": "伏特 Prime", "role": "三傻/大蜘蛛核心", "reason": "三傻第一核心：电盾同时加成指挥官增幅器破盾与绝路 Prime 秒关节！"},
-        {"warframeEn": "Harrow", "warframeZh": "主教 Prime", "role": "三傻免磁暴", "reason": "4 技能精准挡住夜灵破关节后的磁力尖啸，并给队友拉满暴率。"},
-        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "护气球+射速", "reason": "1 技能奶满夜灵气球防爆，同时提速输出。"},
-        {"warframeEn": "Rhino", "warframeZh": "犀牛 Prime", "role": "新手稳健输出", "reason": "铁皮免疫磁力与击倒，带战吼稳打三傻与大蜘蛛。"}
+        {
+          "warframeEn": "Volt",
+          "warframeZh": "电男 Prime",
+          "role": "三傻/大蜘蛛核心",
+          "reason": "三傻第一核心：电盾同时加成指挥官增幅器破盾与绝路 Prime 秒关节！"
+        },
+        {
+          "warframeEn": "Harrow",
+          "warframeZh": "主教 Prime",
+          "role": "三傻免磁暴",
+          "reason": "4 技能精准挡住夜灵破关节后的磁力尖啸，并给队友拉满暴率。"
+        },
+        {
+          "warframeEn": "Wisp",
+          "warframeZh": "花甲 Prime",
+          "role": "护气球+射速",
+          "reason": "1 技能奶满夜灵气球防爆，同时提速输出。"
+        },
+        {
+          "warframeEn": "Rhino",
+          "warframeZh": "牛甲 Prime",
+          "role": "新手稳健输出",
+          "reason": "铁皮免疫磁力与击倒，带战吼稳打三傻与大蜘蛛。"
+        }
       ],
       "tips": "现在如果只想要「赋能·充沛」但不想背三傻机制，也可以把平时刷钢铁/圣所多出来的垃圾赋能拿去解剖圣所找「洛德」分解成【赋能微粒】抽夜灵赋能包，同样能稳出充沛！",
       "sourceUrl": "https://wiki.warframe.com/w/Eidolon_Hydrolyst"
@@ -244,11 +484,36 @@
         "钢铁精华与额外 MOD 碎片"
       ],
       "recommendedWarframes": [
-        {"warframeEn": "Nekros", "warframeZh": "冥河夜神 Prime", "role": "尸体摸尸+54%", "reason": "必带 1 号位！配切割近战分尸还能多摸一次。"},
-        {"warframeEn": "Khora", "warframeZh": "科拉 Prime", "role": "穹顶增掉+65%", "reason": "与亡灵完美叠加！贪婪穹顶卡住洞口一鞭清屏。"},
-        {"warframeEn": "Hydroid", "warframeZh": "水男 Prime", "role": "触手增掉+100%", "reason": "贪夺触角高达 +100% 增掉，单人或双人刷材超好用（与猫甲二选一，均可与亡灵叠加）。"},
-        {"warframeEn": "Nova", "warframeZh": "诺娃 Prime", "role": "加速送怪", "reason": "轻按 4 技能加速全场怪物跑进死胡同，单位时间掉率直接翻倍！"},
-        {"warframeEn": "Wisp", "warframeZh": "幽灵 Prime", "role": "回血+攻速", "reason": "4 号位补生存与攻速，避免挂机刷材减员。"}
+        {
+          "warframeEn": "Nekros",
+          "warframeZh": "摸尸 Prime",
+          "role": "尸体摸尸+54%",
+          "reason": "必带 1 号位！配切割近战分尸还能多摸一次。"
+        },
+        {
+          "warframeEn": "Khora",
+          "warframeZh": "猫甲 Prime",
+          "role": "穹顶增掉+65%",
+          "reason": "与亡灵完美叠加！贪婪穹顶卡住洞口一鞭清屏。"
+        },
+        {
+          "warframeEn": "Hydroid",
+          "warframeZh": "水男 Prime",
+          "role": "触手增掉+100%",
+          "reason": "贪夺触角高达 +100% 增掉，单人或双人刷材超好用（与猫甲二选一，均可与亡灵叠加）。"
+        },
+        {
+          "warframeEn": "Nova",
+          "warframeZh": "诺娃 Prime",
+          "role": "加速送怪",
+          "reason": "轻按 4 技能加速全场怪物跑进死胡同，单位时间掉率直接翻倍！"
+        },
+        {
+          "warframeEn": "Wisp",
+          "warframeZh": "花甲 Prime",
+          "role": "回血+攻速",
+          "reason": "4 号位补生存与攻速，避免挂机刷材减员。"
+        }
       ],
       "tips": "同伴记得带【寻宝猎犬 / 笑猫（Smeeta）或 任意野兽配「资源拾取者（Resourceful Retriever）」MOD】，稳定触发 18% 概率掉落翻倍；再去中继站蹭一个祝福（资源掉率 +25%）收益更香！",
       "sourceUrl": "https://wiki.warframe.com/w/Resources"

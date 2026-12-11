@@ -1,4 +1,8 @@
 import {useEffect,useMemo,useState} from 'react';
+import {
+  buildWeaponArsenalLoadouts,
+  type ArsenalSlotKey,
+} from '../domain/arsenal-loadouts';
 import {analyzeWeaponBuildProfile} from '../domain/build-theory';
 import {INCARNON_SLOT_LABELS} from '../domain/incarnon-guides';
 import {
@@ -11,6 +15,7 @@ import {
   type WeaponBuildGuide,
   type WeaponVariantItem,
 } from '../domain/weapon-builds';
+import {evaluateWeaponKeep} from '../domain/weapon-keep';
 
 interface Props {
   guide: WeaponBuildGuide;
@@ -32,16 +37,16 @@ const STAR_DISPOSITION_PRESETS: Array<{label: string; value: number}> = [
 
 function archetypeEyebrow(guide: WeaponBuildGuide): string {
   const slotZh = INCARNON_SLOT_LABELS[guide.slot];
-  if (guide.isInferred) return `📐 通用面板推演配卡 & 版本建议 · ${slotZh}`;
+  if (guide.isInferred) return `📐 通用面板推演配卡 · ${slotZh}`;
   switch (guide.archetype) {
     case 'prime':
-      return `👑 P 版优先配卡指南 · ${slotZh} · ${guide.weaponClass}`;
+      return `👑 P 版优先 · ${slotZh} · ${guide.weaponClass}`;
     case 'adversary':
-      return `☢ 赤毒/信条/终幕配卡指南 · ${slotZh} · ${guide.weaponClass}`;
+      return `☢ 赤毒/信条/终幕 · ${slotZh} · ${guide.weaponClass}`;
     case 'incarnon':
-      return `⚡ 灵化之源进化 & 配卡指南 · ${slotZh} · ${guide.weaponClass}`;
+      return `⚡ 灵化之源 · ${slotZh} · ${guide.weaponClass}`;
     default:
-      return `★ 强力特色武器配卡指南 · ${slotZh} · ${guide.weaponClass}`;
+      return `★ 特色强力武器 · ${slotZh} · ${guide.weaponClass}`;
   }
 }
 
@@ -61,14 +66,19 @@ export function WeaponBuildCard({
   onOpenRiven,
   onOpenWarframe,
 }: Props) {
+  const loadouts = useMemo(() => buildWeaponArsenalLoadouts(guide), [guide]);
+  const [activeSlot, setActiveSlot] = useState<ArsenalSlotKey>('A');
   const [rivenLayout, setRivenLayout] = useState<RivenRollLayout>('3+1');
   const [customDisp, setCustomDisp] = useState<number | null>(null);
   const [dispInput, setDispInput] = useState<string>('');
 
   useEffect(() => {
+    setActiveSlot('A');
     setCustomDisp(null);
     setDispInput('');
   }, [guide.id, liveOmegaAttenuation]);
+
+  const activeLoadout = loadouts.find(l => l.slot === activeSlot) ?? loadouts[0];
 
   const testId = !compact
     ? 'wiki-incarnon-guide-card'
@@ -77,6 +87,15 @@ export function WeaponBuildCard({
       : `weapon-build-card:${guide.id}`;
   const synergyWarframes = findSynergisticWarframesForWeapon(guide.nameZh, guide.english, guide.slot);
   const profileAnalysis = analyzeWeaponBuildProfile(guide);
+  const keepHint = useMemo(() => {
+    if (!compact) return null;
+    const ev = evaluateWeaponKeep(guide.nameZh, guide.english, {
+      isPrime: guide.archetype === 'prime',
+    });
+    const shortReason = ev.reasons[0] ?? ev.headline;
+    return {verdict: ev.verdict, badge: ev.badge, shortReason};
+  }, [compact, guide.nameZh, guide.english, guide.archetype]);
+
   const rivenPlan = useMemo(
     () =>
       computeRecommendedRivenTargets({
@@ -97,10 +116,21 @@ export function WeaponBuildCard({
       <div className="console-card-head" style={{marginBottom: 4}}>
         <div>
           <p className="eyebrow">{archetypeEyebrow(guide)}</p>
-          <h4>
-            {guide.nameZh}
-            {guide.english && guide.english !== guide.nameZh ? `（${guide.english}）` : ''}
-          </h4>
+          <div className="weapon-title-row">
+            <h4>
+              {guide.nameZh}
+              {guide.english && guide.english !== guide.nameZh ? `（${guide.english}）` : ''}
+            </h4>
+            {keepHint && (
+              <span
+                className={`keep-inline-pill verdict-${keepHint.verdict}`}
+                title={keepHint.shortReason}
+                data-testid="weapon-keep-inline-pill"
+              >
+                {keepHint.badge}
+              </span>
+            )}
+          </div>
         </div>
         <div className="wiki-detail-actions">
           {onLookupWeapon && (
@@ -119,33 +149,102 @@ export function WeaponBuildCard({
         </div>
       </div>
 
-      <div className="candidate-tags" style={{marginBottom: 4}}>
+      <div className="candidate-tags" style={{marginBottom: 6}}>
         {guide.scenarios.map(sc => (
           <span key={sc} className="tag-focus">
             适用：{sc}
           </span>
         ))}
+        {guide.progenitorElement && (
+          <span className="variant-tag is-adversary">基因：{guide.progenitorElement}</span>
+        )}
         {guide.isInferred && <span className="tag-pref">面板自动推演</span>}
       </div>
 
-      <p className="incarnon-summary">{guide.scenarioSummary}</p>
+      {/* In-game Arsenal Config A / B / C Switcher */}
+      <div className="arsenal-panel" data-testid="weapon-arsenal-panel">
+        <div className="arsenal-config-bar" role="tablist" aria-label="切换武器配卡配置槽">
+          {loadouts.map(cfg => (
+            <button
+              key={cfg.slot}
+              type="button"
+              role="tab"
+              aria-selected={activeLoadout.slot === cfg.slot}
+              className={activeLoadout.slot === cfg.slot ? 'arsenal-tab is-active' : 'arsenal-tab'}
+              onClick={() => setActiveSlot(cfg.slot)}
+              data-testid={`arsenal-config-${cfg.slot}`}
+            >
+              <span className="arsenal-slot-letter">{cfg.slot}</span>
+              <span>{cfg.shortLabel.replace(/^配置 [A-C]\s*·\s*/, '')}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="arsenal-active-meta">
+          <span className={`element-pill tone-${activeLoadout.elementTone}`} data-testid="arsenal-element-badge">
+            {activeLoadout.elementBadge}
+          </span>
+          <span className="arsenal-usage-pill">{activeLoadout.usageBadge}</span>
+          <span className="arsenal-summary-line">{activeLoadout.summary}</span>
+        </div>
+
+        <div className="arsenal-mod-grid" data-testid="arsenal-mod-grid">
+          {activeLoadout.mods.map((slot, idx) => (
+            <div key={`${activeLoadout.slot}-${slot.name}-${idx}`} className={`arsenal-mod-slot kind-${slot.kind}`}>
+              <span className="mod-slot-idx">{idx + 1}</span>
+              <strong className="mod-slot-name">{slot.name}</strong>
+              {slot.sub && <small className="mod-slot-sub">{slot.sub}</small>}
+            </div>
+          ))}
+        </div>
+
+        <div className="arsenal-arcane-bar">
+          <div className="arsenal-arcane-slot" data-testid="arsenal-arcane-slot">
+            <small>赋能槽</small>
+            <b>✨ {activeLoadout.arcane}</b>
+          </div>
+          {activeLoadout.exilus && (
+            <div className="arsenal-arcane-slot is-exilus">
+              <small>特殊功能槽</small>
+              <b>⚙ {activeLoadout.exilus}</b>
+            </div>
+          )}
+          <div className="arsenal-arcane-slot is-riven">
+            <small>紫卡洗词</small>
+            <b>💎 {guide.rivenPriority}</b>
+          </div>
+        </div>
+      </div>
+
+      <p className="incarnon-summary" style={{marginTop: 6}}>{guide.scenarioSummary}</p>
 
       <div className="incarnon-meta-lines">
         <p>
           <b>推荐投入版本：</b>
           {guide.recommendedVariant}
         </p>
-        {guide.progenitorElement && (
-          <p>
-            <b>推荐基因元素（玄骸/姐妹/终幕）：</b>
-            {guide.progenitorElement}
-          </p>
-        )}
         <p>
           <b>获取途径：</b>
           {guide.obtainHint}
         </p>
       </div>
+
+      {guide.evolutions && guide.evolutions.length > 0 && (
+        <div className="incarnon-evo-box">
+          <strong>
+            ⚡ 灵化进化 4 档参考（对照官方 Wiki{guide.unverified ? ' · 部分待核验' : ''}）
+          </strong>
+          <ul>
+            {guide.evolutions.map(evo => (
+              <li key={evo.tier}>
+                <b>{evo.tier}：</b>
+                <span className="incarnon-evo-pick">{evo.pick}</span>
+                <small> — {evo.reason}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {guide.variants.length > 0 && (
         <div className="weapon-variants-box" data-testid="weapon-variants-box">
@@ -173,48 +272,11 @@ export function WeaponBuildCard({
         </div>
       )}
 
-      {guide.evolutions && guide.evolutions.length > 0 && (
-        <div className="incarnon-evo-box">
-          <strong>
-            灵化进化参考（进化条目对照官方 Wiki{guide.unverified ? ' · 部分待核验' : ''}）
-          </strong>
-          <ul>
-            {guide.evolutions.map(evo => (
-              <li key={evo.tier}>
-                <b>{evo.tier}：</b>
-                <span className="incarnon-evo-pick">{evo.pick}</span>
-                <small> — {evo.reason}</small>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="incarnon-build-box">
-        <p>
-          <b>{guide.isInferred ? '通用配卡方向：' : '主流配卡流派：'}</b>
-          {guide.buildDirection}
-        </p>
-        <div className="chips" style={{margin: '6px 0'}}>
-          {guide.coreMods.map(mod => (
-            <span key={mod}>{mod}</span>
-          ))}
-        </div>
-        <p>
-          <b>推荐赋能：</b>
-          {guide.arcane}
-        </p>
-        <p>
-          <b>紫卡洗词方向：</b>
-          {guide.rivenPriority}
-        </p>
-      </div>
-
       {rivenPlan.supported && (
         <div className="riven-target-box" data-testid="weapon-riven-targets">
           <div className="console-card-head">
             <strong>
-              💎 紫卡推荐词条数值参考（满级 8 级 · {rivenPlan.rollLayout === '3+1' ? '3正1负' : '2正1负'} · 倾向{' '}
+              💎 紫卡推荐词条数值（满级 8 级 · {rivenPlan.rollLayout === '3+1' ? '3正1负' : '2正1负'} · 倾向{' '}
               {rivenPlan.dispositionValue.toFixed(2)}x）
             </strong>
             <div className="ws-fissure-filters" role="group" aria-label="切换紫卡正负结构">
@@ -316,10 +378,6 @@ export function WeaponBuildCard({
               </li>
             )}
           </ul>
-
-          <small className="microcopy">
-            注：普通版与 Prime/赤毒/信条变体倾向不同，且 DE 每约 3 个月随新 Prime 调整裂罅倾向；本区间按当前倾向系数套用官方公式实时重算。
-          </small>
         </div>
       )}
 
@@ -330,10 +388,6 @@ export function WeaponBuildCard({
           {profileAnalysis.elementChoice}
         </p>
         <p>
-          <b>日常 vs 攻坚微调：</b>
-          {profileAnalysis.dailyVsEndgame}
-        </p>
-        <p>
           <b>是否需要专门配战甲：</b>
           {profileAnalysis.dedicatedPairVerdict}
         </p>
@@ -341,9 +395,7 @@ export function WeaponBuildCard({
 
       {synergyWarframes.length > 0 && (
         <div className="weapon-variants-box" data-testid="weapon-synergy-warframes">
-          <strong>
-            🧬 适配枪架 / 刀架战甲（点击直看战甲配卡）
-          </strong>
+          <strong>🧬 适配枪架 / 刀架战甲（点击直看战甲配卡）</strong>
           <ul>
             {synergyWarframes.map(wf => (
               <li key={wf.warframeId}>
@@ -376,17 +428,15 @@ export function WeaponBuildCard({
           <>
             由 WFCD 实时面板与官方同族变体表推演 ·{' '}
             <a href={guide.sourceUrl} target="_blank" rel="noreferrer">
-              查看官方 Wiki 核对细节 ↗
+              官方 Wiki 核对 ↗
             </a>
-            （如有专属集团卡或特殊机制，建议结合 B站/Overframe 微调）
           </>
         ) : (
           <>
             版本核验：{WEAPON_BUILD_META.checkedAt} ·{' '}
             <a href={guide.sourceUrl} target="_blank" rel="noreferrer">
-              官方 Wiki 页面 ↗
+              官方 Wiki ↗
             </a>
-            （配卡与赋能属社区主流参考，具体极化可按战甲与手感灵活替换）
           </>
         )}
       </small>
