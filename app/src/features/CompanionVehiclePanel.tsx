@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {
   COMPANION_CATEGORY_FILTERS,
   COMPANION_VEHICLE_ENTRIES,
@@ -8,12 +8,18 @@ import {
 } from '../domain/build-theory';
 
 interface Props {
+  initialQuery?: string;
   onLookupWiki?: (query: string) => void;
 }
 
-export function CompanionVehiclePanel({onLookupWiki}: Props) {
-  const [query, setQuery] = useState('');
+export function CompanionVehiclePanel({initialQuery = '', onLookupWiki}: Props) {
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<'all' | CompanionCategory>('all');
+
+  useEffect(() => {
+    setQuery(initialQuery);
+    setCategory('all');
+  }, [initialQuery]);
 
   const rows = useMemo(() => filterCompanionVehicles(query, category), [query, category]);
 

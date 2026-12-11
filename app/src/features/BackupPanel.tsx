@@ -6,7 +6,7 @@ import {parseImport,exportBackup,originalBytes,BACKUP_LIMITS,type ImportPreview}
 export function download(data:BlobPart,name:string,type='application/json'){
  const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
-export function BackupPanel({provider,repo,profiles,active,onRestored,onError}:{provider:DataProvider;repo:Repository;profiles:ProfileDocument[];active?:ProfileDocument;onRestored:(p:ProfileDocument)=>void;onError:(s:string)=>void}){
+export function BackupPanel({provider,repo,profiles,active,onRestored,onError}:{provider:Pick<DataProvider,'getCatalog'>;repo:Repository;profiles:ProfileDocument[];active?:ProfileDocument;onRestored:(p:ProfileDocument)=>void;onError:(s:string)=>void}){
  const [preview,setPreview]=useState<ImportPreview>();const [target,setTarget]=useState('new');const [revision,setRevision]=useState<number|null>(null);const [newId,setNewId]=useState(()=>crypto.randomUUID());const [busy,setBusy]=useState(false);const [confirmed,setConfirmed]=useState(false);
  async function read(file:File){setPreview(undefined);setConfirmed(false);try{if(file.size>BACKUP_LIMITS.fileBytes)throw Error('完整备份超过8 MiB上限');const next=await parseImport(new Uint8Array(await file.arrayBuffer()),file.name,provider);setPreview(next);setTarget('new');setRevision(null);setNewId(crypto.randomUUID());}catch(e){onError(String(e));}}
  function exportCurrent(){if(!active)return;try{const text=exportBackup(active,provider.getCatalog().catalogVersion);download(text,`天诺档案_${active.name}.json`);}catch(e){onError('备份未生成：'+String(e));}}

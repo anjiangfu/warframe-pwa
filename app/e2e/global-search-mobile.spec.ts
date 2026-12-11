@@ -1,42 +1,48 @@
 import {expect,test} from '@playwright/test';
 
-test('Ctrl+K global search jumps across modules, protects dirty forms, and mobile viewports have zero horizontal overflow', async ({
+test('Ctrl+K modern global search, legacy route redirects, cache cleanup, and mobile zero overflow', async ({
   page,
 }) => {
+  // Legacy #tree route smoothly redirects to modern #builds hub
   await page.goto('/#tree');
-  await page.getByRole('button', {name: '使用 MR12 模板创建档案'}).click();
-  await expect(page.getByRole('heading', {name: '你的七条养成路线'})).toBeVisible();
+  await expect(page.getByTestId('builds-hub-page')).toBeVisible();
 
-  // Open via Ctrl+K and jump to Goal Assistant
+  // Open via Ctrl+K and jump directly to a Warframe build card
   await page.keyboard.press('Control+k');
   await expect(page.getByTestId('global-search-modal')).toBeVisible();
-  await page.getByTestId('global-search-input').fill('毒囊双枪');
-  await page.getByTestId('search-hit:goal:goal:dual-toxocyst').click();
-  await expect(page.getByRole('heading', {name: '通用目标助手'})).toBeVisible();
-  await expect(page.getByLabel('当前目标', {exact: true})).toHaveValue('goal:dual-toxocyst');
+  await page.getByTestId('global-search-input').fill('毒妈');
+  await page.getByTestId('search-hit:wf:wf:saryn').click();
+  await expect(page.getByTestId('warframe-build-card:wf:saryn')).toBeVisible();
 
-  // Dirty form protection blocks search navigation and preserves unsaved input
-  await page.getByLabel('1999声望点数', {exact: true}).fill('8888');
+  // Create a local profile on #profile and test dirty form protection + cache cleanup button
+  await page.getByTestId('nav-profile').click();
+  await page.getByRole('button', {name: '快速创建个人档案'}).click();
+  await expect(page.getByTestId('clear-online-caches-btn')).toBeVisible();
+
+  // Dirty form protection blocks global search navigation and preserves unsaved input
+  const nameInput = page.getByLabel('档案名称', {exact: true});
+  const originalName = await nameInput.inputValue();
+  await nameInput.fill('未保存测试名称');
   await page.getByTestId('global-search-trigger').click();
-  await page.getByTestId('global-search-input').fill('六人组');
-  await page.getByTestId('search-hit:syndicate:syndicate:hex').click();
+  await page.getByTestId('global-search-input').fill('毒妈');
+  await page.getByTestId('search-hit:wf:wf:saryn').click();
   await expect(page.getByRole('alert')).toContainText('未保存');
-  await expect(page.getByLabel('1999声望点数', {exact: true})).toHaveValue('8888');
+  await expect(nameInput).toHaveValue('未保存测试名称');
 
-  // Clear dirty input and jump to Prime Equipment inside Relics page
-  await page.getByLabel('1999声望点数', {exact: true}).fill('');
-  await page.getByTestId('global-search-trigger').click();
-  await page.getByTestId('global-search-input').fill('Burston Prime');
-  const firstRelicHit = page.locator('[data-testid^="search-hit:equipment:"]').first();
-  await expect(firstRelicHit).toBeVisible();
-  await firstRelicHit.click();
-  await expect(page.getByRole('heading', {name: '虚空遗物'})).toBeVisible();
-  await expect(page.getByRole('region', {name: '装备关联奖励'})).toBeVisible();
+  // Restore form value and test online cache cleanup without deleting profile
+  await nameInput.fill(originalName);
+  await page.getByTestId('clear-online-caches-btn').click();
+  await expect(page.getByTestId('cache-clear-status')).toContainText('已清理百科');
+  await expect(nameInput).toHaveValue(originalName);
 
-  // Verify zero horizontal overflow on 360px and 412px mobile viewports across key pages & global search modal
+  // Legacy #relics route smoothly redirects to #wiki
+  await page.goto('/#relics');
+  await expect(page.getByTestId('live-wiki-input')).toBeVisible();
+
+  // Verify zero horizontal overflow on 360px and 412px mobile viewports across all 4 primary routes & search modal
   for (const width of [360, 412]) {
     await page.setViewportSize({width, height: 860});
-    for (const hash of ['#console', '#tree', '#relics']) {
+    for (const hash of ['#console', '#wiki', '#builds', '#profile']) {
       await page.goto('/' + hash);
       await page.waitForTimeout(150);
       const overflow = await page.evaluate(
@@ -47,7 +53,7 @@ test('Ctrl+K global search jumps across modules, protects dirty forms, and mobil
 
     await page.getByTestId('global-search-trigger').click();
     await expect(page.getByTestId('global-search-modal')).toBeVisible();
-    await page.getByTestId('global-search-input').fill('福马');
+    await page.getByTestId('global-search-input').fill('托里德');
     const modalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     );

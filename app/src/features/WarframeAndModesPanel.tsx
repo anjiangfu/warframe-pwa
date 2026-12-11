@@ -25,11 +25,19 @@ export interface WarframePanelFocus {
 
 interface Props {
   initialFocus?: WarframePanelFocus | null;
+  hideSecondarySubtabs?: boolean;
+  onSubtabChange?: (next: 'builds' | 'modes' | 'companions' | 'workshop') => void;
   onLookupWiki?: (query: string) => void;
   onOpenWeaponBuild?: (weaponQuery: string) => void;
 }
 
-export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponBuild}: Props) {
+export function WarframeAndModesPanel({
+  initialFocus,
+  hideSecondarySubtabs = false,
+  onSubtabChange,
+  onLookupWiki,
+  onOpenWeaponBuild,
+}: Props) {
   const [subtab, setSubtab] = useState<'builds' | 'modes' | 'companions' | 'workshop'>(
     initialFocus?.subtab ?? 'builds',
   );
@@ -62,16 +70,21 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
     [modeQuery, modeTier],
   );
 
+  function switchSubtab(next: 'builds' | 'modes' | 'companions' | 'workshop') {
+    setSubtab(next);
+    onSubtabChange?.(next);
+  }
+
   function jumpToWarframe(warframeEn: string) {
     setWfQuery(warframeEn);
     setWfRole('all');
-    setSubtab('builds');
+    switchSubtab('builds');
   }
 
   function jumpToMode(modeName: string) {
     setModeQuery(modeLabelToSearchKeyword(modeName));
     setModeTier('all');
-    setSubtab('modes');
+    switchSubtab('modes');
   }
 
   return (
@@ -100,7 +113,7 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
             role="tab"
             aria-selected={subtab === 'builds'}
             aria-pressed={subtab === 'builds'}
-            onClick={() => setSubtab('builds')}
+            onClick={() => switchSubtab('builds')}
             data-testid="wf-subtab-builds"
           >
             🛡 战甲配卡与枪/刀架 ({WARFRAME_BUILDS.length})
@@ -110,31 +123,35 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
             role="tab"
             aria-selected={subtab === 'modes'}
             aria-pressed={subtab === 'modes'}
-            onClick={() => setSubtab('modes')}
+            onClick={() => switchSubtab('modes')}
             data-testid="wf-subtab-modes"
           >
             🧭 核心玩法模式 ({GAME_MODES.length})
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={subtab === 'companions'}
-            aria-pressed={subtab === 'companions'}
-            onClick={() => setSubtab('companions')}
-            data-testid="wf-subtab-companions"
-          >
-            🐾 同伴/曲翼/机甲 ({COMPANION_VEHICLE_ENTRIES.length})
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={subtab === 'workshop'}
-            aria-pressed={subtab === 'workshop'}
-            onClick={() => setSubtab('workshop')}
-            data-testid="wf-subtab-workshop"
-          >
-            🎓 配卡教学工坊
-          </button>
+          {!hideSecondarySubtabs && (
+            <>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={subtab === 'companions'}
+                aria-pressed={subtab === 'companions'}
+                onClick={() => switchSubtab('companions')}
+                data-testid="wf-subtab-companions"
+              >
+                🐾 同伴/曲翼/机甲 ({COMPANION_VEHICLE_ENTRIES.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={subtab === 'workshop'}
+                aria-pressed={subtab === 'workshop'}
+                onClick={() => switchSubtab('workshop')}
+                data-testid="wf-subtab-workshop"
+              >
+                🎓 配卡教学工坊
+              </button>
+            </>
+          )}
         </div>
       </div>
 

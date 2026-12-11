@@ -28,13 +28,17 @@ import type {PinnedWikiTarget} from '../storage/pinned-targets-store';
 import {CnDropsPanel} from './CnDropsPanel';
 import {PatchFreshnessBar} from './PatchFreshnessBar';
 import {RivenEvaluatorPanel,type RivenPrefill} from './RivenEvaluatorPanel';
-import {WarframeAndModesPanel,type WarframePanelFocus} from './WarframeAndModesPanel';
 import {WarframeBuildCard} from './WarframeBuildCard';
 import {WeaponBuildCard} from './WeaponBuildCard';
-import {WeaponKeepPanel,type WeaponKeepFocus} from './WeaponKeepPanel';
+import type {BuildsHubTab} from './BuildsHubPage';
+
+export type WikiTabId = 'items' | 'drops' | 'riven' | 'helminth';
 
 interface Props {
   initialFocus?: WikiFocus;
+  initialTab?: WikiTabId;
+  initialRivenPrefill?: RivenPrefill | null;
+  initialHelminthQuery?: string;
   db?: PlannerDB;
   online: boolean;
   worldState?: WorldStateSnapshot | null;
@@ -43,6 +47,7 @@ interface Props {
   onPinTarget: (target: PinnedWikiTarget) => void;
   onUnpinTarget: (id: string) => void;
   onOpenConsole: () => void;
+  onOpenBuilds?: (target: {tab: BuildsHubTab; query?: string; keepMode?: 'keep' | 'builds'}) => void;
 }
 
 const QUICK_QUERIES = ['托里德', 'Rhino', 'Grendel', 'Orokin Cell', 'Burston Prime', 'Forma'];
@@ -50,6 +55,9 @@ const HELMINTH_TAGS = ['all', '增伤', '回蓝', '剥甲', '聚怪', '生存', 
 
 export function LiveWikiPage({
   initialFocus,
+  initialTab = 'items',
+  initialRivenPrefill = null,
+  initialHelminthQuery = '',
   db,
   online,
   worldState = null,
@@ -58,12 +66,11 @@ export function LiveWikiPage({
   onPinTarget,
   onUnpinTarget,
   onOpenConsole,
+  onOpenBuilds,
 }: Props) {
-  const [tab, setTab] = useState<'items' | 'drops' | 'warframes' | 'riven' | 'keep' | 'helminth'>('items');
+  const [tab, setTab] = useState<WikiTabId>(initialTab);
   const [dropsPrefillQuery, setDropsPrefillQuery] = useState('');
-  const [rivenPrefill, setRivenPrefill] = useState<RivenPrefill | null>(null);
-  const [wfPanelFocus, setWfPanelFocus] = useState<WarframePanelFocus | null>(null);
-  const [weaponKeepFocus, setWeaponKeepFocus] = useState<WeaponKeepFocus | null>(null);
+  const [rivenPrefill, setRivenPrefill] = useState<RivenPrefill | null>(initialRivenPrefill);
   const [query, setQuery] = useState(initialFocus?.query ?? '');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -78,7 +85,7 @@ export function LiveWikiPage({
   const [dropsError, setDropsError] = useState('');
 
   // Helminth tab state
-  const [helminthQuery, setHelminthQuery] = useState('');
+  const [helminthQuery, setHelminthQuery] = useState(initialHelminthQuery);
   const [helminthTag, setHelminthTag] = useState('all');
 
   useEffect(() => {
@@ -191,21 +198,26 @@ export function LiveWikiPage({
   const guides = selectedItem ? buildExternalGuideLinks(selectedItem) : null;
   const isPinned = selectedItem ? pinnedIds.has('wiki:' + selectedItem.id) : false;
 
-  const openWarframeGuide = useCallback((warframeQuery: string, subtab: 'builds' | 'modes' = 'builds') => {
-    setWfPanelFocus(prev => ({subtab, query: warframeQuery, nonce: (prev?.nonce ?? 0) + 1}));
-    setTab('warframes');
-  }, []);
+  const openWarframeGuide = useCallback(
+    (warframeQuery: string, subtab: 'builds' | 'modes' = 'builds') => {
+      if (onOpenBuilds) {
+        onOpenBuilds({tab: subtab === 'modes' ? 'modes' : 'warframes', query: warframeQuery});
+      } else {
+        void runSearch(warframeQuery);
+      }
+    },
+    [onOpenBuilds, runSearch],
+  );
 
   const openWeaponBuildGuide = useCallback(
     (weaponQuery: string) => {
-      if (findWeaponBuildGuide(weaponQuery, weaponQuery)) {
-        setWeaponKeepFocus(prev => ({mode: 'builds', query: weaponQuery, nonce: (prev?.nonce ?? 0) + 1}));
-        setTab('keep');
+      if (onOpenBuilds && findWeaponBuildGuide(weaponQuery, weaponQuery)) {
+        onOpenBuilds({tab: 'weapons', keepMode: 'builds', query: weaponQuery});
       } else {
         void runSearch(weaponQuery);
       }
     },
-    [runSearch],
+    [onOpenBuilds, runSearch],
   );
 
   return (
@@ -242,24 +254,6 @@ export function LiveWikiPage({
             data-testid="wiki-tab-drops"
           >
             全中文掉落表
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'warframes'}
-            onClick={() => setTab('warframes')}
-            data-testid="wiki-tab-warframes"
-          >
-            战甲/同伴与配卡教学
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'keep'}
-            onClick={() => setTab('keep')}
-            data-testid="wiki-tab-keep"
-          >
-            留卖与全武器配卡
           </button>
           <button
             type="button"
@@ -734,14 +728,6 @@ export function LiveWikiPage({
 
       {tab === 'drops' && <CnDropsPanel db={db} online={online} initialQuery={dropsPrefillQuery} />}
 
-      {tab === 'warframes' && (
-        <WarframeAndModesPanel
-          initialFocus={wfPanelFocus}
-          onLookupWiki={term => void runSearch(term)}
-          onOpenWeaponBuild={openWeaponBuildGuide}
-        />
-      )}
-
       {tab === 'riven' && (
         <RivenEvaluatorPanel
           key={rivenPrefill ? `${rivenPrefill.weaponName}:${rivenPrefill.weaponKind}:${rivenPrefill.disposition}` : 'default'}
@@ -749,24 +735,6 @@ export function LiveWikiPage({
           online={online}
           prefill={rivenPrefill}
           onLookupWeapon={term => void runSearch(term)}
-        />
-      )}
-
-      {tab === 'keep' && (
-        <WeaponKeepPanel
-          initialFocus={weaponKeepFocus}
-          onLookupWeapon={term => void runSearch(term)}
-          onOpenWarframe={wf => openWarframeGuide(wf, 'builds')}
-          onOpenRiven={(weaponEnglish, slot) => {
-            const dictHit = findRivenWeapon(weaponEnglish);
-            setRivenPrefill({
-              weaponName: weaponEnglish,
-              weaponKind: slot === 'melee' ? 'melee' : 'gun',
-              rivenCategory: dictHit?.type ?? (slot === 'melee' ? 'melee' : slot === 'secondary' ? 'pistol' : 'rifle'),
-              disposition: null,
-            });
-            setTab('riven');
-          }}
         />
       )}
 

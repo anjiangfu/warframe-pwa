@@ -51,7 +51,7 @@ export function validateProfile(value:unknown):asserts value is ProfileDocument 
 }
 export function bytesToBase64(bytes:Uint8Array):string {let result='';for(let i=0;i<bytes.length;i+=16384)result+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(result);}
 export function originalBytes(original:Original):Uint8Array {return Uint8Array.from(atob(original.base64),c=>c.charCodeAt(0));}
-export async function parseImport(bytes:Uint8Array,name:string,provider:DataProvider):Promise<ImportPreview>{
+export async function parseImport(bytes:Uint8Array,name:string,provider:Pick<DataProvider,'getCatalog'>):Promise<ImportPreview>{
  if(bytes.length>BACKUP_LIMITS.fileBytes)fail('备份文件过大（上限8 MiB）');
  let raw:unknown;try{raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{fail('JSON损坏或文字编码无效');}
  const obj=record(raw,'存档');const c=provider.getCatalog();

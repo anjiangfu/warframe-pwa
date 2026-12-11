@@ -43,7 +43,7 @@ export type CandidateSourceKind =
   | 'worldstate-timed';
 
 export interface ConsoleNavTarget {
-  page: 'assistant' | 'tree' | 'crafting' | 'syndicates' | 'relics' | 'materials' | 'backup';
+  page: 'assistant' | 'tree' | 'crafting' | 'syndicates' | 'relics' | 'materials' | 'backup' | 'wiki' | 'builds';
   id?: string;
 }
 
@@ -280,7 +280,7 @@ export function buildConsoleCandidates(
           credibilityLabel: 'WFCD 实时世界状态',
           expiry: vt.expiry,
           unknowns: ['请核对自身杜卡德金币与中继站段位限制'],
-          navTarget: {page: 'relics'},
+          navTarget: {page: 'wiki'},
         });
       }
     }

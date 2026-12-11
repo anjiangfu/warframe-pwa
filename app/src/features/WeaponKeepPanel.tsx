@@ -27,6 +27,7 @@ export interface WeaponKeepFocus {
 
 interface Props {
   initialFocus?: WeaponKeepFocus | null;
+  defaultMode?: 'keep' | 'builds';
   onLookupWeapon?: (query: string) => void;
   onOpenRiven?: (weaponEnglish: string, slot: IncarnonSlot) => void;
   onOpenWarframe?: (warframeEnglish: string) => void;
@@ -39,8 +40,14 @@ const GROUP_TABS: {id: KeepFilterGroup; label: string}[] = [
   {id: 'incarnons', label: `⚡ 灵化之源 (${WEAPON_KEEP_CATALOG.incarnons.length})`},
 ];
 
-export function WeaponKeepPanel({initialFocus, onLookupWeapon, onOpenRiven, onOpenWarframe}: Props) {
-  const [mode, setMode] = useState<'keep' | 'builds'>(initialFocus?.mode ?? 'keep');
+export function WeaponKeepPanel({
+  initialFocus,
+  defaultMode = 'keep',
+  onLookupWeapon,
+  onOpenRiven,
+  onOpenWarframe,
+}: Props) {
+  const [mode, setMode] = useState<'keep' | 'builds'>(initialFocus?.mode ?? defaultMode);
   const [checkInput, setCheckInput] = useState('');
   const [group, setGroup] = useState<KeepFilterGroup>('all');
 

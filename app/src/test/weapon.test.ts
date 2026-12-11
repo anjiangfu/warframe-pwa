@@ -1,9 +1,6 @@
 import 'fake-indexeddb/auto';
 import {afterEach,expect,it} from 'vitest';
 import Dexie from 'dexie';
-import {createElement} from 'react';
-import {renderToStaticMarkup} from 'react-dom/server';
-import {WeaponAssistant} from '../features/WeaponAssistant';
 import {LocalProvider} from '../catalog/provider';
 import {newProfile,parseImport,exportBackup,validateProfile} from '../storage/imports';
 import {Repository,openDatabase} from '../storage/db';
@@ -21,7 +18,6 @@ it('verified Chinese and English names are searchable and a test-only second ent
  for(const q of ['苦栓','Pathos Clamps','瑶丛','Yao Shrub','延凡草','EEVANI'])expect(searchGuides(catalog,q).some(x=>x.kind==='material')).toBe(true);
  const fake=structuredClone(catalog) as WeaponCatalog;fake.weapons.push({...fake.weapons[0],id:'weapon:fixture',name:'仅测试条目',english:'Fixture Pistol',stages:fake.weapons[0].stages.map((s,i)=>({...s,id:'fixture:'+i}))});
  const second=new LocalProvider(undefined,fake).getWeaponCatalog();expect(searchGuides(second,'Fixture Pistol')).toContainEqual({kind:'weapon',id:'weapon:fixture',label:'仅测试条目（Fixture Pistol）'});expect(catalog.weapons).toHaveLength(2);
- const onlyFake={...fake,weapons:[fake.weapons.at(-1)!]};const html=renderToStaticMarkup(createElement(WeaponAssistant,{catalog:onlyFake,profile:newProfile(tree,'fixture','测试档',false),mutate:async()=>true,onError:()=>{}}));expect(html).toContain('Fixture Pistol');expect(html).toContain('仅测试条目');
 });
 it('old profiles read unknown without mutation or progress inferred from old done nodes',()=>{
  const p=newProfile(tree,'one','旧档',true),before=structuredClone(p);expect(progressOf(p,id)).toEqual({owned:null,adapterOwned:null,installed:null,currentStageId:null,stages:{}});expect(progressOf(p,id)).toEqual(progressOf(p,id));expect(p).toEqual(before);
@@ -30,7 +26,7 @@ it('old profiles read unknown without mutation or progress inferred from old don
 it('new state saves, isolates profiles and roundtrips every field with shared stock and no automatic material deduction',async()=>{
  const name='pilot-'+crypto.randomUUID();dbs.push(name);const db=await openDatabase(name),repo=new Repository(db);
  try{const one=newProfile(tree,'one','甲',true),two=newProfile(tree,'two','乙',false);await repo.create(one);await repo.create(two);editWeaponProgress(one,id,s=>{s.installed=true;s.currentStageId='dual-toxocyst:iii';s.stages['dual-toxocyst:iii']='done';});one.stock['material:pathos-clamp']=0;one.notes.torid='保留';const saved=await repo.save(one,0);
- expect(saved.stock.credits).toBeNull();expect(saved.stock['material:pathos-clamp']).toBe(0);expect(progressOf((await repo.get('two'))!,id).installed).toBeNull();const markup=renderToStaticMarkup(createElement(WeaponAssistant,{catalog,profile:saved,mutate:async()=>true,onError:()=>{}}));expect(markup.includes('查看进化 IV的条件与操作')).toBe(true);const preview=await parseImport(new TextEncoder().encode(exportBackup(saved,tree.catalogVersion)),'新档.json',provider);const restored=await repo.restore(preview,'three',null);expect({...restored,id:saved.id,revision:saved.revision}).toEqual(saved);
+ expect(saved.stock.credits).toBeNull();expect(saved.stock['material:pathos-clamp']).toBe(0);expect(progressOf((await repo.get('two'))!,id).installed).toBeNull();const preview=await parseImport(new TextEncoder().encode(exportBackup(saved,tree.catalogVersion)),'新档.json',provider);const restored=await repo.restore(preview,'three',null);expect({...restored,id:saved.id,revision:saved.revision}).toEqual(saved);
  await db.meta.put({key:'writeBarrier',value:{target:'future'}});await expect(repo.save(saved,saved.revision)).rejects.toThrow('更新');expect(await repo.get('one')).toEqual(saved);
  }finally{db.close();}
 });

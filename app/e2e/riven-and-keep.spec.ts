@@ -168,8 +168,10 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('riven-roll-summary')).toBeVisible();
   await expect(page.getByTestId('riven-grade')).toContainText('S');
 
-  // Verify Arsenal Cleanup / Weapon Keep tab
-  await page.getByTestId('wiki-tab-keep').click();
+  // Verify dedicated Builds & Playbook bottom-nav hub (#builds) -> Arsenal Cleanup & Weapon Builds
+  await page.getByTestId('nav-builds').click();
+  await expect(page.getByTestId('builds-hub-page')).toBeVisible();
+  await page.getByTestId('keep-subtab-cleanup').click();
   await page.getByTestId('weapon-keep-input').fill('断骨剑');
   await expect(page.getByTestId('weapon-keep-verdict')).toContainText('切勿误卖');
   await expect(page.getByTestId('weapon-keep-verdict')).toContainText('战争之剑');
@@ -197,6 +199,7 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('incarnon-guide-card:incarnon:ceramic-dagger')).toBeVisible();
 
   // Verify non-curated weapon in LiveWiki automatically displays Prime variant recommendation & stat-inferred build
+  await page.getByTestId('nav-wiki').click();
   await page.getByTestId('wiki-tab-items').click();
   await page.getByTestId('live-wiki-input').fill('狂鲨');
   await page.getByTestId('live-wiki-submit').click();
@@ -204,29 +207,30 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('Tiberon Prime');
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('面板自动推演');
 
-  // Verify Warframe builds, gun/melee platforms, and Game Modes tab + cross-jumps
-  await page.getByTestId('wiki-tab-warframes').click();
+  // Verify Warframe builds, gun/melee platforms, and Game Modes tabs inside #builds + cross-jumps
+  await page.getByTestId('nav-builds').click();
+  await page.getByTestId('builds-tab-warframes').click();
   await expect(page.getByTestId('warframe-modes-panel')).toBeVisible();
   await page.getByTestId('wf-role-刀架').click();
   await expect(page.getByTestId('warframe-build-card:wf:kullervo')).toBeVisible();
   await expect(page.getByTestId('warframe-build-card:wf:kullervo')).toContainText('和谐');
 
-  await page.getByTestId('wf-subtab-modes').click();
+  await page.getByTestId('builds-tab-modes').click();
   await page.getByTestId('mode-tier-终局周常').click();
   await expect(page.getByTestId('game-mode-card:mode:archimedea')).toBeVisible();
   await page.getByTestId('mode-wf-jump:mode:archimedea:Dante').click();
   await expect(page.getByTestId('warframe-build-card:wf:dante')).toBeVisible();
   await expect(page.getByTestId('warframe-build-card:wf:dante')).toContainText('日常');
 
-  // Verify Companions / Archwing / Necramech sub-tab
-  await page.getByTestId('wf-subtab-companions').click();
+  // Verify Companions / Archwing / Necramech tab inside #builds
+  await page.getByTestId('builds-tab-companions').click();
   await expect(page.getByTestId('companion-vehicle-panel')).toBeVisible();
   await page.getByTestId('comp-cat-necramech').click();
   await expect(page.getByTestId('companion-card:veh:voidrig')).toBeVisible();
   await expect(page.getByTestId('companion-card:veh:mausolon')).toBeVisible();
 
-  // Verify interactive Build Theory Workshop sub-tab
-  await page.getByTestId('wf-subtab-workshop').click();
+  // Verify interactive Build Theory Workshop tab inside #builds
+  await page.getByTestId('builds-tab-workshop').click();
   await expect(page.getByTestId('build-workshop-panel')).toBeVisible();
   await page.getByTestId('ws-toggle-strip').click();
   await expect(page.getByTestId('workshop-weapon-result')).toContainText('腐蚀 + 冰');
@@ -235,22 +239,24 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await page.getByTestId('workshop-tab-playbook').click();
   await expect(page.getByTestId('workshop-playbook-view')).toContainText('独立乘区铁律');
 
-  // Verify mobile 360px and 412px zero horizontal overflow across all wiki tabs and new sub-tabs
+  // Verify mobile 360px and 412px zero horizontal overflow across #wiki, #builds, and #profile
   for (const width of [360, 412]) {
     await page.setViewportSize({width, height: 860});
+    await page.getByTestId('nav-wiki').click();
     await page.getByTestId('wiki-tab-riven').click();
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-    await page.getByTestId('wiki-tab-keep').click();
+    await page.getByTestId('nav-builds').click();
+    await page.getByTestId('builds-tab-weapons').click();
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-    await page.getByTestId('wiki-tab-warframes').click();
+    await page.getByTestId('builds-tab-warframes').click();
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-    await page.getByTestId('wf-subtab-companions').click();
+    await page.getByTestId('builds-tab-companions').click();
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-    await page.getByTestId('wf-subtab-workshop').click();
+    await page.getByTestId('builds-tab-workshop').click();
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
   }
