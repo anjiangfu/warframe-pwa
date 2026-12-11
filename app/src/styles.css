@@ -509,3 +509,20 @@
 .wf-modes-row{display:grid;gap:6px;font-size:12px;color:var(--muted)}
 :root[data-theme="light"] .warframe-build-card{border-left-color:#c2870a}
 :root[data-theme="light"] .game-mode-card{border-left-color:#5b4cc4}
+.companion-guide-card{border-left-color:#3ec9a7}
+.build-explain-box{background:#0b1e28;border:1px dashed #2e5d6b;border-radius:8px;padding:10px 12px;display:grid;gap:5px;font-size:12px;color:#c2dce6;line-height:1.65}
+.build-explain-box strong{color:#7ee3d2;font-size:13px}
+.build-explain-box p{margin:0}
+.build-explain-box b{color:#eaf7ff}
+.workshop-step-list{display:grid;gap:8px}
+.workshop-step-item{background:#091422;border:1px solid #223a50;border-radius:8px;padding:10px 12px;display:grid;gap:4px;font-size:12px;color:#c0d6e6}
+.workshop-step-item p{margin:0}
+.workshop-mod-line{color:#e6f4ff;font-size:13px}
+.workshop-why{color:#bdd3e4}
+.workshop-step-item small{color:var(--muted)}
+:root[data-theme="light"] .companion-guide-card{border-left-color:#0f766e}
+:root[data-theme="light"] .build-explain-box{background:#eef8f6;border-color:#8ec5bc;color:#25454a}
+:root[data-theme="light"] .build-explain-box strong{color:#0f6c64}
+:root[data-theme="light"] .build-explain-box b,:root[data-theme="light"] .workshop-mod-line{color:#0f2235}
+:root[data-theme="light"] .workshop-step-item{background:#ffffff;border-color:#d2dfec;color:#30475e}
+:root[data-theme="light"] .workshop-why{color:#354e66}

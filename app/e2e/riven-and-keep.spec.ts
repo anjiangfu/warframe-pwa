@@ -112,6 +112,8 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('镀层膛室');
   await expect(page.getByTestId('weapon-synergy-warframes')).toBeVisible();
   await expect(page.getByTestId('weapon-synergy-warframes')).toContainText('剧毒之触');
+  await expect(page.getByTestId('weapon-build-explanation')).toBeVisible();
+  await expect(page.getByTestId('weapon-build-explanation')).toContainText('元素逻辑');
 
   // Jump straight to Riven evaluator with Torid prefilled (including exact omegaAttenuation 1.25)
   await page.getByTestId('wiki-open-riven-btn').click();
@@ -205,8 +207,26 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('game-mode-card:mode:archimedea')).toBeVisible();
   await page.getByTestId('mode-wf-jump:mode:archimedea:Dante').click();
   await expect(page.getByTestId('warframe-build-card:wf:dante')).toBeVisible();
+  await expect(page.getByTestId('warframe-build-card:wf:dante')).toContainText('日常');
 
-  // Verify mobile 360px and 412px zero horizontal overflow on Riven, Keep, Warframe Builds, and Modes
+  // Verify Companions / Archwing / Necramech sub-tab
+  await page.getByTestId('wf-subtab-companions').click();
+  await expect(page.getByTestId('companion-vehicle-panel')).toBeVisible();
+  await page.getByTestId('comp-cat-necramech').click();
+  await expect(page.getByTestId('companion-card:veh:voidrig')).toBeVisible();
+  await expect(page.getByTestId('companion-card:veh:mausolon')).toBeVisible();
+
+  // Verify interactive Build Theory Workshop sub-tab
+  await page.getByTestId('wf-subtab-workshop').click();
+  await expect(page.getByTestId('build-workshop-panel')).toBeVisible();
+  await page.getByTestId('ws-toggle-strip').click();
+  await expect(page.getByTestId('workshop-weapon-result')).toContainText('腐蚀 + 冰');
+  await page.getByTestId('workshop-tab-warframe').click();
+  await expect(page.getByTestId('workshop-warframe-result')).toContainText('枪架');
+  await page.getByTestId('workshop-tab-playbook').click();
+  await expect(page.getByTestId('workshop-playbook-view')).toContainText('独立乘区铁律');
+
+  // Verify mobile 360px and 412px zero horizontal overflow across all wiki tabs and new sub-tabs
   for (const width of [360, 412]) {
     await page.setViewportSize({width, height: 860});
     await page.getByTestId('wiki-tab-riven').click();
@@ -218,7 +238,10 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
     await page.getByTestId('wiki-tab-warframes').click();
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
-    await page.getByTestId('wf-subtab-modes').click();
+    await page.getByTestId('wf-subtab-companions').click();
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+    await page.getByTestId('wf-subtab-workshop').click();
     await page.waitForTimeout(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
   }

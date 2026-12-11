@@ -1,0 +1,285 @@
+{
+  "catalogVersion": "2026.12.11.1",
+  "checkedAt": "2026-12-11",
+  "sourceUrl": "https://wiki.warframe.com/w/Companions",
+  "note": "覆盖同伴 2.0（不朽复活 + 羁绊 MOD + 独立兽爪武器）后的主流守护、生物同伴、同伴武器，以及曲翼（鞘翅/阿梅莎）与殁世机甲（虚空锐将/远古钩铳/玛索隆）核心配卡。",
+  "entries": [
+    {
+      "id": "comp:nautilus-prime",
+      "category": "sentinel",
+      "categoryZh": "守护与机械",
+      "nameZh": "鹦鹉螺 Prime",
+      "english": "Nautilus Prime",
+      "recommendedVariant": "鹦鹉螺 Prime（自带「冰冻激光 Prime」，当前版本综合第一聚怪输出守护！）",
+      "role": "全图聚怪 + 高频输出 + 羁绊增益挂件",
+      "summary": "同伴 2.0 最大赢家之一！专属指令「群集（Cordon）」每几秒就把周围一大群敌人直接拉聚成一个球，配合「复式羁绊」减冷却实现高频无限聚怪，再装「冰冻激光 Prime」甚至能自己把钢铁小怪清光。",
+      "coreMods": [
+        "群集（Cordon，核心灵魂：范围强力聚怪！）+ 突击模式（Assault Mode）",
+        "复式羁绊（Manifold Bond，必带：技能附带武器全异常且杀异常怪极速刷冷却！）",
+        "传染羁绊（Contagious Bond，击杀后全屏扩散异常）+ 复生羁绊（Duplex Bond，花蓝分身产能量球）",
+        "强化羁绊（Reinforced Bond，护盾 ≥1200 给战甲白嫖 +60% 射速！）+ 韧性羁绊（Tenacious Bond，武器暴率 ≥50% 给战甲全武器白嫖 +1.2x 暴伤！）",
+        "吸取（Vacuum）+ 动物本能 Prime（Primed Animal Instinct）+ 护盾充能 / 计算重定向（撑过 1200 护盾门槛）"
+      ],
+      "weaponPair": "强烈首选自带的【冰冻激光 Prime（Verglas Prime）】；想纯粹打多异常减冷却也可用【塔齐克 / 赫尔斯特伦】。",
+      "whyItWorks": "算术逻辑：「计算重定向」把护盾拉过 1200 触发「强化羁绊（+60% 射速）」；冰冻激光配暴率卡破 50% 触发「韧性羁绊（+1.2x 暴伤）」；复式羁绊让「群集」不断拉怪并给怪群挂 4～5 种异常！",
+      "sourceUrl": "https://wiki.warframe.com/w/Nautilus/Prime"
+    },
+    {
+      "id": "comp:diriga",
+      "category": "sentinel",
+      "categoryZh": "守护与机械",
+      "nameZh": "迪里加",
+      "english": "Diriga",
+      "recommendedVariant": "迪里加（Diriga · 商城直接买蓝图，零门槛第一自动上毒机）",
+      "role": "全自动范围上毒 + 异况超量发动机",
+      "summary": "近战与异况超量武器最爱的省心挂件！专属指令「电弧线圈（Arc Coil）」每几秒电击周围 7 个敌人，配合「复式羁绊」会把同伴武器上配的所有元素异常（病毒/磁力/辐射/冰/火）全部自动挂满周围敌人！",
+      "coreMods": [
+        "电弧线圈（Arc Coil，必带：自动群电周围敌人）",
+        "复式羁绊（Manifold Bond，灵魂必带：让电弧线圈同步挂上同伴武器所有元素异常！）",
+        "神秘羁绊（Mystic Bond，连放 5 次技能送战甲 1 次免费 0 蓝耗技能！）或 复生羁绊（Duplex Bond）",
+        "强化羁绊（Reinforced Bond，+60% 射速）+ 计算重定向（撑护盾 ≥1200）",
+        "吸取（Vacuum）+ 动物本能 Prime + 重生 Prime（Primed Regen）+ 守护者（Guardian，破盾瞬间补满战甲护盾）"
+      ],
+      "weaponPair": "推荐【爆燃喷射器/塔齐克（Tazicor）】或【冰冻激光 Prime】配尽可能多种 60/60 复合元素（如病毒+辐射+磁力+电）最大化复式羁绊异况数。",
+      "whyItWorks": "不用带突击模式开枪（甚至不抢击杀），单靠电弧线圈+复式羁绊就能让你周围所有怪常驻 5～7 种异常，近战「异况超量」和枪械「镀层才能/精通/弹头」直接吃满增伤！",
+      "sourceUrl": "https://wiki.warframe.com/w/Diriga"
+    },
+    {
+      "id": "comp:sister-hound",
+      "category": "sentinel",
+      "categoryZh": "守护与机械",
+      "nameZh": "姐妹猎犬（机械狗）",
+      "english": "Hound (Sisters of Parvos)",
+      "recommendedVariant": "帕尔沃斯姐妹猎犬（带「协同展望 Synergized Prospectus」+「无效审计 Null Audit」）",
+      "role": "全图自动挂异常 + 偷卓越者光环",
+      "summary": "高难钢铁与深层科研隐藏神宠！「协同展望」发射自动跟踪弹跳火花球，配合「复式羁绊」一秒铺满全屏 6 种以上异常；「无效审计」还能直接偷走卓越者的无敌/减速/火焰光环为己所用！",
+      "coreMods": [
+        "协同展望（Synergized Prospectus，全图追踪火花上毒核心）+ 无效审计（Null Audit，偷卓越者光环）",
+        "复式羁绊（Manifold Bond，火花球同步挂满全部武器异常+狂刷 CD）",
+        "传染羁绊（Contagious Bond）+ 复生羁绊（Duplex Bond，分身一起放火花产蓝球！）",
+        "强化羁绊（Reinforced Bond）+ 重定向/链接护盾（撑过 1200 护盾）",
+        "取回（Fetch）+ 动物本能 Prime + 合成解构（Synth Deconstruct，挂异常怪死后 25% 掉血球配合均衡点永动回蓝！）"
+      ],
+      "weaponPair": "配猎犬自带近战武器（如巴塔滕/拉库滕），堆满 4～5 种不同元素+高触发，配合复式羁绊全屏上毒。",
+      "whyItWorks": "「协同展望 + 复式羁绊 + 合成解构」三位一体：既给全屏敌人上满 6 种异常，又疯狂产血球喂给战甲的「均衡点」实现无限回蓝，比守护覆盖范围更大！",
+      "sourceUrl": "https://wiki.warframe.com/w/Hound_(Companion)"
+    },
+    {
+      "id": "comp:panzer-vulpaphyla",
+      "category": "beast",
+      "categoryZh": "生物同伴",
+      "nameZh": "铁甲狐帕菲拉（病毒狐狸）",
+      "english": "Panzer Vulpaphyla",
+      "recommendedVariant": "魔胎之境「儿子」处合成的铁甲狐帕菲拉（自带永生不死幼体机制）",
+      "role": "永不真死 + 全图自动挂病毒 + 18% 双倍掉落 + 1.2x 暴伤",
+      "summary": "最省心的生物宠物天花板！自带「病毒羽刺」持续给全屏敌人挂满病毒易伤（让你的武器可以直接解放卡位去配腐蚀冰或纯火！），血量归零后变幼体悬停在你肩上继续吸物与放病毒，30 秒自动满血复活，且能插野兽专属「资源拾取者」双倍掉落！",
+      "coreMods": [
+        "病毒羽刺（Viral Quills，核心：自动全图挂病毒孢子）+ 铁甲回溯（Panzer Devolution，不死幼体复活）",
+        "资源拾取者（Resourceful Retriever，必带：18% 概率掉落资源直接翻倍！）",
+        "韧性羁绊（Tenacious Bond，配合兽爪插满级「咬合」暴率 >50%，给战甲全武器白嫖 +1.2x 暴伤！）",
+        "强化羁绊（Reinforced Bond，若配高盾战甲+链接重定向 >1200 盾可再嫖 +60% 射速）",
+        "取回（Fetch）+ 动物本能 Prime + 合成解构（Synth Deconstruct，产血球）+ 烈士共生（Martyr Symbiosis，替主人挡致命伤春哥！）"
+      ],
+      "weaponPair": "配合独立槽位【铁甲狐利爪（Panzer Claws）】，必插「咬合（Bite）」触发韧性羁绊 +1.2x 暴伤。",
+      "whyItWorks": "带一只病毒狐狸 = 全图免费病毒易伤 + 战甲全武器白嫖 +1.2x 暴伤 + 18% 资源双倍 + 替死春哥 + 永不断吸取，日常与钢铁双全能！",
+      "sourceUrl": "https://wiki.warframe.com/w/Panzer_Vulpaphyla"
+    },
+    {
+      "id": "comp:smeeta-beast",
+      "category": "beast",
+      "categoryZh": "生物同伴",
+      "nameZh": "柴郡库娃（笑猫）/ 寻宝野兽通用",
+      "english": "Smeeta Kavat / Retriever Beasts",
+      "recommendedVariant": "同伴 2.0 改版后：所有野兽均可插「资源拾取者」；柴郡猫保留「魅力」+「顽皮」",
+      "role": "刷材料/刷星币双倍 + 1.2x 暴伤挂件",
+      "summary": "⚠️ 重要版本更新（同伴 2.0）：曾经笑猫独占的双倍掉落已拆分为通用野兽 MOD——「资源拾取者（Resourceful Retriever，18% 资源翻倍）」、「忠诚拾取者（Loyal Retriever，13% 资源+星币双翻倍）」、「富贵拾取者（Prosperous Retriever，18% 星币翻倍）」。柴郡库娃依然很好用，自带「魅力（Charm）」提供暴率/无消耗/稀有资源等随机增益。",
+      "coreMods": [
+        "资源拾取者（Resourceful Retriever，刷材料）或 富贵拾取者（刷大蜘蛛/指数星币）",
+        "魅力（Charm，柴郡猫专属）+ 顽皮（Mischief，隐身保命）",
+        "韧性羁绊（Tenacious Bond，配合兽爪「咬合」白嫖 +1.2x 暴伤！）",
+        "复生羁绊（Duplex Bond，花蓝分身产能量球）+ 取回（Fetch）+ 动物本能 Prime",
+        "链接生命力 / 链接重定向（按战甲血盾选）+ 领袖包（Pack Leader，近战砍一下把宠物奶满并加超宏！）"
+      ],
+      "weaponPair": "独立兽爪槽必插「咬合（Bite）」让暴击率突破 50%，常驻激活韧性羁绊！",
+      "whyItWorks": "打利润收割者刷星币带「富贵拾取者」，日常刷电池/塑钢/钢铁精华带「资源拾取者」，不管选笑猫、柴犬（切萨犬还能额外摸尸体！）还是病毒狐都能吃满。",
+      "sourceUrl": "https://wiki.warframe.com/w/Resourceful_Retriever"
+    },
+    {
+      "id": "comp:verglas-prime",
+      "category": "companion-weapon",
+      "categoryZh": "同伴武器与爪",
+      "nameZh": "冰冻激光 Prime",
+      "english": "Verglas Prime",
+      "recommendedVariant": "冰冻激光 Prime（Verglas Prime · 鹦鹉螺 Prime 自带，全游戏第一输出守护武器）",
+      "role": "守护主力输出 / 激活韧性羁绊（+1.2x 暴伤）",
+      "summary": "面板堪比玩家主武器（光束高射速+高触发+足够撑过 50% 暴击率！）！装上「致命延迟」破 50% 暴率就能让守护永久激活「韧性羁绊（给玩家全武器 +1.2x 暴伤）」，同时自身配爆炸/病毒火清钢铁怪比不少普通步枪还快。",
+      "coreMods": [
+        "致命延迟（Critical Delay，必带：把冰冻激光 Prime 暴率拉过 50% 激活韧性羁绊 +1.2x 暴伤！）",
+        "分裂膛室（Split Chamber，注意：守护武器不能插镀层 MOD，用常规多重/基伤卡！）",
+        "膛线（Serration）+ 弱点感应（Vital Sense）",
+        "卑劣加速（Vile Acceleration）或 撕裂 Prime（Primed Shred，穿透+射速）",
+        "【输出清图】地狱火+剧毒（配自带冰出爆炸+毒或病毒+火）+ 60/60 冰冻/电击（触发传染羁绊全屏炸！）"
+      ],
+      "weaponPair": "最搭【鹦鹉螺 Prime】或【迪里加】；哪怕你的守护只用来当挂件，只要它拿着超过 50% 暴率的冰冻激光 Prime，你身上所有主/副/近战就永久白嫖 +1.2x 最终暴击倍率！",
+      "whyItWorks": "⚠️ 避坑：守护武器**不能装备镀层 MOD（Galvanized）**，请用普通分裂膛室/膛线；冰冻激光 Prime 基础暴率 14%，单插致命延迟为 42% 尚未满 50% 韧性羁绊门槛，无紫卡想稳定白嫖 +1.2x 暴伤可选【火神狙击枪（Vulklok，35% 基础暴率插致命延迟直接破百）】或【铁甲狐/野兽利爪插满级咬合】！",
+      "sourceUrl": "https://wiki.warframe.com/w/Verglas_Prime"
+    },
+    {
+      "id": "comp:tazicor-helstrum",
+      "category": "companion-weapon",
+      "categoryZh": "同伴武器与爪",
+      "nameZh": "塔齐克 / 赫尔斯特伦（纯上毒工具枪）",
+      "english": "Tazicor / Helstrum",
+      "recommendedVariant": "塔齐克（Tazicor · 链式光束）或 赫尔斯特伦（Helstrum · 范围微型导弹）",
+      "role": "全自动多元素上毒机（喂复式羁绊与异况超量）",
+      "summary": "如果你不想让守护抢人头，只想让它以最高效率把 4～6 种异常挂到全图敌人身上并狂刷「复式羁绊」冷却，这两把工具枪最合适：塔齐克光束能自动连锁多人，赫尔斯特伦齐射范围导弹自带爆炸范围挂异常。",
+      "coreMods": [
+        "分裂膛室（Split Chamber）+ 义警武装（Vigilante Armaments，堆多重与套装暴击升阶）",
+        "卑劣加速（Vile Acceleration）+ 撕裂 Prime（Primed Shred）",
+        "4 张 60/60 元素卡（组出 病毒 + 火焰 或 腐蚀 + 冰冻，尽量凑齐多种独立异常！）",
+        "辐射装填（Radiated Reload）+ 磁力能力（Magnetic Capacity，再白加辐射与磁力两种异常！）",
+        "步枪才能（Rifle Aptitude，拉高触发率）"
+      ],
+      "weaponPair": "绝配【迪里加】的电弧线圈或【鹦鹉螺 Prime】的群集 +「复式羁绊」，一发技能直接把枪上配的 5～6 种异常全部打到怪群脸上！",
+      "whyItWorks": "纯上毒工具枪完全不需要堆基伤与双暴，8 个槽位全部用来塞**多重、射速、触发率与尽量多种不同元素**，就能让主手镀层异况与近战异况超量收益翻倍。",
+      "sourceUrl": "https://wiki.warframe.com/w/Tazicor"
+    },
+    {
+      "id": "comp:beast-claws",
+      "category": "companion-weapon",
+      "categoryZh": "同伴武器与爪",
+      "nameZh": "野兽利爪（同伴 2.0 独立武器槽）",
+      "english": "Beast Claws",
+      "recommendedVariant": "同伴 2.0 全面拆出独立兽爪槽，自带姿势 MOD 与 8 格输出/元素卡位！",
+      "role": "稳定激活韧性羁绊（+1.2x 暴伤）+ 宠物自动破甲/清怪",
+      "summary": "同伴 2.0 后，猫、狗、狐帕菲拉的爪子独立成一把武器！最核心的作用是插满级「咬合（Bite，+330% 暴率与暴伤）」让任意野兽暴率轻松突破 50%，从而**稳定常驻激活主槽的「韧性羁绊（全武器 +1.2x 最终暴伤）」**，同时还能自由配病毒/腐蚀/切割甚至传染羁绊！",
+      "coreMods": [
+        "姿势槽：平衡姿态（Balanced Posture）或 狂热姿态（Frenzied Posture，加宠物攻伤）",
+        "咬合（Bite，灵魂必带！+330% 暴击几率与暴击伤害，直接过 50% 暴率激活韧性羁绊！）",
+        "重创（Maul，+330% 基础伤害）+ 撕碎（Swipe，库娃范围挥击）",
+        "猎手协同（Hunter Synergy，可选：把主武器高暴率同步给宠物，进一步保底过 50% 暴率！）",
+        "冰+毒（组病毒）或 腐蚀/火焰 60/60 爪子元素卡（如 霜冻颚 / 剧毒爪 / 烈焰爪）+ 精准剥甲（Sharpened Claws，猫抓一下直接剥甲！）"
+      ],
+      "weaponPair": "适用于【铁甲狐帕菲拉】【柴郡库娃】【法老/猎犬外的全部野兽】。",
+      "whyItWorks": "不用再把「咬合」和「重创」挤占宠物本体槽位！本体专心插吸取、雷达、资源拾取者与羁绊卡，爪子专心触发 50% 暴率阈值与元素异常。",
+      "sourceUrl": "https://wiki.warframe.com/w/Claws"
+    },
+    {
+      "id": "veh:amesha",
+      "category": "archwing",
+      "categoryZh": "曲翼（鞘翅/空战）",
+      "nameZh": "阿梅莎（最强实战不死曲翼）",
+      "english": "Amesha",
+      "recommendedVariant": "阿梅莎（Amesha · 氏族天诺实验室复制，高难空战与九重天唯一真神）",
+      "role": "绝对无敌 + 无限回蓝 + 全场减速 + 奶保护目标",
+      "summary": "如果只极化一架用来打钢铁空战、九重天面纱比邻星、平原赏金护送的实战曲翼，闭眼选阿梅莎！1 技能按次数免疫全部伤害（类亡魂 2 技能），4 技能挨打直接把伤害转成满管能量，3 技能减速全场敌机，2 技能把炮火变成奶血罩！",
+      "coreMods": [
+        "系统重路由（System Reroute，核心：大幅降低技能耗蓝）",
+        "效率转移 / 变形转换器（Morphic Transformer，技能强度）+ 能量扩张（Energy Amplifier，技能范围）",
+        "增强耐用性（Enhanced Durability，血量）+ 氩镀层（Argon Plating，护甲）+ 能量倒流（Energy Inversion，护盾）",
+        "海伯利安推进器（Hyperion Thrusters，冲刺飞行速度）+ 辅翼强化（Auxiliary Power，能量上限）"
+      ],
+      "weaponPair": "空战主武器推荐【玛索隆（Mausolon）】或【赤毒·葛拉特勒（Kuva Grattler）】或【巨浪 Prime】。",
+      "whyItWorks": "开局按 4（挨打回蓝）→ 按 1（套无敌无人机）→ 按 3（大范围减速敌机方便瞄准）→ 掉层了补 1，哪怕钢铁九重天也完全不会炸机。",
+      "sourceUrl": "https://wiki.warframe.com/w/Amesha"
+    },
+    {
+      "id": "veh:itzal",
+      "category": "archwing",
+      "categoryZh": "曲翼（鞘翅/空战）",
+      "nameZh": "鞘翅（平原神器 · 隐身与吸材料）",
+      "english": "Itzal",
+      "recommendedVariant": "鞘翅（Itzal · 氏族天诺实验室复制，开放世界跑图/三傻吸碎片必备）",
+      "role": "平原极速赶路 + 隐身保命 + 3 技能大范围吸取战利品",
+      "summary": "开放世界（夜灵平野/奥布山谷/魔胎之境）最常用的功能曲翼！2 技能原地静止隐身躲赏金导弹，3 技能「宇宙碎裂（Cosmic Crush）」超大范围强力把散落一地的夜灵碎片、赋能、材料直接吸到脚下！",
+      "coreMods": [
+        "能量扩张（Energy Amplifier，核心必满：把 3 技能吸取半径拉到最大！）",
+        "系统重路由（System Reroute，连按 3 技能吸物与 2 技能隐身几乎不耗蓝）",
+        "海伯利安推进器（Hyperion Thrusters，必带：拉满平原飞行速度！）",
+        "冷酷追击 / 辅翼强化（Auxiliary Power，大蓝条）+ 变形转换器（Morphic Transformer）",
+        "增强耐用性（Enhanced Durability）+ 能量倒流（防止被平原防空导弹一发打落）"
+      ],
+      "weaponPair": "平原一般仅作赶路与吸物工具，落地切主战甲；空战可用【玛索隆】。",
+      "whyItWorks": "注意现在所有曲翼默认都自带 Shift 闪现瞬移（Blink），鞘翅的核心不可替代优势在于「极高基础冲刺速度 + 2 技能停稳隐身 + 3 技能一键吸完三傻掉落与平原箱子」。",
+      "sourceUrl": "https://wiki.warframe.com/w/Itzal"
+    },
+    {
+      "id": "veh:voidrig",
+      "category": "necramech",
+      "categoryZh": "殁世机甲与重炮",
+      "nameZh": "虚空锐将（殁世机甲首选）",
+      "english": "Voidrig",
+      "recommendedVariant": "虚空锐将（Voidrig · 魔胎之境英择谛洛德兑换，综合最实用机甲）",
+      "role": "2 技能类铁皮无敌 + 4 技能守卫模式毁天灭地重炮",
+      "summary": "做完《新纪之战》人手一台的机甲之王！2 技能「风暴护罩」类似犀牛钢化皮肤吸收伤害转无敌护盾并反伤；4 技能「守卫模式」架起双肩重炮【远古钩铳】，轻松几炮轰平隔离库机甲、九重天奥影节点、开放世界赏金与圣所召唤！",
+      "coreMods": [
+        "机甲生命力（Necramech Vitality）+ 机甲钢铁纤维（Necramech Steel Fiber）+ 机甲修复（Necramech Repair，血低自动大口回血！）",
+        "机甲狂暴（Necramech Rage，核心必带：挨打掉血直接回满蓝，完美续航 4 技能！）",
+        "机甲川流不息（Necramech Flow）+ 机甲简化（Necramech Streamline，大幅降低 4 技能持续耗蓝）",
+        "机甲聚精会神（Necramech Intensify，拉高 2 技能护盾与 4 技能炮伤）+ 机甲持久力（Necramech Continuity）",
+        "机甲推进器（Necramech Thrusters）+ 机甲液压（或 机甲重定向 / 机甲震撼，12 槽全塞满！）"
+      ],
+      "weaponPair": "4 技能自带显赫双炮【远古钩铳（Arquebex）】，手持主武器直接用赠送的【玛索隆（Mausolon）】即可毕业！",
+      "whyItWorks": "机甲没有普通战甲的能量球掉率优势，所以「机甲修复 + 机甲狂暴 + 机甲简化 + 机甲川流不息」组成永动回血回蓝闭环，让 4 技能可以一直架炮轰到任务结束。",
+      "sourceUrl": "https://wiki.warframe.com/w/Voidrig"
+    },
+    {
+      "id": "veh:arquebex",
+      "category": "necramech",
+      "categoryZh": "殁世机甲与重炮",
+      "nameZh": "远古钩铳（虚空锐将 4 技能显赫炮）",
+      "english": "Arquebex",
+      "recommendedVariant": "虚空锐将 4 技能自带显赫重武器（全游戏面板天花板之一，必插 4～5 颗福马！）",
+      "role": "百万/千万级范围高爆重炮（隔离库/奥影/平原 Boss 秒杀器）",
+      "summary": "基础 50% 暴击率、3.0x 暴击倍率、自带火焰范围爆炸！只要插齐空战枪双暴、多重、射速与辐射/腐蚀元素，一秒倾泻出几百万范围爆炸伤害，是打九重天奥影、魔胎之境隔离库、月球合相生存机甲召唤的核心杀器。",
+      "coreMods": [
+        "鲁宾多膛线（Rubedo-Lined Barrel，空战基伤）+ 双重枪管（Dual Rounds，多重）",
+        "视差瞄具（Parallax Scope，暴率）+ 空洞子弹（Hollowed Bullets，暴伤）",
+        "暴击聚焦（Critical Focus，瞄准时同时加暴率与暴伤！）",
+        "自动扳机（Automatic Trigger，大幅拉高炮击射速，手感质变！）",
+        "【打奥影/隔离库/大蜘蛛】电击枪管 + 燃烧弹头（组辐射直伤）；【日常清怪】极冻 + 剧毒（组病毒火，自带火伤！）"
+      ],
+      "weaponPair": "仅由【虚空锐将】开 4 技能调用（按右键瞄准可同时吃满「暴击聚焦」双暴加成！）。",
+      "whyItWorks": "远古钩铳吃的是**空战枪械（Arch-Gun）MOD**，不要和步枪卡混淆；自带高额火焰伤害，配病毒（冰+毒）即可直接出病毒火，打奥影/Boss 直接组辐射即可秒杀。",
+      "sourceUrl": "https://wiki.warframe.com/w/Arquebex"
+    },
+    {
+      "id": "veh:mausolon",
+      "category": "necramech",
+      "categoryZh": "殁世机甲与重炮",
+      "nameZh": "玛索隆（机甲自带 + 地面重武器全能王）",
+      "english": "Mausolon",
+      "recommendedVariant": "建造任意殁世机甲即免费赠送（且自带奥罗金催化剂！）",
+      "role": "空战 + 机甲 + 地面召唤重武器（利润收割者大蜘蛛首选！）",
+      "summary": "买机甲白送的真·毕业级空战枪！全自动高暴击火焰爆炸弹药、超大弹匣、每击杀 5 个敌人充能副射击轰出一发高爆核弹射线。装上重力磁抵器后也能在地面战甲召唤出来打利润收割者（大蜘蛛）！",
+      "coreMods": [
+        "鲁宾多膛线（Rubedo-Lined Barrel）+ 双重枪管（Dual Rounds）",
+        "视差瞄具（Parallax Scope）+ 空洞子弹（Hollowed Bullets）",
+        "自动扳机（Automatic Trigger，必带拉射速）+ 暴击聚焦（Critical Focus）或 穿甲弹（Sabot Rounds，加基伤与穿透）",
+        "【打大蜘蛛/Boss】带辐射（电+火）或 腐蚀（毒+电）；【日常/九重天】带病毒（冰+毒，配合自带火出病毒火）"
+      ],
+      "weaponPair": "虚空锐将/骨寡妇通用主武器 + 阿梅莎空战主武器 + 地面利润收割者重武器（一把练满三处通用，性价比最高！）。",
+      "whyItWorks": "玛索隆自带火焰与高双暴，用极少福马就能同时搞定「九重天空战 + 机甲日常 + 地面利润收割者」，新手完全不必急着刷其他冷门空战枪。",
+      "sourceUrl": "https://wiki.warframe.com/w/Mausolon"
+    },
+    {
+      "id": "veh:bonewidow",
+      "category": "necramech",
+      "categoryZh": "殁世机甲与重炮",
+      "nameZh": "骨寡妇（近战吸血机甲 · 与虚空锐将对比）",
+      "english": "Bonewidow",
+      "recommendedVariant": "骨寡妇（Bonewidow · 魔胎之境洛德兑换；先做虚空锐将，有余力再做骨寡妇）",
+      "role": "1 技能插怪无限吸血 + 4 技能巨剑重斩（奥影穿透特化）",
+      "summary": "与虚空锐将的定位差异：虚空锐将是「定点远程炮台天花板」，骨寡妇则是「高机动近战坦克」——1 技能肉钩抓起敌人持续回血，2 技能正前方举盾格挡，4 技能拔出显赫巨剑【铁娘子（Ironbride）】直接隔墙/大范围斩杀，在九重天奥影节点表现非常灵活。",
+      "coreMods": [
+        "机甲生命力 + 机甲钢铁纤维 + 机甲狂暴（Necramech Rage）+ 机甲川流不息",
+        "机甲简化 + 机甲聚精会神 + 机甲持久力",
+        "机甲压力点 / 机甲推进器（近战砍怪很吃冲刺与近战手感）",
+        "【显赫巨剑 Ironbride】切割刃 + 狂怒 + 流血边缘 + 淬火刀刃 + 延伸 + 辐射/病毒空战近战元素"
+      ],
+      "weaponPair": "主炮同样带【玛索隆】，4 技能切【铁娘子】巨剑。",
+      "whyItWorks": "如果不确定先做哪台机甲：**95% 场景先做并极化虚空锐将**（4 技能远古钩铳无脑泛用）；后期想刷九重天奥影或补段位再做骨寡妇。",
+      "sourceUrl": "https://wiki.warframe.com/w/Bonewidow"
+    }
+  ]
+}

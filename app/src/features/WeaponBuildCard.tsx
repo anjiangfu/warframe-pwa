@@ -1,3 +1,4 @@
+import {analyzeWeaponBuildProfile} from '../domain/build-theory';
 import {INCARNON_SLOT_LABELS} from '../domain/incarnon-guides';
 import {findSynergisticWarframesForWeapon} from '../domain/warframe-builds';
 import {
@@ -49,6 +50,7 @@ export function WeaponBuildCard({
       ? `incarnon-guide-card:${guide.id}`
       : `weapon-build-card:${guide.id}`;
   const synergyWarframes = findSynergisticWarframesForWeapon(guide.nameZh, guide.english, guide.slot);
+  const profileAnalysis = analyzeWeaponBuildProfile(guide);
 
   return (
     <article
@@ -168,6 +170,22 @@ export function WeaponBuildCard({
         <p>
           <b>紫卡洗词方向：</b>
           {guide.rivenPriority}
+        </p>
+      </div>
+
+      <div className="build-explain-box" data-testid="weapon-build-explanation">
+        <strong>🧪 配卡解析 · {profileAnalysis.usageTier}</strong>
+        <p>
+          <b>元素逻辑：</b>
+          {profileAnalysis.elementChoice}
+        </p>
+        <p>
+          <b>日常 vs 攻坚微调：</b>
+          {profileAnalysis.dailyVsEndgame}
+        </p>
+        <p>
+          <b>是否需要专门配战甲：</b>
+          {profileAnalysis.dedicatedPairVerdict}
         </p>
       </div>
 

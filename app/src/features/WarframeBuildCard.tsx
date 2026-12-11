@@ -1,3 +1,4 @@
+import {analyzeWarframeProfiles} from '../domain/build-theory';
 import {WARFRAME_BUILD_META,type WarframeBuildGuide} from '../domain/warframe-builds';
 
 interface Props {
@@ -15,6 +16,7 @@ export function WarframeBuildCard({
   onLookupWeapon,
   onOpenMode,
 }: Props) {
+  const profileSplit = analyzeWarframeProfiles(guide);
   return (
     <article
       className="incarnon-guide-card warframe-build-card"
@@ -82,6 +84,17 @@ export function WarframeBuildCard({
         <p>
           <b>执刑官源力石建议：</b>
           {guide.archonShards}
+        </p>
+      </div>
+
+      <div className="build-explain-box" data-testid="warframe-profile-split">
+        <strong>⚖️ 日常 / 攻坚 / 枪刀架分流与专配建议</strong>
+        <p>{profileSplit.dailyConfig}</p>
+        <p>{profileSplit.endgameConfig}</p>
+        {profileSplit.platformConfig && <p>{profileSplit.platformConfig}</p>}
+        <p>
+          <b>专配结论：</b>
+          {profileSplit.dedicatedSlotAdvice}
         </p>
       </div>
 

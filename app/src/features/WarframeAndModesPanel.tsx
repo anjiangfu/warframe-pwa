@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';
+import {COMPANION_VEHICLE_ENTRIES} from '../domain/build-theory';
 import {
   GAME_MODES,
   GAME_MODE_META,
@@ -12,10 +13,12 @@ import {
   type GameModeTier,
   type WarframeRole,
 } from '../domain/warframe-builds';
+import {BuildWorkshopPanel} from './BuildWorkshopPanel';
+import {CompanionVehiclePanel} from './CompanionVehiclePanel';
 import {WarframeBuildCard} from './WarframeBuildCard';
 
 export interface WarframePanelFocus {
-  subtab?: 'builds' | 'modes';
+  subtab?: 'builds' | 'modes' | 'companions' | 'workshop';
   query?: string;
   nonce: number;
 }
@@ -27,7 +30,9 @@ interface Props {
 }
 
 export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponBuild}: Props) {
-  const [subtab, setSubtab] = useState<'builds' | 'modes'>(initialFocus?.subtab ?? 'builds');
+  const [subtab, setSubtab] = useState<'builds' | 'modes' | 'companions' | 'workshop'>(
+    initialFocus?.subtab ?? 'builds',
+  );
   const [wfQuery, setWfQuery] = useState(initialFocus?.subtab !== 'modes' ? (initialFocus?.query ?? '') : '');
   const [wfRole, setWfRole] = useState<'all' | WarframeRole>('all');
 
@@ -41,7 +46,7 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
     if (nextTab === 'builds') {
       setWfQuery(initialFocus.query ?? '');
       setWfRole('all');
-    } else {
+    } else if (nextTab === 'modes') {
       setModeQuery(initialFocus.query ?? '');
       setModeTier('all');
     }
@@ -77,10 +82,16 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
     >
       <div className="console-card-head">
         <div>
-          <p className="eyebrow">WARFRAMES &amp; ENDGAME MODES · 战甲配卡 × 枪/刀架联动 × 模式攻略</p>
-          <h3>战甲配卡与核心玩法模式指南</h3>
+          <p className="eyebrow">WARFRAMES · MODES · COMPANIONS · BUILD WORKSHOP</p>
+          <h3>战甲、同伴/载具配卡与玩法教学</h3>
           <p className="microcopy">
-            {subtab === 'builds' ? WARFRAME_BUILD_META.note : GAME_MODE_META.note}
+            {subtab === 'builds'
+              ? WARFRAME_BUILD_META.note
+              : subtab === 'modes'
+                ? GAME_MODE_META.note
+                : subtab === 'companions'
+                  ? '覆盖同伴 2.0 羁绊体系、主流守护/野兽/同伴武器，以及曲翼（鞘翅/阿梅莎）与殁世机甲（虚空锐将/远古钩铳/玛索隆）。'
+                  : '互动推演 + 底层乘区心法：不再只会抄作业，教你根据暴率、触发、剥甲与场景自己配出合理卡组！'}
           </p>
         </div>
         <div className="ws-fissure-filters" role="tablist" aria-label="战甲与模式子标签">
@@ -102,12 +113,32 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
             onClick={() => setSubtab('modes')}
             data-testid="wf-subtab-modes"
           >
-            🧭 核心玩法模式攻略 ({GAME_MODES.length})
+            🧭 核心玩法模式 ({GAME_MODES.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subtab === 'companions'}
+            aria-pressed={subtab === 'companions'}
+            onClick={() => setSubtab('companions')}
+            data-testid="wf-subtab-companions"
+          >
+            🐾 同伴/曲翼/机甲 ({COMPANION_VEHICLE_ENTRIES.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subtab === 'workshop'}
+            aria-pressed={subtab === 'workshop'}
+            onClick={() => setSubtab('workshop')}
+            data-testid="wf-subtab-workshop"
+          >
+            🎓 配卡教学工坊
           </button>
         </div>
       </div>
 
-      {subtab === 'builds' ? (
+      {subtab === 'builds' && (
         <div className="incarnon-browser" data-testid="warframe-builds-browser">
           <div className="helminth-controls">
             <input
@@ -167,7 +198,8 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
             </div>
           )}
         </div>
-      ) : (
+      )}
+      {subtab === 'modes' && (
         <div className="incarnon-browser" data-testid="game-modes-browser">
           <div className="helminth-controls">
             <input
@@ -283,6 +315,8 @@ export function WarframeAndModesPanel({initialFocus, onLookupWiki, onOpenWeaponB
           )}
         </div>
       )}
+      {subtab === 'companions' && <CompanionVehiclePanel onLookupWiki={onLookupWiki} />}
+      {subtab === 'workshop' && <BuildWorkshopPanel />}
     </section>
   );
 }

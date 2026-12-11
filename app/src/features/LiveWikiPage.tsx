@@ -239,7 +239,7 @@ export function LiveWikiPage({
             onClick={() => setTab('warframes')}
             data-testid="wiki-tab-warframes"
           >
-            战甲与玩法指南
+            战甲/同伴与配卡教学
           </button>
           <button
             type="button"
