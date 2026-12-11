@@ -462,3 +462,25 @@
 :root[data-theme="light"] .arbi-slot-row.is-current{background:#e5f5f2;border-color:#0f766e}
 :root[data-theme="light"] .cn-drop-card h4,:root[data-theme="light"] .arbi-slot-row strong{color:#0f2235}
 :root[data-theme="light"] .cn-drop-loc,:root[data-theme="light"] .arbi-slot-row span{color:#354c63}
+
+/* Incarnon evolution & build guide cards + Vision error box */
+.riven-vision-errbox{background:#26181a;border:1px solid #8a4b4f;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.65}
+.incarnon-browser,.incarnon-guide-list{display:grid;gap:14px}
+.incarnon-guide-card{background:#0b1a2b;border:1px solid #2e526b;border-left:4px solid var(--cyan);border-radius:10px;padding:14px 16px;display:grid;gap:10px;line-height:1.7;overflow-wrap:anywhere}
+.incarnon-guide-card h4{margin:0;font-size:17px;color:#eaf6ff}
+.incarnon-summary{margin:0;font-size:13px;color:#dceef8}
+.incarnon-meta-lines{display:grid;gap:4px;font-size:12px;color:#b8cedf}
+.incarnon-meta-lines p,.incarnon-build-box p{margin:0}
+.incarnon-meta-lines b,.incarnon-build-box b{color:#e2f2fc}
+.incarnon-evo-box,.incarnon-build-box{background:#091422;border:1px solid #223a50;border-radius:8px;padding:10px 12px;display:grid;gap:6px;font-size:12px;color:#bfd5e6}
+.incarnon-evo-box strong{color:var(--cyan);font-size:13px}
+.incarnon-evo-box ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.incarnon-evo-pick{color:#f5d58e;font-weight:600}
+.incarnon-evo-box small{color:var(--muted)}
+.incarnon-guide-card a{color:var(--cyan)}
+:root[data-theme="light"] .riven-vision-errbox{background:#fef1f1;border-color:#e2a2a5}
+:root[data-theme="light"] .incarnon-guide-card{background:#f7fafc;border-color:#c6d7e6;border-left-color:#0f766e}
+:root[data-theme="light"] .incarnon-guide-card h4,:root[data-theme="light"] .incarnon-meta-lines b,:root[data-theme="light"] .incarnon-build-box b{color:#0f2235}
+:root[data-theme="light"] .incarnon-summary,:root[data-theme="light"] .incarnon-meta-lines,:root[data-theme="light"] .incarnon-build-box{color:#30475e}
+:root[data-theme="light"] .incarnon-evo-box,:root[data-theme="light"] .incarnon-build-box{background:#ffffff;border-color:#d4e0ec}
+:root[data-theme="light"] .incarnon-evo-pick{color:#8c5405}

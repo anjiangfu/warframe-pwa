@@ -8,6 +8,7 @@ import {
   type LiveSearchResult,
   type LiveWikiItem,
 } from '../domain/live-wiki';
+import {findIncarnonGuide} from '../domain/incarnon-guides';
 import {findRivenWeapon} from '../domain/riven-weapons';
 import {evaluateWeaponKeep} from '../domain/weapon-keep';
 import type {PlannerDB} from '../storage/db';
@@ -18,6 +19,7 @@ import {
 } from '../storage/live-wiki-cache';
 import type {PinnedWikiTarget} from '../storage/pinned-targets-store';
 import {CnDropsPanel} from './CnDropsPanel';
+import {IncarnonGuideCard} from './IncarnonGuideCard';
 import {RivenEvaluatorPanel,type RivenPrefill} from './RivenEvaluatorPanel';
 import {WeaponKeepPanel} from './WeaponKeepPanel';
 
@@ -224,7 +226,7 @@ export function LiveWikiPage({
             onClick={() => setTab('keep')}
             data-testid="wiki-tab-keep"
           >
-            清仓防误卖
+            留卖与灵化配卡
           </button>
           <button
             type="button"
@@ -408,7 +410,7 @@ export function LiveWikiPage({
                     </div>
                   )}
 
-                  {/* 武器详情页自动联动：清仓防误卖红绿灯 + 一键紫卡鉴别 */}
+                  {/* 武器详情页自动联动：清仓防误卖红绿灯 + 灵化进化/配卡场景 + 一键紫卡鉴别 */}
                   {['Primary', 'Secondary', 'Melee', 'Arch-Gun', 'Arch-Melee'].includes(
                     selectedItem.category,
                   ) && (() => {
@@ -417,54 +419,58 @@ export function LiveWikiPage({
                       category: selectedItem.category,
                       parentsFromApi: selectedItem.parents,
                     });
+                    const incarnonGuide = findIncarnonGuide(selectedItem.name, selectedItem.englishName);
                     return (
-                      <div
-                        className={`keep-verdict-card verdict-${keep.verdict}`}
-                        data-testid="wiki-weapon-keep-card"
-                      >
-                        <div className="console-card-head">
-                          <span className={`keep-badge verdict-${keep.verdict}`}>{keep.badge}</span>
-                          <button
-                            type="button"
-                            data-testid="wiki-open-riven-btn"
-                            onClick={() => {
-                              const dictHit =
-                                findRivenWeapon(selectedItem.englishName ?? '') ??
-                                findRivenWeapon(selectedItem.name);
-                              const fallbackCat =
-                                selectedItem.category === 'Melee' || selectedItem.category === 'Arch-Melee'
-                                  ? 'melee'
-                                  : selectedItem.category === 'Secondary'
-                                    ? 'pistol'
-                                    : selectedItem.category === 'Arch-Gun'
-                                      ? 'archgun'
-                                      : 'rifle';
-                              setRivenPrefill({
-                                weaponName: selectedItem.englishName ?? selectedItem.name,
-                                weaponKind:
-                                  selectedItem.category === 'Melee' ||
-                                  selectedItem.category === 'Arch-Melee'
+                      <>
+                        <div
+                          className={`keep-verdict-card verdict-${keep.verdict}`}
+                          data-testid="wiki-weapon-keep-card"
+                        >
+                          <div className="console-card-head">
+                            <span className={`keep-badge verdict-${keep.verdict}`}>{keep.badge}</span>
+                            <button
+                              type="button"
+                              data-testid="wiki-open-riven-btn"
+                              onClick={() => {
+                                const dictHit =
+                                  findRivenWeapon(selectedItem.englishName ?? '') ??
+                                  findRivenWeapon(selectedItem.name);
+                                const fallbackCat =
+                                  selectedItem.category === 'Melee' || selectedItem.category === 'Arch-Melee'
                                     ? 'melee'
-                                    : 'gun',
-                                rivenCategory: dictHit?.type ?? fallbackCat,
-                                disposition: selectedItem.disposition,
-                                omegaAttenuation: selectedItem.omegaAttenuation,
-                              });
-                              setTab('riven');
-                            }}
-                          >
-                            紫卡鉴别与行情 ↗
-                          </button>
+                                    : selectedItem.category === 'Secondary'
+                                      ? 'pistol'
+                                      : selectedItem.category === 'Arch-Gun'
+                                        ? 'archgun'
+                                        : 'rifle';
+                                setRivenPrefill({
+                                  weaponName: selectedItem.englishName ?? selectedItem.name,
+                                  weaponKind:
+                                    selectedItem.category === 'Melee' ||
+                                    selectedItem.category === 'Arch-Melee'
+                                      ? 'melee'
+                                      : 'gun',
+                                  rivenCategory: dictHit?.type ?? fallbackCat,
+                                  disposition: selectedItem.disposition,
+                                  omegaAttenuation: selectedItem.omegaAttenuation,
+                                });
+                                setTab('riven');
+                              }}
+                            >
+                              紫卡鉴别与行情 ↗
+                            </button>
+                          </div>
+                          <p className="keep-headline">{keep.headline}</p>
+                          {keep.reasons.length > 0 && (
+                            <ul>
+                              {keep.reasons.map((reason, idx) => (
+                                <li key={idx}>{reason}</li>
+                              ))}
+                            </ul>
+                          )}
                         </div>
-                        <p className="keep-headline">{keep.headline}</p>
-                        {keep.reasons.length > 0 && (
-                          <ul>
-                            {keep.reasons.map((reason, idx) => (
-                              <li key={idx}>{reason}</li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
+                        {incarnonGuide && <IncarnonGuideCard guide={incarnonGuide} />}
+                      </>
                     );
                   })()}
 
@@ -644,7 +650,21 @@ export function LiveWikiPage({
         />
       )}
 
-      {tab === 'keep' && <WeaponKeepPanel onLookupWeapon={term => void runSearch(term)} />}
+      {tab === 'keep' && (
+        <WeaponKeepPanel
+          onLookupWeapon={term => void runSearch(term)}
+          onOpenRiven={(weaponEnglish, slot) => {
+            const dictHit = findRivenWeapon(weaponEnglish);
+            setRivenPrefill({
+              weaponName: weaponEnglish,
+              weaponKind: slot === 'melee' ? 'melee' : 'gun',
+              rivenCategory: dictHit?.type ?? (slot === 'melee' ? 'melee' : slot === 'secondary' ? 'pistol' : 'rifle'),
+              disposition: null,
+            });
+            setTab('riven');
+          }}
+        />
+      )}
 
       {tab === 'helminth' && (
         <section className="panel helminth-panel" data-testid="helminth-panel">

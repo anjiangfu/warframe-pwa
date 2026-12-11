@@ -14,6 +14,7 @@ import {
 import {
   VISION_PRESETS,
   callVisionRivenApi,
+  testVisionConnection,
   type ParsedRivenVision,
   type VisionConfig,
   type VisionProviderKind,
@@ -53,7 +54,7 @@ interface Props {
 
 const ARBI_RIVEN_URL = 'https://arbi.wfspeed.run/rivens/';
 
-async function compressImageFile(file: Blob, maxSide = 1024): Promise<string> {
+async function compressImageFile(file: Blob, maxSide = 960): Promise<string> {
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
@@ -79,7 +80,7 @@ async function compressImageFile(file: Blob, maxSide = 1024): Promise<string> {
           return;
         }
         ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', 0.84));
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
       } catch {
         resolve(dataUrl);
       }
@@ -126,6 +127,8 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
   const [visionLoading, setVisionLoading] = useState(false);
   const [visionError, setVisionError] = useState('');
   const [visionResult, setVisionResult] = useState<ParsedRivenVision | null>(null);
+  const [pingLoading, setPingLoading] = useState(false);
+  const [pingStatus, setPingStatus] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -228,7 +231,7 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
       setVisionError('');
       setVisionResult(null);
       try {
-        const compressed = await compressImageFile(blob, 1024);
+        const compressed = await compressImageFile(blob, 960);
         setPreviewDataUrl(compressed);
         await runVisionRecognition(compressed, visionConfig);
       } catch (e) {
@@ -401,6 +404,21 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
       baseUrl: preset.defaultBaseUrl,
     };
     setVisionConfig(next);
+    setPingStatus('');
+  }
+
+  async function handleTestVisionConnection() {
+    setPingLoading(true);
+    setPingStatus('');
+    setVisionError('');
+    try {
+      const {latencyMs} = await testVisionConnection(visionConfig);
+      setPingStatus(`✓ 连通成功（延迟 ${latencyMs}ms），可以直接传紫卡截图识别！`);
+    } catch (e) {
+      setVisionError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setPingLoading(false);
+    }
   }
 
   const activePreset = VISION_PRESETS[visionConfig.provider];
@@ -532,16 +550,30 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
               </label>
             </div>
 
-            {visionConfig.provider === 'openai-compatible' && (
-              <label>
-                接口 Base URL（需支持 HTTPS）
-                <input
-                  type="url"
-                  value={visionConfig.baseUrl}
-                  onChange={e => setVisionConfig({...visionConfig, baseUrl: e.target.value})}
-                />
-              </label>
+            {visionConfig.provider === 'gemini' && (
+              <div className="chips">
+                {(['gemini-2.5-flash', 'gemini-2.5-flash-lite'] as const).map(m => (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={visionConfig.model === m}
+                    onClick={() => setVisionConfig({...visionConfig, model: m})}
+                  >
+                    选用 {m}
+                  </button>
+                ))}
+              </div>
             )}
+
+            <label>
+              接口 Base URL（默认官方地址；如有自建反代/中转可改填 https://...）
+              <input
+                type="url"
+                value={visionConfig.baseUrl}
+                onChange={e => setVisionConfig({...visionConfig, baseUrl: e.target.value})}
+                data-testid="vision-baseurl-input"
+              />
+            </label>
 
             <p className="microcopy">
               {activePreset.note}{' '}
@@ -550,6 +582,12 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
               </a>
               。安全提示：Key 仅保存在此设备，不会上传到 GitHub，也不会包含在档案备份文件中。
             </p>
+
+            {pingStatus && (
+              <p className="microcopy ws-verified-line" data-testid="vision-ping-status">
+                {pingStatus}
+              </p>
+            )}
 
             <div className="wiki-detail-actions">
               <button
@@ -569,9 +607,18 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
               </button>
               <button
                 type="button"
+                disabled={pingLoading || !online}
+                onClick={() => void handleTestVisionConnection()}
+                data-testid="vision-test-btn"
+              >
+                {pingLoading ? '测试连接中…' : '🔌 测试连接'}
+              </button>
+              <button
+                type="button"
                 onClick={() => {
                   setVisionConfig(clearVisionConfig());
                   setVisionError('');
+                  setPingStatus('');
                 }}
               >
                 清除本机 Key
@@ -581,9 +628,26 @@ export function RivenEvaluatorPanel({db, online, prefill, onLookupWeapon}: Props
         )}
 
         {visionError && (
-          <p className="warning" role="alert" data-testid="riven-vision-error">
-            {visionError}
-          </p>
+          <div className="riven-vision-errbox" role="alert" data-testid="riven-vision-error">
+            <p className="warning" style={{margin: 0}}>
+              {visionError}
+            </p>
+            {visionConfig.provider === 'gemini' && (
+              <div className="wiki-detail-actions" style={{marginTop: 8}}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    switchVisionProvider('siliconflow');
+                    setShowKeyConfig(true);
+                    setVisionError('');
+                  }}
+                  data-testid="vision-switch-siliconflow-btn"
+                >
+                  改用「硅基流动 SiliconFlow（国内免代理直连）」
+                </button>
+              </div>
+            )}
+          </div>
         )}
 
         {(previewDataUrl || visionResult) && (

@@ -201,6 +201,163 @@ export function parseVisionRivenResponse(rawText: string): ParsedRivenVision {
   };
 }
 
+async function readUpstreamErrorMessage(res: Response): Promise<string> {
+  try {
+    const text = await res.text();
+    if (!text.trim()) return '';
+    try {
+      const json = JSON.parse(text) as {error?: {message?: string} | string; message?: string};
+      if (typeof json.error === 'string') return json.error;
+      if (json.error && typeof json.error.message === 'string') return json.error.message;
+      if (typeof json.message === 'string') return json.message;
+    } catch {
+      return text.slice(0, 180);
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
+
+export function formatVisionHttpError(
+  provider: VisionProviderKind,
+  status: number,
+  upstreamMsg: string,
+): string {
+  const lower = upstreamMsg.toLowerCase();
+  if (lower.includes('location is not supported') || lower.includes('user location')) {
+    return '当前代理节点地区被 Google Gemini 限制（常见为香港/澳门节点）。请把手机或电脑代理切换到 日本 / 新加坡 / 美国 / 台湾 节点后重试，或点下方切换到免代理的「硅基流动 SiliconFlow」。';
+  }
+  if (status === 401 || lower.includes('api key not valid') || lower.includes('invalid api key') || lower.includes('incorrect api key')) {
+    return `API Key 无效（HTTP ${status}），请检查是否复制完整、前后没有多余空格或换行。`;
+  }
+  if (status === 429 || lower.includes('quota') || lower.includes('resource_exhausted') || lower.includes('rate limit')) {
+    return `触发接口免费速率或额度上限（HTTP ${status}）。请等 1 分钟再试，或切换模型为 gemini-2.5-flash-lite。`;
+  }
+  if (status === 404 || lower.includes('not found')) {
+    return `模型名称或接口地址不存在（HTTP ${status}）：${upstreamMsg || '请核对模型名与 Base URL'}`;
+  }
+  const label = provider === 'gemini' ? 'Gemini' : '视觉 API';
+  return `${label} 请求失败（HTTP ${status}）${upstreamMsg ? `：${upstreamMsg.slice(0, 160)}` : '，请检查 API Key、节点地区或网络代理'}`;
+}
+
+class VisionFormattedError extends Error {
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, options);
+    this.name = 'VisionFormattedError';
+  }
+}
+
+export function formatVisionNetworkError(
+  provider: VisionProviderKind,
+  error: unknown,
+  timeoutMs = 45000,
+): string {
+  if (error instanceof VisionFormattedError) return error.message;
+  if (error instanceof Error && error.name === 'AbortError') {
+    const sec = Math.max(1, Math.round(timeoutMs / 1000));
+    return `请求超时（${sec}秒）。常见原因：手机代理链路较慢或节点不通，建议切换更稳定的日/新/美节点，或改用免代理的「硅基流动 SiliconFlow」。`;
+  }
+  const raw = error instanceof Error ? error.message : String(error);
+  if (
+    error instanceof TypeError ||
+    /failed to fetch|load failed|networkerror|network request failed/i.test(raw)
+  ) {
+    if (provider === 'gemini') {
+      return '网络连接错误：浏览器未能连上 Google Gemini 接口。常见排查：① 确认手机代理已开启“全局”或规则包含 generativelanguage.googleapis.com；② 把代理节点从香港切到 日本 / 新加坡 / 美国 / 台湾；③ 若仍被代理/QUIC 拦截，可填入自定义中转 Base URL，或直接切换为国内免代理的「硅基流动 SiliconFlow」。';
+    }
+    return '网络连接错误：浏览器未能连上视觉 API 接口。请检查网络、HTTPS 地址拼写以及该端点是否允许浏览器跨域（CORS）。';
+  }
+  return raw;
+}
+
+function buildGeminiGenerationConfig(model: string, jsonMode: boolean): Record<string, unknown> {
+  const cfg: Record<string, unknown> = {temperature: 0.1};
+  if (jsonMode) cfg.responseMimeType = 'application/json';
+  // Disable default thinking tokens on Gemini 2.5 models so Riven OCR returns in ~2s instead of timing out
+  if (/gemini-2\.5/i.test(model)) {
+    cfg.thinkingConfig = {thinkingBudget: 0};
+  }
+  return cfg;
+}
+
+export async function testVisionConnection(
+  config: VisionConfig,
+  options: {fetcher?: typeof fetch; timeoutMs?: number} = {},
+): Promise<{latencyMs: number; reply: string}> {
+  const apiKey = config.apiKey.trim();
+  const baseUrl = config.baseUrl.trim().replace(/\/+$/, '');
+  const model = config.model.trim();
+  if (!apiKey) throw new Error('请先填写你的视觉模型 API Key');
+  if (!isSafeApiEndpoint(baseUrl)) throw new Error('API 地址必须为 https:// 开头');
+  if (!model) throw new Error('请填写模型名称');
+
+  const fetcher = options.fetcher ?? globalThis.fetch;
+  const timeoutMs = options.timeoutMs ?? 15000;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const startedAt = Date.now();
+
+  try {
+    if (config.provider === 'gemini') {
+      const url = `${baseUrl}/models/${encodeURIComponent(model)}:generateContent`;
+      const res = await fetcher(url, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
+        body: JSON.stringify({
+          contents: [{parts: [{text: '只回复 OK'}]}],
+          generationConfig: buildGeminiGenerationConfig(model, false),
+        }),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        const msg = await readUpstreamErrorMessage(res);
+        throw new VisionFormattedError(formatVisionHttpError(config.provider, res.status, msg));
+      }
+      const json = (await res.json()) as {
+        candidates?: Array<{content?: {parts?: Array<{text?: string}>}}>;
+      };
+      const reply = json.candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('').trim() || 'OK';
+      return {latencyMs: Math.max(1, Date.now() - startedAt), reply};
+    }
+
+    const url = `${baseUrl}/chat/completions`;
+    const res = await fetcher(url, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0,
+        max_tokens: 16,
+        messages: [{role: 'user', content: '只回复 OK'}],
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const msg = await readUpstreamErrorMessage(res);
+      throw new VisionFormattedError(formatVisionHttpError(config.provider, res.status, msg));
+    }
+    const json = (await res.json()) as {
+      choices?: Array<{message?: {content?: string}}>;
+    };
+    const reply = String(json.choices?.[0]?.message?.content ?? 'OK').trim() || 'OK';
+    return {latencyMs: Math.max(1, Date.now() - startedAt), reply};
+  } catch (error) {
+    if (error instanceof VisionFormattedError) throw error;
+    throw new Error(formatVisionNetworkError(config.provider, error, timeoutMs), {cause: error});
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function callVisionRivenApi(
   config: VisionConfig,
   imageDataUrl: string,
@@ -219,7 +376,7 @@ export async function callVisionRivenApi(
   const base64Data = dataMatch[2];
 
   const fetcher = options.fetcher ?? globalThis.fetch;
-  const timeoutMs = options.timeoutMs ?? 25000;
+  const timeoutMs = options.timeoutMs ?? 45000;
   const prompt = buildRivenVisionPrompt();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -243,18 +400,19 @@ export async function callVisionRivenApi(
               ],
             },
           ],
-          generationConfig: {temperature: 0.1},
+          generationConfig: buildGeminiGenerationConfig(model, true),
         }),
         signal: controller.signal,
       });
       if (!res.ok) {
-        throw new Error(`Gemini 识图请求失败（HTTP ${res.status}），请检查 API Key 或网络代理`);
+        const msg = await readUpstreamErrorMessage(res);
+        throw new VisionFormattedError(formatVisionHttpError(config.provider, res.status, msg));
       }
       const json = (await res.json()) as {
         candidates?: Array<{content?: {parts?: Array<{text?: string}>}}>;
       };
       const text = json.candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('\n') ?? '';
-      if (!text.trim()) throw new Error('Gemini 未返回有效识别文字，请换更清晰的截图重试');
+      if (!text.trim()) throw new VisionFormattedError('Gemini 未返回有效识别文字，请换更清晰的截图重试');
       return parseVisionRivenResponse(text);
     }
 
@@ -283,7 +441,8 @@ export async function callVisionRivenApi(
       signal: controller.signal,
     });
     if (!res.ok) {
-      throw new Error(`视觉 API 请求失败（HTTP ${res.status}），请检查 API Key、模型名或端点跨域支持`);
+      const msg = await readUpstreamErrorMessage(res);
+      throw new VisionFormattedError(formatVisionHttpError(config.provider, res.status, msg));
     }
     const json = (await res.json()) as {
       choices?: Array<{message?: {content?: string | Array<{text?: string}>}}>;
@@ -295,13 +454,11 @@ export async function callVisionRivenApi(
         : Array.isArray(rawContent)
           ? rawContent.map(p => p.text ?? '').join('\n')
           : '';
-    if (!text.trim()) throw new Error('视觉模型未返回有效内容，请重试');
+    if (!text.trim()) throw new VisionFormattedError('视觉模型未返回有效内容，请重试');
     return parseVisionRivenResponse(text);
   } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error('图片识别超时（25秒），请检查网络后重试。', {cause: error});
-    }
-    throw error;
+    if (error instanceof VisionFormattedError) throw error;
+    throw new Error(formatVisionNetworkError(config.provider, error, timeoutMs), {cause: error});
   } finally {
     clearTimeout(timer);
   }

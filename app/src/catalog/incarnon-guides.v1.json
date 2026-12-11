@@ -1,0 +1,360 @@
+{
+  "catalogVersion": "2026.12.11.1",
+  "checkedAt": "2026-12-11",
+  "sourceUrl": "https://wiki.warframe.com/w/Incarnon",
+  "note": "仅收录已对照官方 Warframe Wiki 核验进化条目的热门灵化武器；具体极化数与最新补丁数值变动请以游戏内卡瓦莱罗界面及官方 Wiki 为准。",
+  "guides": [
+    {
+      "id": "incarnon:torid",
+      "english": "Torid",
+      "nameZh": "托里德",
+      "slot": "primary",
+      "recommendedVariant": "托里德本体（无 Prime 变体，直接安装）",
+      "obtainHint": "钢铁无尽回廊第 5 周（或扎里曼卡瓦莱罗 120 白金直购）",
+      "scenarios": ["钢铁清图", "双科研与长线", "仲裁与生存"],
+      "scenarioSummary": "几乎全场景无脑 T0：无需爆头、身体命中即可充能，灵化后变为自动链式电弧光束，单刷钢铁生存、歼灭、深层/时光科研与日常开核桃体验极佳；仅在需打特定弱点/免异常 Boss 时略逊于纯单体爆发武器。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Final Fusillade（或 Plentiful Mayhem）", "reason": "优先补基础伤害/多重手感，无脑提升光束底伤。"},
+        {"tier": "进化 III", "pick": "Extended Volley（或 Swift Deliverance）", "reason": "加弹匣容量更适合平时少换弹，投射物速度则优化普通形态手感。"},
+        {"tier": "进化 IV", "pick": "Commodore's Fortune（泛用） / Survivor's Edge（双修）", "reason": "拉高基础暴击率直冲橙/红暴；偏爱多异常叠层可选双暴+触发均衡。"}
+      ],
+      "buildDirection": "双暴 + 病毒/腐蚀火焰链式光束流（可选带猎人战备补切割，或配绿源力石纯腐蚀剥甲）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "致命延迟（Critical Delay）",
+        "弱点感应（Vital Sense）",
+        "卑劣加速（Vile Acceleration）",
+        "冰冻/火焰/毒元素卡（配病毒火或腐蚀火）",
+        "猎人战备（Hunter Munitions，可选）"
+      ],
+      "arcane": "主要·无情（Primary Merciless）或 主要·枯萎（Primary Blight，自带毒素极易触发）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 火焰或毒素；无伤负：变焦 / 冲击 / 穿刺",
+      "sourceUrl": "https://wiki.warframe.com/w/Torid_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:burston",
+      "english": "Burston",
+      "nameZh": "伯斯顿",
+      "slot": "primary",
+      "recommendedVariant": "伯斯顿 Prime（基础数值显著高于普通版）",
+      "obtainHint": "钢铁无尽回廊第 6 周",
+      "scenarios": ["单体与中断攻坚", "钢铁清图", "双科研与长线"],
+      "scenarioSummary": "灵化后拥有 600 发超大弹匣全自动火伤速射，兼顾清怪与高血量单体（中断爆破手、侍僧、执刑官）融化能力，续航极长，是中后期万金油步枪。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Fortress Salvo（高甲战甲） / Forceful Finality", "reason": "战甲护甲达到阈值时直接获得稳定增伤与穿刺加成。"},
+        {"tier": "进化 III", "pick": "Extended Volley（或 Kinetic Battle）", "reason": "提升续航或压低高射速下的后坐力。"},
+        {"tier": "进化 IV", "pick": "优先拉高基础暴击率 / 暴触发档位", "reason": "灵化自带高额火焰异常，配合高暴率与高射速瞬间叠满火伤烧融目标。"}
+      ],
+      "buildDirection": "高频双暴病毒火 / 纯火直伤流（可插专属集团卡「镀金真相」提射速）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "致命延迟（Critical Delay）",
+        "弱点感应（Vital Sense）",
+        "镀金真相（Gilded Truth，集团卡提 80% 射速）",
+        "病毒元素（60/60 冰毒）"
+      ],
+      "arcane": "主要·死首（Primary Deadhead）或 主要·无情（Primary Merciless）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 射速；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Burston_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:latron",
+      "english": "Latron",
+      "nameZh": "拉特昂",
+      "slot": "primary",
+      "recommendedVariant": "拉特昂 Prime（泛用最强）或 拉特昂 亡魂",
+      "obtainHint": "钢铁无尽回廊第 3 周",
+      "scenarios": ["钢铁清图", "单体与中断攻坚", "双科研与长线"],
+      "scenarioSummary": "灵化变为高伤害弹跳爆炸能量球，狭窄走廊二次弹跳清图极猛，并且进化 IV 自带穿刺剥甲，面对高护甲钢铁 Grineer 和科研精英无需额外切剥甲技能。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Swift Punishment（推荐） / Riddled Target", "reason": "冲刺速度 ≥1.2 即可常驻高额增伤，绝大多数战甲轻松满足。"},
+        {"tier": "进化 III", "pick": "Extended Volley（或 Marksman's Hand）", "reason": "加大普通形态弹容或稳住准星，更快完成 8 发弱点充能。"},
+        {"tier": "进化 IV", "pick": "Flensing Spikes（破甲核心） / Critical Parallel（极致双暴）", "reason": "单刷高甲钢铁强推 Flensing Spikes 自带破甲；队伍已有破甲时选 Critical Parallel 伤害更高。"}
+      ],
+      "buildDirection": "双暴弹跳爆炸直伤流（可配合专属卡「双重连击 Double Tap」打极致单体）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "致命延迟（Critical Delay）",
+        "弱点感应（Vital Sense）",
+        "病毒或腐蚀元素组合",
+        "火焰风暴 Prime（Primed Firestorm，放大弹跳爆炸范围）",
+        "双重连击（Double Tap，可选单体爆发）"
+      ],
+      "arcane": "主要·无情（Primary Merciless）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Latron_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:boar",
+      "english": "Boar",
+      "nameZh": "野猪",
+      "slot": "primary",
+      "recommendedVariant": "野猪 Prime（高基础触发与射击手感）",
+      "obtainHint": "钢铁无尽回廊第 2 周",
+      "scenarios": ["钢铁清图", "仲裁与生存", "双科研与长线"],
+      "scenarioSummary": "灵化后切换为 3 股自动锁定目标的火焰/异常链式光束，类似托里德但射程和异常叠层极快，非常适合钢铁生存、防御、清群怪与科研任务。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Fortress Salvo / Reified Bane", "reason": "补充光束基础伤害。"},
+        {"tier": "进化 III", "pick": "Ready Retaliation（或 Mercenary Chamber）", "reason": "优化霰弹装填或弹匣续航。"},
+        {"tier": "进化 IV", "pick": "Elemental Balance（触发流） / Critical Parallel（双暴流）", "reason": "想靠海量异常和镀层精通融怪选 Elemental Balance；走传统红暴直伤选 Critical Parallel。"}
+      ],
+      "buildDirection": "多链光束高触发病毒火 / 双暴火毒流",
+      "coreMods": [
+        "镀层地狱（Galvanized Hell）",
+        "镀层精通（Galvanized Savvy）",
+        "霰弹枪弹幕（Shotgun Barrage）",
+        "暴击减速（Critical Deceleration）",
+        "摧枯拉朽 Prime（Primed Ravage）",
+        "60/60 冰毒火元素卡"
+      ],
+      "arcane": "主要·无情（Primary Merciless）",
+      "rivenPriority": "优先：多重射击 / 暴击伤害 / 暴击几率 / 触发几率；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Boar_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:dual-toxocyst",
+      "english": "Dual Toxocyst",
+      "nameZh": "毒囊双枪",
+      "slot": "secondary",
+      "recommendedVariant": "毒囊双枪本体（无 Prime 变体，直接安装）",
+      "obtainHint": "钢铁无尽回廊第 5 周（或卡瓦莱罗 120 白金直购）",
+      "scenarios": ["单体与中断攻坚", "钢铁清图", "双科研与长线"],
+      "scenarioSummary": "全游戏最顶级的副武器之一：爆头激活狂热被动后射速飙升+自带毒素，灵化弹药命中后会向周围敌人跳弹，既能秒杀中断爆破手/侍僧，又能快速清场。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Fevered Frenzy（推荐） / Carnage Reign", "reason": "与自身爆头触发的毒素被动联动，实战增伤极高。"},
+        {"tier": "进化 III", "pick": "Marksman's Hand（强烈推荐）", "reason": "大幅降低后坐力，让高射速下连续爆头充能和维持被动轻松得多。"},
+        {"tier": "进化 IV", "pick": "Commodore's Fortune（强烈推荐）", "reason": "大幅抬高基础暴击率，配合跳弹全屏出高额红暴。"}
+      ],
+      "buildDirection": "双暴跳弹 + 腐蚀/病毒（靠被动自带毒素可省卡位组腐蚀或病毒）",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层准星（Galvanized Crosshairs）或 匍匐靶心（Creeping Bullseye）",
+        "弱点专精 Prime（Primed Target Cracker）",
+        "致命洪流（Lethal Torrent）",
+        "镀层弹头（Galvanized Shot）",
+        "电击/冰冻元素卡（配合被动毒素组成腐蚀或病毒）"
+      ],
+      "arcane": "次要·耀斑（Secondary Flare）或 次要·无情（Secondary Merciless）或 次要·死首（Secondary Deadhead）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 射速；无伤负：变焦 / 冲击 / 穿刺",
+      "sourceUrl": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:lex",
+      "english": "Lex",
+      "nameZh": "雷克斯",
+      "slot": "secondary",
+      "recommendedVariant": "雷克斯 Prime（常驻虚空遗物，极易获取）",
+      "obtainHint": "钢铁无尽回廊第 4 周",
+      "scenarios": ["钢铁清图", "单体与中断攻坚"],
+      "scenarioSummary": "造价极亲民的口袋等离子炮：灵化后发射超宽范围穿透冲击波，自带高基础暴击和穿透，清走廊和秒杀重甲精英一枪一片。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Hoplite Virtue（推荐） / Trusty Sidearm", "reason": "护盾存在时提供稳定高增伤，适合绝大部分战甲。"},
+        {"tier": "进化 III", "pick": "Ready Retaliation（推荐） / Extended Volley", "reason": "显著改善普通形态换弹慢的痛点。"},
+        {"tier": "进化 IV", "pick": "Critical Parallel（强烈推荐）", "reason": "同时抬高基础暴击率与暴击倍率，让每发灵化冲击波稳定爆发。"}
+      ],
+      "buildDirection": "极限双暴 + 病毒/出血（出血 Mod 利用强制冲击触发切）",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "匍匐靶心（Creeping Bullseye）",
+        "弱点专精 Prime（Primed Target Cracker）",
+        "出血（Hemorrhage，配合强制冲击高概率触发切割）",
+        "致命洪流（Lethal Torrent）",
+        "病毒元素组合"
+      ],
+      "arcane": "次要·无情（Secondary Merciless）或 次要·死首（Secondary Deadhead）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率；无伤负：变焦 / 最大弹药",
+      "sourceUrl": "https://wiki.warframe.com/w/Lex_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:sicarus",
+      "english": "Sicarus",
+      "nameZh": "暗杀者",
+      "slot": "secondary",
+      "recommendedVariant": "暗杀者 Prime",
+      "obtainHint": "钢铁无尽回廊第 8 周",
+      "scenarios": ["单体与中断攻坚", "钢铁清图"],
+      "scenarioSummary": "灵化后变为高爆发跳弹连射副手，弹容量充足、点射精准，单体爆发和走廊弹射清怪表现都很优秀。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "King's Gambit / Feigned Retreat", "reason": "均为直接基础增伤，按个人换弹/走位习惯任选。"},
+        {"tier": "进化 III", "pick": "Extended Volley（Prime +12 弹匣） / Rapid Reinforcement", "reason": "加大弹匣或加快装填，提升输出节奏。"},
+        {"tier": "进化 IV", "pick": "Commodore's Fortune（推荐） / Survivor's Edge", "reason": "高暴击爆发首选 Commodore's Fortune；想兼顾异常选 Survivor's Edge。"}
+      ],
+      "buildDirection": "双暴跳弹病毒火 / 腐蚀火流",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "匍匐靶心（Creeping Bullseye）",
+        "弱点专精 Prime（Primed Target Cracker）",
+        "致命洪流（Lethal Torrent）",
+        "镀层弹头（Galvanized Shot）",
+        "病毒+火元素卡"
+      ],
+      "arcane": "次要·死首（Secondary Deadhead）或 次要·耀斑（Secondary Flare）",
+      "rivenPriority": "优先：多重射击 / 暴击伤害 / 暴击几率；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Sicarus_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:atomos",
+      "english": "Atomos",
+      "nameZh": "原子矿融炮",
+      "slot": "secondary",
+      "recommendedVariant": "原子矿融炮本体（无 Prime 变体）",
+      "obtainHint": "钢铁无尽回廊第 5 周",
+      "scenarios": ["钢铁清图", "仲裁与生存"],
+      "scenarioSummary": "自带锁敌链式火焰光束的副手小托里德，普通形态就能清群怪，灵化后变为高爆火焰榴弹炮，兼顾刷图效率与异常上毒。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Hoplite Virtue / Paladin Virtue", "reason": "直接补充光束基础伤害。"},
+        {"tier": "进化 III", "pick": "Moonrise Velocity（推荐）", "reason": "延长光束长度与射程，清怪覆盖面积提升最明显。"},
+        {"tier": "进化 IV", "pick": "Survivor's Edge（均衡） / Commodore's Fortune（纯暴）", "reason": "兼顾高触发叠火与稳定暴击。"}
+      ],
+      "buildDirection": "链式火焰光束 + 病毒火（配合次要·耀斑无限叠基伤）",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层弹头（Galvanized Shot）",
+        "匍匐靶心（Creeping Bullseye）",
+        "弱点专精 Prime（Primed Target Cracker）",
+        "病毒元素卡 + 火焰元素卡",
+        "致命洪流（Lethal Torrent）"
+      ],
+      "arcane": "次要·耀斑（Secondary Flare，自带火伤轻松叠满 480% 基伤）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Atomos_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:laetum",
+      "english": "Laetum",
+      "nameZh": "奏凯",
+      "slot": "secondary",
+      "recommendedVariant": "扎里曼原生灵化（无需底座，14 段直接从卡瓦莱罗买蓝图）",
+      "obtainHint": "扎里曼号 · 卡瓦莱罗声望兑换蓝图（常驻，不需等回廊）",
+      "scenarios": ["单体与中断攻坚", "Boss与执刑官", "钢铁清图"],
+      "scenarioSummary": "14 段就能做出的版本常青神枪！靠「非暴击 2000% 增伤」轻松击穿执刑官、虚空天使、中断爆破手与钢铁高难怪，且不需要昂贵紫卡。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Rapid Wrath（射速提升）", "reason": "显著拉高灵化爆炸弹药的倾泻 DPS。"},
+        {"tier": "进化 III", "pick": "Lethal Rearmament（推荐）", "reason": "爆头叠加装填速度，大幅缩短充能与切换空窗。"},
+        {"tier": "进化 IV", "pick": "Elemental Excess（非暴击流必选）", "reason": "主动降低暴击率、大幅提高触发率，最大化触发进化 V 的 2000% 增伤。"},
+        {"tier": "进化 V", "pick": "Devouring Attrition（非暴击 2000% 增伤核心）", "reason": "50% 几率对非暴击命中造成 +2000% 伤害，不堆暴击伤害反而更恐怖。"}
+      ],
+      "buildDirection": "非暴击 2000% 纯直伤 + 辐射/病毒火（千万不要插暴击率 MOD！）",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层弹头（Galvanized Shot）",
+        "致命洪流（Lethal Torrent）",
+        "黄蜂蛰刺（Hornet Strike）",
+        "电击/火焰/病毒高面板元素卡（60/60 或 90 元素）",
+        "装填/射速手感卡（切勿带暴击率卡）"
+      ],
+      "arcane": "次要·耀斑（Secondary Flare）或 次要·无情（Secondary Merciless）",
+      "rivenPriority": "优先：多重射击 / 射速 / 基础伤害 / 元素；神级负词条：负暴击几率（-CC 让 2000% 触发更稳！）",
+      "sourceUrl": "https://wiki.warframe.com/w/Laetum"
+    },
+    {
+      "id": "incarnon:magistar",
+      "english": "Magistar",
+      "nameZh": "执法者",
+      "slot": "melee",
+      "recommendedVariant": "普通执法者（灵化暴伤加成更高）或 圣洁执法者（自带重击回血）",
+      "obtainHint": "钢铁无尽回廊第 4 周",
+      "scenarios": ["单体与中断攻坚", "钢铁清图", "重击与辅助"],
+      "scenarioSummary": "近战重击震地（Heavy Slam）与重击直伤天花板，跳起一锤震地覆盖超大范围打出千万级红暴，打中断爆破手、精英怪和日常钢铁速刷都极其暴力。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Edge Of Justice（推荐） / Crushing Verdict", "reason": "直接给高额基础伤害（普通执法者基础增伤高达 +100）。"},
+        {"tier": "进化 III", "pick": "Seismic Slam（震地流必选） / Orokin Reach（平砍流）", "reason": "震地流选 Seismic Slam 放大震地半径，常规挥砍选范围。"},
+        {"tier": "进化 IV", "pick": "Critical Parallel（强烈推荐）", "reason": "基础暴击率 + 暴击伤害双加（普通版 +16% 暴率与 +1x 暴伤），造就离谱红暴倍率。"}
+      ],
+      "buildDirection": "重击震地核弹流（配震地增伤 + 初始连击 + 双暴 + 近战折磨/影响）",
+      "coreMods": [
+        "牺牲斩铁（Sacrificial Steel）或 镀层钢铁（Galvanized Steel）",
+        "肢解（Organ Shatter）或 合并肢解（Amalgam Organ Shatter，提重击准备速度）",
+        "腐坏打击（Corrupt Charge，直接起手 2x 连击）",
+        "杀戮打击（Killing Blow）",
+        "震地波纹（Seismic Wave，震地流核心）",
+        "镀层反射（Galvanized Reflex，击杀叠高初始连击）"
+      ],
+      "arcane": "近战·折磨（Melee Afflictions，震地击飞瞬间倍增异常）或 近战·暴露（Melee Exposure）",
+      "rivenPriority": "优先：暴击伤害 / 暴击几率 / 初始连击 / 基础伤害；无伤负：处决伤害 / 滑暴",
+      "sourceUrl": "https://wiki.warframe.com/w/Magistar_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:nami-solo",
+      "english": "Nami Solo",
+      "nameZh": "海波单剑",
+      "slot": "melee",
+      "recommendedVariant": "海波单剑本体（无 Prime 变体，直接安装）",
+      "obtainHint": "钢铁无尽回廊第 6 周",
+      "scenarios": ["钢铁清图", "双科研与长线", "仲裁与生存"],
+      "scenarioSummary": "平砍清图天花板近战！进化 III 的 Lone Blade 给到超大范围且满顺劈延续（100% Follow Through，砍一群怪每个人吃满 100% 伤害），配「近战·影响」电链直接全屏蒸发。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Master's Flourish / Brigand's Frenzy", "reason": "补充基础伤害与实战手感。"},
+        {"tier": "进化 III", "pick": "Lone Blade（核心必选！）", "reason": "提供极大攻击范围与 100% 顺劈延续，是海波单剑成为清图神器的灵魂词条。"},
+        {"tier": "进化 IV", "pick": "暴击与触发均衡强化", "reason": "配合急进猛突与创口溃烂稳定触发电击并引爆近战·影响。"}
+      ],
+      "buildDirection": "12x 连击平砍 + 近战·影响（Melee Influence）纯电/毒气电清图流",
+      "coreMods": [
+        "急进猛突（Blood Rush）",
+        "创口溃烂（Weeping Wounds）",
+        "异况超量（Condition Overload）",
+        "狂战士之怒（Berserker Fury）或 加速（Quickening）",
+        "剑风 Prime（Primed Reach）",
+        "电击元素卡（Volt Strike / Shocking Touch，触发近战·影响）"
+      ],
+      "arcane": "近战·影响（Melee Influence，20米内全屏扩散元素异常）",
+      "rivenPriority": "优先：攻击范围 / 攻击速度 / 暴击伤害 / 电击；无伤负：处决伤害 / 滑暴 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Nami_Solo_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:ceramic-dagger",
+      "english": "Ceramic Dagger",
+      "nameZh": "陶瓷匕首",
+      "slot": "melee",
+      "recommendedVariant": "陶瓷匕首本体（午夜电波商店换蓝图）",
+      "obtainHint": "钢铁无尽回廊第 4 周",
+      "scenarios": ["重击与辅助", "单体与中断攻坚"],
+      "scenarioSummary": "全游戏最独特的「常驻高初始连击」神器：主武器击杀就能永久叠加初始连击，既能直接连发重击灵化飞刀，也是配合副手赋能「次要·爆发（Secondary Outburst）」瞬间给副武器白嫖 240% 双暴的顶级辅助近战。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Gun and Blade（灵魂必选！）", "reason": "主武器每次击杀提供永久初始连击加成（最高叠满极高起手倍率）。"},
+        {"tier": "进化 III", "pick": "Adept Reflexes（初始连击流） / Orokin Reach", "reason": "进一步拉高初始连击层数，实现切出来瞬间满连击。"},
+        {"tier": "进化 IV", "pick": "暴击率强化档位", "reason": "让重击飞刀直伤轻松红暴。"}
+      ],
+      "buildDirection": "初始连击重击飞刀流 / 次要·爆发副手双暴启动器",
+      "coreMods": [
+        "腐坏打击（Corrupt Charge）",
+        "镀层反射（Galvanized Reflex）或 隐藏致命（Covert Lethality）",
+        "杀戮打击（Killing Blow）",
+        "牺牲斩铁（Sacrificial Steel）",
+        "合并肢解（Amalgam Organ Shatter）",
+        "病毒/腐蚀或纯直伤元素卡"
+      ],
+      "arcane": "近战·渐强（Melee Crescendo，处决叠永久连击）或 近战·暴露（Melee Exposure）",
+      "rivenPriority": "优先：初始连击 / 暴击伤害 / 暴击几率 / 基础伤害；无伤负：滑暴 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Ceramic_Dagger_Incarnon_Genesis"
+    },
+    {
+      "id": "incarnon:okina",
+      "english": "Okina",
+      "nameZh": "翁",
+      "slot": "melee",
+      "recommendedVariant": "翁 Prime（基础面板和外观都很优秀）",
+      "obtainHint": "钢铁无尽回廊第 8 周",
+      "scenarios": ["钢铁清图", "双科研与长线"],
+      "scenarioSummary": "灵化后击杀会召唤自动追踪敌人的冰冻幽灵匕首，自身攻速快、机动性强，搭配「近战·影响」电链与冰冻暴伤加成，刷图手感丝滑又炫酷。",
+      "evolutions": [
+        {"tier": "进化 II", "pick": "Synergist Surety / Seeing Red", "reason": "提升灵化幽灵匕首的基础伤害与联动收益。"},
+        {"tier": "进化 III", "pick": "Orokin Reach（推荐） / Swordsman's Celerity", "reason": "弥补双匕首基础攻击距离偏短的短板。"},
+        {"tier": "进化 IV", "pick": "Survivor's Edge（推荐） / Commodore's Fortune", "reason": "双暴+触发同步提升，更稳定触发近战·影响扩散异常。"}
+      ],
+      "buildDirection": "高速连击平砍 + 近战·影响（Melee Influence）冰电追踪飞刃流",
+      "coreMods": [
+        "急进猛突（Blood Rush）",
+        "创口溃烂（Weeping Wounds）",
+        "异况超量（Condition Overload）",
+        "剑风 Prime（Primed Reach）",
+        "镀层钢铁（Galvanized Steel）",
+        "电击元素卡（触发近战·影响）"
+      ],
+      "arcane": "近战·影响（Melee Influence）",
+      "rivenPriority": "优先：攻击范围 / 暴击伤害 / 攻击速度 / 电击；无伤负：处决伤害 / 滑暴",
+      "sourceUrl": "https://wiki.warframe.com/w/Okina_Incarnon_Genesis"
+    }
+  ]
+}

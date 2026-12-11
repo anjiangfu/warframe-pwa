@@ -84,9 +84,13 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await page.getByTestId('live-wiki-input').fill('托里德');
   await page.getByTestId('live-wiki-submit').click();
 
-  // Detail card automatically highlights Incarnon keep status & disposition
+  // Detail card automatically highlights Incarnon keep status, disposition, and verified evolution/build guide
   await expect(page.getByTestId('wiki-weapon-keep-card')).toContainText('有灵化之源');
   await expect(page.getByTestId('live-wiki-detail')).toContainText('4/5 星');
+  await expect(page.getByTestId('wiki-incarnon-guide-card')).toBeVisible();
+  await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('Final Fusillade');
+  await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('钢铁清图');
+  await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('镀层膛室');
 
   // Jump straight to Riven evaluator with Torid prefilled (including exact omegaAttenuation 1.25)
   await page.getByTestId('wiki-open-riven-btn').click();
@@ -106,10 +110,13 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await expect(page.getByTestId('riven-grade')).toContainText('C');
   await expect(page.getByTestId('riven-neg-note')).toContainText('毁卡');
 
-  // Verify Arbi quick link and image upload auto-fill via vision API
+  // Verify Arbi quick link, Gemini connection test, Base URL field, and image upload auto-fill via vision API
   await expect(page.getByTestId('riven-arbi-link')).toHaveAttribute('href', 'https://arbi.wfspeed.run/rivens/');
   await page.getByTestId('riven-config-toggle').click();
+  await expect(page.getByTestId('vision-baseurl-input')).toBeVisible();
   await page.getByTestId('vision-apikey-input').fill('demo-gemini-key');
+  await page.getByTestId('vision-test-btn').click();
+  await expect(page.getByTestId('vision-ping-status')).toContainText('连通成功');
   await page.getByTestId('vision-save-config-btn').click();
   const tinyPngBuffer = Buffer.from(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
@@ -138,7 +145,15 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await page.getByTestId('weapon-keep-input').fill('Stug');
   await expect(page.getByTestId('weapon-keep-verdict')).toContainText('水满 30 级后可安心卖');
 
-  // Verify mobile 360px and 412px zero horizontal overflow on both new tabs
+  // Switch to Incarnon Evolution & Build Guides sub-tab and filter by slot + scenario
+  await page.getByTestId('keep-subtab-incarnon').click();
+  await expect(page.getByTestId('incarnon-guide-browser')).toBeVisible();
+  await page.getByTestId('incarnon-slot-melee').click();
+  await page.getByTestId('incarnon-scenario-重击与辅助').click();
+  await expect(page.getByTestId('incarnon-guide-card:incarnon:magistar')).toBeVisible();
+  await expect(page.getByTestId('incarnon-guide-card:incarnon:ceramic-dagger')).toBeVisible();
+
+  // Verify mobile 360px and 412px zero horizontal overflow on Riven, Keep, and Incarnon guides
   for (const width of [360, 412]) {
     await page.setViewportSize({width, height: 860});
     await page.getByTestId('wiki-tab-riven').click();
