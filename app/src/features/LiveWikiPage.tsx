@@ -8,8 +8,8 @@ import {
   type LiveSearchResult,
   type LiveWikiItem,
 } from '../domain/live-wiki';
-import {findIncarnonGuide} from '../domain/incarnon-guides';
 import {findRivenWeapon} from '../domain/riven-weapons';
+import {buildWeaponGuideForLiveItem} from '../domain/weapon-builds';
 import {evaluateWeaponKeep} from '../domain/weapon-keep';
 import type {PlannerDB} from '../storage/db';
 import {
@@ -19,8 +19,8 @@ import {
 } from '../storage/live-wiki-cache';
 import type {PinnedWikiTarget} from '../storage/pinned-targets-store';
 import {CnDropsPanel} from './CnDropsPanel';
-import {IncarnonGuideCard} from './IncarnonGuideCard';
 import {RivenEvaluatorPanel,type RivenPrefill} from './RivenEvaluatorPanel';
+import {WeaponBuildCard} from './WeaponBuildCard';
 import {WeaponKeepPanel} from './WeaponKeepPanel';
 
 interface Props {
@@ -226,7 +226,7 @@ export function LiveWikiPage({
             onClick={() => setTab('keep')}
             data-testid="wiki-tab-keep"
           >
-            留卖与灵化配卡
+            留卖与全武器配卡
           </button>
           <button
             type="button"
@@ -407,10 +407,25 @@ export function LiveWikiPage({
                           </b>
                         </span>
                       )}
+                      {selectedItem.weaponStats?.criticalChance !== null &&
+                        selectedItem.weaponStats?.criticalChance !== undefined && (
+                          <span>
+                            暴击率 <b>{selectedItem.weaponStats.criticalChance}%</b>
+                            {selectedItem.weaponStats.criticalMultiplier !== null
+                              ? ` (${selectedItem.weaponStats.criticalMultiplier}x)`
+                              : ''}
+                          </span>
+                        )}
+                      {selectedItem.weaponStats?.procChance !== null &&
+                        selectedItem.weaponStats?.procChance !== undefined && (
+                          <span>
+                            触发率 <b>{selectedItem.weaponStats.procChance}%</b>
+                          </span>
+                        )}
                     </div>
                   )}
 
-                  {/* 武器详情页自动联动：清仓防误卖红绿灯 + 灵化进化/配卡场景 + 一键紫卡鉴别 */}
+                  {/* 武器详情页自动联动：清仓防误卖红绿灯 + P版/多版本配卡推荐（精选+全武器面板推演） + 一键紫卡鉴别 */}
                   {['Primary', 'Secondary', 'Melee', 'Arch-Gun', 'Arch-Melee'].includes(
                     selectedItem.category,
                   ) && (() => {
@@ -419,7 +434,7 @@ export function LiveWikiPage({
                       category: selectedItem.category,
                       parentsFromApi: selectedItem.parents,
                     });
-                    const incarnonGuide = findIncarnonGuide(selectedItem.name, selectedItem.englishName);
+                    const weaponGuide = buildWeaponGuideForLiveItem(selectedItem);
                     return (
                       <>
                         <div
@@ -469,7 +484,12 @@ export function LiveWikiPage({
                             </ul>
                           )}
                         </div>
-                        {incarnonGuide && <IncarnonGuideCard guide={incarnonGuide} />}
+                        {weaponGuide && (
+                          <WeaponBuildCard
+                            guide={weaponGuide}
+                            onLookupWeapon={q => void runSearch(q)}
+                          />
+                        )}
                       </>
                     );
                   })()}

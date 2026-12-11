@@ -37,6 +37,15 @@ export interface LiveAbilityRow {
   description: string;
 }
 
+export interface LiveWeaponStats {
+  criticalChance: number | null;
+  criticalMultiplier: number | null;
+  procChance: number | null;
+  fireRate: number | null;
+  trigger: string | null;
+  damageProfile: Record<string, number> | null;
+}
+
 export interface LiveWikiItem {
   id: string;
   name: string;
@@ -52,6 +61,7 @@ export interface LiveWikiItem {
   isPrime: boolean;
   disposition: number | null;
   omegaAttenuation: number | null;
+  weaponStats?: LiveWeaponStats;
   parents: string[];
   wikiaUrl: string | null;
   components: LiveComponentRow[];
@@ -225,6 +235,63 @@ export function parseLiveDropsPayload(raw: unknown, limit = 40): LiveDropRow[] {
   return parseDropsList(raw).slice(0, limit);
 }
 
+function normalizeRatePercent(raw: number | null): number | null {
+  if (raw === null || raw < 0) return null;
+  // WFCD sometimes returns 0.28 (fraction) and sometimes 28 (already percent in attacks[])
+  const pct = raw <= 2 ? raw * 100 : raw;
+  return Number(pct.toFixed(1));
+}
+
+function extractDamageProfile(raw: unknown): Record<string, number> | null {
+  const obj = asObj(raw);
+  if (!obj) return null;
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(obj)) {
+    const n = asNum(v);
+    if (n !== null && n > 0 && k.toLowerCase() !== 'total') {
+      out[k.toLowerCase()] = Number(n.toFixed(1));
+    }
+  }
+  return Object.keys(out).length > 0 ? out : null;
+}
+
+function extractWeaponStats(obj: Record<string, unknown>, category: string): LiveWeaponStats | undefined {
+  if (!['Primary', 'Secondary', 'Melee', 'Arch-Gun', 'Arch-Melee'].includes(category)) {
+    return undefined;
+  }
+  const attacks = Array.isArray(obj.attacks) ? obj.attacks : [];
+  const firstAttack = attacks.length > 0 ? asObj(attacks[0]) : null;
+
+  const rawCrit = asNum(obj.criticalChance) ?? asNum(firstAttack?.crit_chance);
+  const rawMult = asNum(obj.criticalMultiplier) ?? asNum(firstAttack?.crit_mult);
+  const rawProc = asNum(obj.procChance) ?? asNum(firstAttack?.status_chance);
+  const fireRate = asNum(obj.fireRate) ?? asNum(firstAttack?.speed);
+  const trigger = asStr(obj.trigger);
+  const damageProfile = extractDamageProfile(obj.damage) ?? extractDamageProfile(firstAttack?.damage);
+
+  const criticalChance = normalizeRatePercent(rawCrit);
+  const procChance = normalizeRatePercent(rawProc);
+  const criticalMultiplier = rawMult !== null && rawMult > 0 ? Number(rawMult.toFixed(2)) : null;
+
+  if (
+    criticalChance === null &&
+    criticalMultiplier === null &&
+    procChance === null &&
+    fireRate === null &&
+    !damageProfile
+  ) {
+    return undefined;
+  }
+  return {
+    criticalChance,
+    criticalMultiplier,
+    procChance,
+    fireRate: fireRate !== null ? Number(fireRate.toFixed(2)) : null,
+    trigger,
+    damageProfile,
+  };
+}
+
 export function parseLiveItemsPayload(raw: unknown, limit = 25): LiveWikiItem[] {
   if (!Array.isArray(raw)) return [];
   const items: LiveWikiItem[] = [];
@@ -292,6 +359,7 @@ export function parseLiveItemsPayload(raw: unknown, limit = 25): LiveWikiItem[] 
       isPrime: Boolean(obj.isPrime) || /\bPrime\b/i.test(name) || /\bPrime\b/i.test(englishName ?? ''),
       disposition: asNum(obj.disposition),
       omegaAttenuation: asNum(obj.omegaAttenuation),
+      weaponStats: extractWeaponStats(obj, category),
       parents,
       wikiaUrl,
       components,

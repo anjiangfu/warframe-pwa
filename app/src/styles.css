@@ -484,3 +484,22 @@
 :root[data-theme="light"] .incarnon-summary,:root[data-theme="light"] .incarnon-meta-lines,:root[data-theme="light"] .incarnon-build-box{color:#30475e}
 :root[data-theme="light"] .incarnon-evo-box,:root[data-theme="light"] .incarnon-build-box{background:#ffffff;border-color:#d4e0ec}
 :root[data-theme="light"] .incarnon-evo-pick{color:#8c5405}
+.incarnon-guide-card.is-inferred{border-left-color:#93a8bf}
+.weapon-variants-box{background:#091625;border:1px solid #26435c;border-radius:8px;padding:10px 12px;display:grid;gap:8px;font-size:12px;color:#c2d7e8}
+.weapon-variants-box strong{color:#f5d58e;font-size:13px}
+.weapon-variants-box ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.weapon-variants-box li{display:grid;gap:3px;padding:6px 8px;border-radius:6px;background:#0d1e31;border:1px solid #1e364c}
+.weapon-variants-box li small{color:var(--muted);line-height:1.55}
+.weapon-variant-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.variant-tag{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;background:#1d3348;color:#c8dced}
+.variant-tag.is-prime{background:#3a2f12;color:#f7d674;border:1px solid #8a6d20}
+.variant-tag.is-adversary{background:#341c2f;color:#f2a6de;border:1px solid #874074}
+.variant-tag.is-special{background:#123338;color:#7de6e0;border:1px solid #297a7e}
+.variant-jump-btn{margin-left:auto;padding:2px 8px;font-size:11px;min-height:26px}
+:root[data-theme="light"] .weapon-variants-box{background:#f2f6fa;border-color:#cbd9e7;color:#283e54}
+:root[data-theme="light"] .weapon-variants-box strong{color:#8c5405}
+:root[data-theme="light"] .weapon-variants-box li{background:#ffffff;border-color:#d4e0ec}
+:root[data-theme="light"] .variant-tag{background:#e4edf6;color:#2b4258}
+:root[data-theme="light"] .variant-tag.is-prime{background:#fdf3d4;color:#7a5300;border-color:#d9b44a}
+:root[data-theme="light"] .variant-tag.is-adversary{background:#fae7f5;color:#7c2463;border-color:#d48bc0}
+:root[data-theme="light"] .variant-tag.is-special{background:#e2f5f3;color:#0f5e59;border-color:#68bab3}

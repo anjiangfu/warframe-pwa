@@ -14,6 +14,23 @@ const mockTorid = [
   },
 ];
 
+const mockTiberon = [
+  {
+    uniqueName: '/Lotus/Weapons/Tenno/Rifle/Tiberon',
+    name: '狂鲨',
+    category: 'Primary',
+    type: 'Rifle',
+    masteryReq: 10,
+    disposition: 3,
+    omegaAttenuation: 1.0,
+    criticalChance: 0.26,
+    criticalMultiplier: 2.4,
+    procChance: 0.2,
+    wikiaUrl: 'https://wiki.warframe.com/w/Tiberon',
+    components: [],
+  },
+];
+
 const mockDeWeekly = `[
   {
     itemType: 'Rifle Riven Mod',
@@ -43,7 +60,9 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   page,
 }) => {
   await page.route('https://api.warframestat.us/items/search/*', async route => {
-    await route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(mockTorid)});
+    const url = decodeURIComponent(route.request().url());
+    const payload = url.includes('狂鲨') || url.toLowerCase().includes('tiberon') ? mockTiberon : mockTorid;
+    await route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(payload)});
   });
   await page.route('https://www-static.warframe.com/repos/weeklyRivensPC.json', async route => {
     await route.fulfill({status: 200, contentType: 'text/plain', body: mockDeWeekly});
@@ -145,13 +164,32 @@ test('Riven evaluator and weapon keep/sell checker integrate with live wiki and 
   await page.getByTestId('weapon-keep-input').fill('Stug');
   await expect(page.getByTestId('weapon-keep-verdict')).toContainText('水满 30 级后可安心卖');
 
-  // Switch to Incarnon Evolution & Build Guides sub-tab and filter by slot + scenario
+  // Switch to Universal Weapon Builds & Variants sub-tab and verify Prime, Adversary, and Incarnon filters
   await page.getByTestId('keep-subtab-incarnon').click();
   await expect(page.getByTestId('incarnon-guide-browser')).toBeVisible();
+  await page.getByTestId('weapon-archetype-prime').click();
+  await page.getByTestId('incarnon-slot-melee').click();
+  await expect(page.getByTestId('weapon-build-card:build:glaive')).toBeVisible();
+  await expect(page.getByTestId('weapon-build-card:build:glaive')).toContainText('Glaive Prime');
+
+  await page.getByTestId('weapon-archetype-adversary').click();
+  await page.getByTestId('incarnon-slot-secondary').click();
+  await expect(page.getByTestId('weapon-build-card:build:kuva-nukor')).toBeVisible();
+  await expect(page.getByTestId('weapon-build-card:build:kuva-nukor')).toContainText('磁力');
+
+  await page.getByTestId('weapon-archetype-all').click();
   await page.getByTestId('incarnon-slot-melee').click();
   await page.getByTestId('incarnon-scenario-重击与辅助').click();
   await expect(page.getByTestId('incarnon-guide-card:incarnon:magistar')).toBeVisible();
   await expect(page.getByTestId('incarnon-guide-card:incarnon:ceramic-dagger')).toBeVisible();
+
+  // Verify non-curated weapon in LiveWiki automatically displays Prime variant recommendation & stat-inferred build
+  await page.getByTestId('wiki-tab-items').click();
+  await page.getByTestId('live-wiki-input').fill('狂鲨');
+  await page.getByTestId('live-wiki-submit').click();
+  await expect(page.getByTestId('live-wiki-detail')).toContainText('26%');
+  await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('Tiberon Prime');
+  await expect(page.getByTestId('wiki-incarnon-guide-card')).toContainText('面板自动推演');
 
   // Verify mobile 360px and 412px zero horizontal overflow on Riven, Keep, and Incarnon guides
   for (const width of [360, 412]) {
