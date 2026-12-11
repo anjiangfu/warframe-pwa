@@ -39,9 +39,9 @@ export const PATCH_VOLATILITY_GUIDE = [
 function parseDateMs(isoOrYmd: string | null | undefined): number | null {
   if (!isoOrYmd) return null;
   const trimmed = isoOrYmd.trim();
-  // Treat YYYY-MM-DD as end of that UTC day so patches on the same verification day don't false-alarm
+  // Treat date-only YYYY-MM-DD conservatively as start of UTC day so same-day hotfixes are never missed
   if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-    const ms = Date.parse(`${trimmed}T23:59:59.999Z`);
+    const ms = Date.parse(`${trimmed}T00:00:00.000Z`);
     return Number.isFinite(ms) ? ms : null;
   }
   const ms = Date.parse(trimmed);

@@ -13,6 +13,10 @@ interface Props {
   onRefreshPatchData: () => Promise<void>;
 }
 
+function isHttpUrl(url: string | null | undefined): url is string {
+  return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+}
+
 export function PatchFreshnessBar({
   worldState,
   catalogCheckedAt,
@@ -22,15 +26,23 @@ export function PatchFreshnessBar({
   const [expanded, setExpanded] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [doneMsg, setDoneMsg] = useState('');
+  const [errMsg, setErrMsg] = useState('');
 
   const report = analyzePatchFreshness(worldState, catalogCheckedAt);
 
   async function handleRefresh() {
     setRefreshing(true);
     setDoneMsg('');
+    setErrMsg('');
     try {
       await onRefreshPatchData();
-      setDoneMsg('已清理旧百科缓存并刷新官方世界状态与补丁公告，下次检索将拉取最新面板与裂罅倾向。');
+      setDoneMsg(
+        online
+          ? '已清理旧百科缓存并刷新官方世界状态与补丁公告，下次检索将拉取最新面板与裂罅倾向。'
+          : '已清理本地旧百科缓存（当前离线，联网后重新检索即可拉取最新面板与裂罅倾向）。',
+      );
+    } catch (err) {
+      setErrMsg(err instanceof Error ? err.message : '同步失败，本地旧百科缓存已尝试清理，请稍后重试。');
     } finally {
       setRefreshing(false);
     }
@@ -48,7 +60,7 @@ export function PatchFreshnessBar({
           <small className="patch-freshness-sub">{report.detail}</small>
         </div>
         <div className="wiki-detail-actions">
-          {report.latestPatch?.link && (
+          {isHttpUrl(report.latestPatch?.link) && (
             <a href={report.latestPatch.link} target="_blank" rel="noreferrer">
               官网补丁公告 ↗
             </a>
@@ -77,6 +89,11 @@ export function PatchFreshnessBar({
           {doneMsg}
         </p>
       )}
+      {errMsg && (
+        <p className="warning" role="alert" style={{margin: 0}}>
+          {errMsg}
+        </p>
+      )}
 
       {expanded && (
         <div className="patch-details-drawer" data-testid="patch-details-drawer">
@@ -86,9 +103,15 @@ export function PatchFreshnessBar({
               <ul>
                 {report.recentPatches.map(item => (
                   <li key={item.id}>
-                    <a href={item.link} target="_blank" rel="noreferrer">
-                      [{formatPatchDateShort(item.date)}] {item.title} ↗
-                    </a>
+                    {isHttpUrl(item.link) ? (
+                      <a href={item.link} target="_blank" rel="noreferrer">
+                        [{formatPatchDateShort(item.date)}] {item.title} ↗
+                      </a>
+                    ) : (
+                      <span>
+                        [{formatPatchDateShort(item.date)}] {item.title}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
