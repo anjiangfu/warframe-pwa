@@ -1,8 +1,8 @@
 {
-  "catalogVersion": "2026.12.11.2",
+  "catalogVersion": "2026.12.14.1",
   "checkedAt": "2026-12-11",
   "sourceUrl": "https://wiki.warframe.com/w/Weapons",
-  "note": "收录 50+ 把热门非灵化主力 P 版、赤毒/信条/终幕（Coda）、1999 及 Update 39~42 新版本武器配卡（叠加 13 把灵化之源共 63 把精选）；每把武器均按真实机制定制可切换配置 A/B/C。",
+  "note": "收录 75 把热门非灵化/进阶灵化/赤毒/信条/全套 14 把终幕（Coda）与 2025–2026 新版本主力武器（叠加 13 把核心灵化共 88 把精选）；每把武器均按真实机制定制可切换配置 A/B/C。",
   "guides": [
     {
       "id": "build:acceltra",
@@ -1825,6 +1825,957 @@
       "arcane": "主要·关键（Primary Crux · 省弹药+300%触发）或 主要·无情",
       "rivenPriority": "优先：多重射击 / 暴击伤害 / 触发几率 / 射速；无伤负：变焦",
       "sourceUrl": "https://wiki.warframe.com/w/Enkaus"
+    },
+    {
+      "id": "build:dread",
+      "english": "Dread",
+      "nameZh": "恐惧",
+      "slot": "primary",
+      "weaponClass": "灵化宽幅火刃弓",
+      "archetype": "incarnon",
+      "recommendedVariant": "恐惧（Dread · 无 P 版，配灵化之源 + 专属「无形之恨」集团卡隐身必红暴！）",
+      "variants": [
+        {
+          "name": "恐惧（Dread）",
+          "tag": "灵化主力",
+          "note": "击杀追猎者（Stalker）极易掉蓝图，装上钢铁无尽回廊灵化之源直接进化为宽幅火刃长弓。"
+        }
+      ],
+      "obtainHint": "追猎者掉落蓝图 + 钢铁之路无尽回廊轮换获取灵化之源",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
+      "scenarioSummary": "老牌红暴弓装上灵化后发射超宽穿透火焰剑气！配专属集团卡「无形之恨（Unseen Dread）」隐身状态下暴击伤害直接暴涨 +175%，配毒气聚怪或病毒切割一箭穿屏！",
+      "buildDirection": "灵化穿透火刃 + 毒气聚怪核弹（或病毒切割+长弓锐目爆头）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "致命延迟（Critical Delay）",
+        "弱点感应（Vital Sense）",
+        "猎人战备 / 无形之恨（集团卡）",
+        "恶性力场 + 步枪元素师（毒气/病毒切）"
+      ],
+      "arcane": "主要·长弓锐目（Longbow Sharpshot）或 主要·无情",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 毒素；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Dread"
+    },
+    {
+      "id": "build:paris",
+      "english": "Paris",
+      "nameZh": "帕里斯",
+      "slot": "primary",
+      "weaponClass": "灵化高触发宽幅弓",
+      "archetype": "incarnon",
+      "recommendedVariant": "帕里斯 Prime（Paris Prime · 装灵化之源 + 专属「布哈萨」集团卡白嫖 +200% 触发！）",
+      "variants": [
+        {
+          "name": "帕里斯 Prime（Paris Prime）",
+          "tag": "Prime 灵化首选",
+          "note": "常驻永不入库 P 版弓，装上灵化之源后触发率高达 200%+，清图爆炸/毒气极猛！"
+        },
+        {
+          "name": "帕里斯（Paris）",
+          "tag": "过渡版",
+          "note": "水满 30 级即可，灵化务必装在 Prime 版上。"
+        }
+      ],
+      "obtainHint": "常驻遗物获取帕里斯 Prime + 钢铁之路无尽回廊获取灵化之源",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "灵化后发射自带火焰的宽幅穿透光波，插专属集团卡「布哈萨·帕里斯（Bhisaj-Bal）」直接给 +200% 触发率并回血！走新版爆炸或毒气聚怪每箭必触多重异常！",
+      "buildDirection": "超高触发灵化爆炸清屏（配专属布哈萨集团卡 + 步枪元素师）或 毒气聚怪",
+      "coreMods": [
+        "布哈萨·帕里斯（专属集团卡 +200%触发）",
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "致命延迟 + 弱点感应",
+        "低温弹头 Prime（与自带火合爆炸）",
+        "步枪元素师 + 灵敏扳机"
+      ],
+      "arcane": "主要·无情（Primary Merciless）或 主要·长弓锐目",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 元素；无伤负：变焦 / 穿刺",
+      "sourceUrl": "https://wiki.warframe.com/w/Paris_Prime"
+    },
+    {
+      "id": "build:miter",
+      "english": "Miter",
+      "nameZh": "米特尔",
+      "slot": "primary",
+      "weaponClass": "灵化追踪爆裂锯盘",
+      "archetype": "incarnon",
+      "recommendedVariant": "米特尔（Miter · 无 P 版，灵化后自动追踪反弹爆裂火球，还能插专属破罩集团卡！）",
+      "variants": [
+        {
+          "name": "米特尔（Miter）",
+          "tag": "灵化主力",
+          "note": "谷神星双 Boss 掉落部件，装上灵化之源后全自动发射追踪弹跳爆炸火球，强到离谱！"
+        }
+      ],
+      "obtainHint": "谷神星刺杀（Exta）掉落部件 + 钢铁无尽回廊获取灵化之源",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线",
+        "仲裁与生存"
+      ],
+      "scenarioSummary": "装上灵化之源后彻底脱胎换骨！自动发射锁敌追踪的弹跳火焰爆裂球，而且本体能插专属集团卡「中和正义（Neutralizing Justice）」90% 概率一发永久炸碎 Corpus 罩子！",
+      "buildDirection": "灵化追踪火球·新版爆炸清屏（或 病毒火+猎人战备+中和正义破罩）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "致命延迟（Critical Delay）",
+        "弱点感应（Vital Sense）",
+        "卑劣加速（Vile Acceleration）",
+        "低温弹头 Prime（与自带火合爆炸）",
+        "步枪元素师 / 中和正义（破罩集团卡）"
+      ],
+      "arcane": "主要·无情（Primary Merciless）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 射速；无伤负：变焦 / 穿刺",
+      "sourceUrl": "https://wiki.warframe.com/w/Miter"
+    },
+    {
+      "id": "build:angstrum",
+      "english": "Angstrum",
+      "nameZh": "棱晶·安格斯壮",
+      "slot": "secondary",
+      "weaponClass": "灵化弹跳追踪火球炮",
+      "archetype": "incarnon",
+      "recommendedVariant": "棱晶·安格斯壮（Prisma Angstrum · 必选棱晶版！唯一不需爆头、打身体就秒充能的灵化！）",
+      "variants": [
+        {
+          "name": "棱晶·安格斯壮（Prisma Angstrum）",
+          "tag": "棱晶灵化首选",
+          "note": "虚空商人 Baro 出售，打身体就能瞬间充满灵化槽，发射全自动反弹追踪火球！"
+        },
+        {
+          "name": "安格斯壮（Angstrum）",
+          "tag": "过渡版",
+          "note": "普通版水满即可，灵化请装在棱晶版上。"
+        }
+      ],
+      "obtainHint": "虚空商人（Baro）兑换棱晶版 + 钢铁无尽回廊获取灵化之源",
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "全游戏手感最安逸的灵化副手！不需要瞄头，对着怪堆随便轰两发就充满灵化，切形态后疯狂发射自动寻敌弹跳的追踪火球，配「次要·耀斑」无脑清屏！",
+      "buildDirection": "打身充能追踪火球·病毒火耀斑（或 1999 磁力+新版爆炸清屏）",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "匍匐靶心（Creeping Bullseye）",
+        "弱点专精 Prime（Primed Target Cracker）",
+        "致命洪流（Lethal Torrent）",
+        "冻伤 + 瘟疫手枪（组病毒）",
+        "火焰装填 Prime / 磁力威力"
+      ],
+      "arcane": "次要·耀斑（Secondary Cascadia Flare · +480%基伤）",
+      "rivenPriority": "优先：多重射击 / 暴击伤害 / 暴击几率 / 射速；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Prisma_Angstrum"
+    },
+    {
+      "id": "build:despair",
+      "english": "Despair",
+      "nameZh": "绝望",
+      "slot": "secondary",
+      "weaponClass": "灵化延迟爆裂飞刀",
+      "archetype": "incarnon",
+      "recommendedVariant": "绝望（Despair · 追猎者经典飞刀，灵化后每把飞刀落地/命中延迟引爆火焰炸弹！）",
+      "variants": [
+        {
+          "name": "绝望（Despair）",
+          "tag": "灵化主力",
+          "note": "追猎者稀有掉落蓝图，灵化后直接变身全自动粘性火焰炸弹发射器！"
+        }
+      ],
+      "obtainHint": "追猎者掉落蓝图 + 钢铁无尽回廊获取灵化之源",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
+      "scenarioSummary": "灵化形态投出的飞刀会插在敌人或地面上延迟爆出高额火焰范围伤害，配合超高射速与「次要·耀斑」或「新版爆炸」瞬间炸穿怪群。",
+      "buildDirection": "粘性火焰飞刀·病毒火耀斑（或 低温单卡直合新版爆炸）",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层射术（Galvanized Shot）",
+        "匍匐靶心 + 弱点专精 Prime",
+        "致命洪流（Lethal Torrent）",
+        "冻伤 + 瘟疫手枪 + 火焰装填 Prime",
+        "暴风 Prime（扩大飞刀爆径）"
+      ],
+      "arcane": "次要·耀斑（Secondary Cascadia Flare）",
+      "rivenPriority": "优先：多重射击 / 暴击伤害 / 暴击几率 / 毒素；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Despair"
+    },
+    {
+      "id": "build:kunai",
+      "english": "Kunai",
+      "nameZh": "苦无",
+      "slot": "secondary",
+      "weaponClass": "灵化自瞄爆头飞刀",
+      "archetype": "incarnon",
+      "recommendedVariant": "苦无（Kunai · 装灵化之源后自动锁头爆头！专为「次要·死首」而生）",
+      "variants": [
+        {
+          "name": "苦无（Kunai）",
+          "tag": "灵化首选",
+          "note": "商城蓝图极易做，灵化后飞刀自带智能追踪敌人头部/弱点！切勿装在 MK1-苦无上。"
+        },
+        {
+          "name": "MK1-苦无（MK1-Kunai）",
+          "tag": "过渡版",
+          "note": "水满 30 级卖掉即可。"
+        }
+      ],
+      "obtainHint": "商城蓝图 + 钢铁无尽回廊获取灵化之源",
+      "scenarios": [
+        "单体与中断攻坚",
+        "钢铁清图"
+      ],
+      "scenarioSummary": "全游戏最省心的爆头神器：切灵化后随便往敌人方向扔飞刀，飞刀会自动拐弯精准命中头部并触发超高爆头暴击倍率，吃满「次要·死首」和「镀层准星」！",
+      "buildDirection": "自瞄锁头爆头流（次要·死首 + 镀层准星 + 1999 磁力破超宏）",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层射术（Galvanized Shot）",
+        "镀层准星（Galvanized Crosshairs · 自动锁头白嫖满暴率！）",
+        "弱点专精 Prime",
+        "致命洪流 + 磁力威力",
+        "冻伤 + 瘟疫手枪（病毒）"
+      ],
+      "arcane": "次要·死首（Secondary Deadhead · 自瞄锁头 100% 吃满！）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 毒素或冰冻 / 射速；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Kunai"
+    },
+    {
+      "id": "build:lato",
+      "english": "Lato",
+      "nameZh": "拉托",
+      "slot": "secondary",
+      "weaponClass": "灵化暴击跳弹手枪",
+      "archetype": "incarnon",
+      "recommendedVariant": "拉托·破坏者（Lato Vandal · 灵化首选，面板远强于普通拉托；创始人专属 P 版除外）",
+      "variants": [
+        {
+          "name": "拉托·破坏者（Lato Vandal）",
+          "tag": "破坏者灵化首选",
+          "note": "精英圣殿突袭（ESO）第 8 波掉落，装灵化后超高暴率跳弹清屏！"
+        },
+        {
+          "name": "拉托（Lato）",
+          "tag": "过渡版",
+          "note": "如果还没刷到破坏者也可先装在普通拉托体验（紫卡倾向略高）。"
+        }
+      ],
+      "obtainHint": "精英圣殿突袭（ESO）掉落破坏者部件 + 钢铁无尽回廊获取灵化之源",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "看似朴素的初始小手枪，装上灵化后每发子弹命中都会分裂成多发超高暴击跳弹，配合 1999「磁力威力」或「病毒火耀斑」点谁谁死！",
+      "buildDirection": "超高暴率跳弹·病毒火耀斑（或 1999 磁力+新版爆炸清屏）",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层射术（Galvanized Shot）",
+        "匍匐靶心 + 弱点专精 Prime",
+        "致命洪流（Lethal Torrent）",
+        "冻伤 + 瘟疫手枪 + 火焰装填 Prime",
+        "磁力威力 / 强力追踪"
+      ],
+      "arcane": "次要·耀斑（Secondary Cascadia Flare）或 次要·死首",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 元素；无伤负：变焦 / 冲击",
+      "sourceUrl": "https://wiki.warframe.com/w/Lato_Vandal"
+    },
+    {
+      "id": "build:sybaris",
+      "english": "Sybaris",
+      "nameZh": "席芭莉丝",
+      "slot": "primary",
+      "weaponClass": "灵化强制爆炸四连发步枪",
+      "archetype": "incarnon",
+      "recommendedVariant": "席芭莉丝 Prime（Sybaris Prime · 装灵化后四连发自带 100% 强制新版爆炸异常！）",
+      "variants": [
+        {
+          "name": "席芭莉丝 Prime（Sybaris Prime）",
+          "tag": "Prime 灵化首选",
+          "note": "超高暴击+触发底子，灵化后四连发自带强制爆炸异常，清屏与手感双绝！"
+        },
+        {
+          "name": "Dex 席芭莉丝（Dex Sybaris）",
+          "tag": "周年纪念备选",
+          "note": "周年庆白嫖，没 P 版前也可装灵化。"
+        }
+      ],
+      "obtainHint": "虚空遗物/交易获取席芭莉丝 Prime + 钢铁无尽回廊获取灵化之源",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "专为新版爆炸而生的优雅杠杆步枪！切灵化后变为四连发点射，每发自带 100% 强制触发新版爆炸异常，配病毒/磁力+步枪元素师，点射一下直接炸穿整群钢铁怪！",
+      "buildDirection": "自带强制爆炸 + 病毒/磁力双乘区（配步枪元素师放大爆炸与流血）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "致命延迟 + 弱点感应",
+        "低温弹头 Prime + 恶性力场（病毒放大强制爆炸！）",
+        "步枪元素师（极大放大强制爆炸伤！）",
+        "磁力弹容 / 撕裂 Prime"
+      ],
+      "arcane": "主要·死首（Primary Deadhead）或 主要·无情",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 毒素或冰冻；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Sybaris_Prime"
+    },
+    {
+      "id": "build:dual-ichor",
+      "english": "Dual Ichor",
+      "nameZh": "恶脓双斧",
+      "slot": "melee",
+      "weaponClass": "灵化毒云双斧",
+      "archetype": "incarnon",
+      "recommendedVariant": "恶脓双斧（Dual Ichor · 无 P 版，灵化击杀留持续毒云！配近战影响全自动清屏）",
+      "variants": [
+        {
+          "name": "恶脓双斧（Dual Ichor）",
+          "tag": "灵化天花板",
+          "note": "氏族生物实验室蓝图，装上灵化之源后击杀留下的毒云还能自己触发元素扩散，强到离谱！"
+        }
+      ],
+      "obtainHint": "氏族生物实验室蓝图 + 钢铁无尽回廊获取灵化之源",
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "自带原生毒素，装上灵化后每次击杀都会在原地生成一片持续造成伤害的毒素云雾！更逆天的是毒云本身能不断触发「近战·影响」电链或毒妈剧毒鞭笞，站在原地自动连环清屏！",
+      "buildDirection": "原生毒云 + 纯电近战影响（双扩散永动清屏）或 腐蚀/毒气影响",
+      "coreMods": [
+        "异况超量（Condition Overload）",
+        "急进猛突（Blood Rush）",
+        "创口溃烂（Weeping Wounds）",
+        "镀层钢铁（Galvanized Steel）",
+        "电击触点（单电合成腐蚀并触发近战影响！）",
+        "镀层元素师 + 剑风 Prime + 狂战士之怒"
+      ],
+      "arcane": "近战·影响（Melee Influence · 与毒云产生质变连锁！）",
+      "rivenPriority": "优先：暴击伤害 / 攻击范围 / 攻击速度 / 电击；无伤负：滑行暴击",
+      "sourceUrl": "https://wiki.warframe.com/w/Dual_Ichor"
+    },
+    {
+      "id": "build:anku",
+      "english": "Anku",
+      "nameZh": "夺魂死神",
+      "slot": "melee",
+      "weaponClass": "灵化强制切割镰刀（俗称安库）",
+      "archetype": "incarnon",
+      "recommendedVariant": "夺魂死神（Anku / 俗称安库 · 灵化后滑砍 6 秒内所有攻击 100% 强制触发切割！）",
+      "variants": [
+        {
+          "name": "夺魂死神（Anku）",
+          "tag": "灵化主力",
+          "note": "氏族天诺实验室蓝图，装灵化后滑砍一下直接进入 6 秒「刀刀强制切割」状态！"
+        }
+      ],
+      "obtainHint": "氏族天诺实验室蓝图 + 钢铁无尽回廊获取灵化之源",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
+      "scenarioSummary": "玩家常叫「安库」。装上灵化之源后获得 3 米超长镰刀范围，滑行攻击后 6 秒内所有轻重击 100% 强制触发无视护甲的切割流血！既能玩「近战·苦痛」重击秒杀，也能玩「近战·影响」电链割草！",
+      "buildDirection": "滑砍强制切割 + 近战影响电链（或 镰刀重击苦痛秒杀）",
+      "coreMods": [
+        "异况超量（Condition Overload）",
+        "急进猛突（Blood Rush）",
+        "创口溃烂（Weeping Wounds）",
+        "镀层钢铁（Galvanized Steel）",
+        "电击触点 + 镀层元素师",
+        "剑风 Prime + 狂战士之怒"
+      ],
+      "arcane": "近战·影响（Melee Influence）或 近战·苦痛（重击流）",
+      "rivenPriority": "优先：暴击伤害 / 攻击范围 / 攻击速度 / 暴击几率；无伤负：穿刺",
+      "sourceUrl": "https://wiki.warframe.com/w/Anku"
+    },
+    {
+      "id": "build:coda-synapse",
+      "english": "Coda Synapse",
+      "nameZh": "终幕·突触生化枪",
+      "slot": "primary",
+      "weaponClass": "原生腐蚀超高暴光束步枪",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·突触生化枪（Coda Synapse · 自带腐蚀 + 逆天暴率，Update 38.5 终幕光束王！）",
+      "progenitorElement": "磁力（直接自带腐蚀+磁力！）或 火焰/冰冻",
+      "variants": [
+        {
+          "name": "终幕·突触生化枪（Coda Synapse）",
+          "tag": "终幕首选",
+          "note": "自带腐蚀与穿透、超高暴击率与暴伤底子，配磁力或冰冻基因直接单点融化一切！"
+        },
+        {
+          "name": "突触生化枪（Synapse）",
+          "tag": "过渡版",
+          "note": "氏族生物实验室蓝图，有终幕版后直接换终幕版。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "单体与中断攻坚",
+        "双科研与长线",
+        "钢铁清图"
+      ],
+      "scenarioSummary": "原生自带腐蚀伤害且基础暴率极高！选磁力基因后自带「腐蚀+磁力」，再插冰火直接走「新版爆炸」或「病毒+腐蚀+磁力」三复合异常，单体爆发极恐怖！",
+      "buildDirection": "原生腐蚀 + 新版爆炸清屏（或 磁力+病毒+腐蚀三复合点杀）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "致命延迟 + 弱点感应",
+        "白霜弹头 + 铝热焊弹（组新版爆炸！）",
+        "猎人战备 / 步枪元素师",
+        "卑劣加速"
+      ],
+      "arcane": "主要·死首（或 主要·霜冻 / 无情）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 毒素或冰冻 / 射速；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Synapse"
+    },
+    {
+      "id": "build:coda-hema",
+      "english": "Coda Hema",
+      "nameZh": "终幕·血肢",
+      "slot": "primary",
+      "weaponClass": "原生病毒吸血点射步枪",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·血肢（Coda Hema · 无需肝氏族 5000 突变原样本！自带病毒+爆头吸血）",
+      "progenitorElement": "火焰（直组病毒火！）或 磁力（1999 破超宏）",
+      "variants": [
+        {
+          "name": "终幕·血肢（Coda Hema）",
+          "tag": "终幕首选",
+          "note": "彻底告别地狱级氏族研发！暴率与触发大幅增强，自带病毒+爆头回血，换弹耗少量血量无限弹药！"
+        },
+        {
+          "name": "血肢（Hema）",
+          "tag": "过渡版",
+          "note": "氏族研发成本极高，强烈建议直接刷终幕版。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "自带原生病毒伤害且不消耗常规弹药（换弹扣少量血量、爆头立刻回血）！选火焰或磁力基因，直接玩病毒+火+磁力或新版爆炸，续航极强。",
+      "buildDirection": "原生病毒 + 磁力火全能爆头（或 1999 主要关键省血换弹爆炸流）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "致命延迟 + 弱点感应",
+        "磁力弹容（1999 磁力+弹匣）",
+        "地狱火 / 铝热焊弹（火焰半剥甲）",
+        "步枪元素师 + 卑劣加速"
+      ],
+      "arcane": "主要·死首（Primary Deadhead）或 主要·关键（省换弹扣血！）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 射速；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Hema"
+    },
+    {
+      "id": "build:coda-catabolyst",
+      "english": "Coda Catabolyst",
+      "nameZh": "终幕·异化者",
+      "slot": "secondary",
+      "weaponClass": "腐蚀光束 + 换弹核弹手雷",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·异化者（Coda Catabolyst · 必配专属集团卡「临界突变」连丢 3 颗必暴核弹！）",
+      "progenitorElement": "火焰（叠次要耀斑）或 磁力（破超宏）",
+      "variants": [
+        {
+          "name": "终幕·异化者（Coda Catabolyst）",
+          "tag": "终幕首选",
+          "note": "空弹换弹时连扔 3 颗超高暴击腐蚀榴弹！配「临界突变」集团卡炸一片！"
+        },
+        {
+          "name": "异化者（Catabolyst）",
+          "tag": "过渡版",
+          "note": "氏族生物实验室蓝图，有终幕版后直接换终幕版。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
+      "scenarioSummary": "极富乐趣的机制副武器：主射是自带腐蚀的激光，打空弹匣按换弹会一口气甩出 3 颗高暴腐蚀手雷！插专属集团卡「临界突变（Critical Mutation）」每次击杀再叠暴率暴伤！",
+      "buildDirection": "专属「临界突变」集团卡 + 原生腐蚀三连手雷（配爆炸或火焰耀斑）",
+      "coreMods": [
+        "临界突变（Critical Mutation · 专属核心集团卡！）",
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层射术（Galvanized Shot）",
+        "弱点专精 Prime",
+        "致命洪流（加快打空弹匣丢雷！）",
+        "冻伤 + 火焰装填 Prime（爆炸/耀斑）",
+        "磁力威力"
+      ],
+      "arcane": "次要·耀斑（Secondary Cascadia Flare）或 次要·无情",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 毒素或火焰 / 射速；无伤负：弹匣容量（越小越快丢雷！）",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Catabolyst"
+    },
+    {
+      "id": "build:coda-mire",
+      "english": "Coda Mire",
+      "nameZh": "终幕·米尔",
+      "slot": "melee",
+      "weaponClass": "毒爆单手剑",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·米尔（Coda Mire · 震地自带毒素 + 专属「剧毒枯萎」集团卡白嫖 +100% 毒伤！）",
+      "progenitorElement": "电击（激活近战影响！）或 火焰",
+      "variants": [
+        {
+          "name": "终幕·米尔（Coda Mire）",
+          "tag": "终幕首选",
+          "note": "全面重制的老牌剧毒单手剑，自带震地必触毒素 + 可插专属「剧毒枯萎」集团卡！"
+        },
+        {
+          "name": "米尔（Mire）",
+          "tag": "过渡版",
+          "note": "普通版水满即可，有终幕版直接换终幕版。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "钢铁清图",
+        "重击与辅助"
+      ],
+      "scenarioSummary": "可插专属集团卡「剧毒枯萎（Toxic Blight）」白嫖 +100% 毒素伤害与集团病毒爆炸！选电击基因直接玩「近战·影响」电链，或走震地重击毒素爆裂！",
+      "buildDirection": "剧毒枯萎集团卡 + 电击基因近战影响（或 震地毒爆重击流）",
+      "coreMods": [
+        "剧毒枯萎（专属集团卡 +100%毒伤+病毒爆）",
+        "异况超量 + 急进猛突 + 创口溃烂",
+        "镀层钢铁（Galvanized Steel）",
+        "电击触点（配合电基因近战影响）",
+        "镀层元素师 + 剑风 Prime + 狂战士之怒"
+      ],
+      "arcane": "近战·影响（Melee Influence）或 近战·暴露",
+      "rivenPriority": "优先：暴击伤害 / 攻击范围 / 攻击速度 / 电击；无伤负：滑行暴击",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Mire"
+    },
+    {
+      "id": "build:coda-hirudo",
+      "english": "Coda Hirudo",
+      "nameZh": "终幕·蚂蟥",
+      "slot": "melee",
+      "weaponClass": "暴击吸血格斗爪",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·蚂蟥（Coda Hirudo · 暴击即吸血+叠血上限！血牛战甲永动机近战）",
+      "progenitorElement": "电击（近战影响）或 磁力（破超宏）",
+      "variants": [
+        {
+          "name": "终幕·蚂蟥（Coda Hirudo）",
+          "tag": "终幕首选",
+          "note": "暴击直接恢复自身 5% 生命值并临时提高最大生命上限，且终幕版暴击/触发大幅提升！"
+        },
+        {
+          "name": "蚂蟥（Hirudo）",
+          "tag": "过渡版",
+          "note": "普通版水满即可，有终幕版直接换终幕版。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "自带「暴击吸血 + 叠加生命上限」的永动机格斗拳套！极高攻速配合「近战·影响」电链能瞬间边回满血边清屏，非常适合沙甲、蛆甲、库勒沃、狼妹等近战血牛！",
+      "buildDirection": "暴击永动吸血 + 近战影响纯电（或 病毒切割高频狂殴）",
+      "coreMods": [
+        "异况超量（Condition Overload）",
+        "急进猛突（Blood Rush）",
+        "创口溃烂（Weeping Wounds）",
+        "镀层钢铁（Galvanized Steel）",
+        "电击触点 + 镀层元素师",
+        "剑风 Prime + 狂战士之怒"
+      ],
+      "arcane": "近战·影响（Melee Influence）",
+      "rivenPriority": "优先：暴击伤害 / 攻击范围 / 暴击几率 / 攻击速度；无伤负：穿刺",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Hirudo"
+    },
+    {
+      "id": "build:coda-caustacyst",
+      "english": "Coda Caustacyst",
+      "nameZh": "终幕·灼蚀变体镰",
+      "slot": "melee",
+      "weaponClass": "酸液波定身镰刀",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·灼蚀变体镰（Coda Caustacyst · 原生腐蚀 + 重击甩出定身剥甲酸液波！）",
+      "progenitorElement": "电击（近战影响）或 火焰/磁力",
+      "variants": [
+        {
+          "name": "终幕·灼蚀变体镰（Coda Caustacyst）",
+          "tag": "终幕首选",
+          "note": "重击向前铺开一条持续造成腐蚀与定身控制的酸液走廊，终幕版暴击面板终于能打了！"
+        },
+        {
+          "name": "灼蚀变体镰（Caustacyst）",
+          "tag": "过渡版",
+          "note": "氏族生物实验室蓝图，有终幕版直接换终幕版。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "钢铁清图",
+        "重击与辅助"
+      ],
+      "scenarioSummary": "原生自带腐蚀伤害，每次重击都能往前甩出一道把敌人定身并持续剥甲的酸液波！既能走「近战·影响」电链平砍，也能玩「重击酸液波 + 近战苦痛」强制切割！",
+      "buildDirection": "重击酸液波强制切割（近战苦痛）或 原生腐蚀+电击近战影响",
+      "coreMods": [
+        "镀层钢铁（Galvanized Steel）",
+        "镀层反射（Galvanized Reflex）",
+        "异况超量 + 杀伤计数",
+        "并合肢解 + 镀层元素师",
+        "电击触点（或 病毒/火焰）"
+      ],
+      "arcane": "近战·影响（Melee Influence）或 近战·苦痛（重击流）",
+      "rivenPriority": "优先：暴击伤害 / 暴击几率 / 攻击范围 / 初始连击；无伤负：滑行暴击",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Caustacyst"
+    },
+    {
+      "id": "build:coda-tysis",
+      "english": "Coda Tysis",
+      "nameZh": "终幕·啐沫者",
+      "slot": "secondary",
+      "weaponClass": "三段延迟超高触发腐蚀手枪",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·啐沫者（Coda Tysis · 原生腐蚀 + 50%+ 基础触发，一枪三段叠满全屏异常！）",
+      "progenitorElement": "磁力（1999 破超宏+多1种异常！）或 火焰",
+      "variants": [
+        {
+          "name": "终幕·啐沫者（Coda Tysis）",
+          "tag": "终幕首选",
+          "note": "每发毒镖命中后 2 秒内再跳 2 次独立腐蚀判定，堪称单体最强上毒兼异常融怪手枪！"
+        },
+        {
+          "name": "啐沫者（Tysis）",
+          "tag": "过渡版",
+          "note": "普通版水满即可，有终幕版直接换终幕版。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "上毒与工具",
+        "单体与中断攻坚"
+      ],
+      "scenarioSummary": "超高基础触发率 + 原生腐蚀 + 每枪三段延迟判定！插「次要·阻碍」打一两枪就能给爆破手瞬间挂满 10 种以上异常，或直接堆「镀层射术 + 耀斑/爆炸」靠纯触发融化单体！",
+      "buildDirection": "三段延迟全异常上毒王（次要·阻碍）或 纯触发高火耀斑直伤",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层射术（Galvanized Shot）",
+        "致命洪流 + 增压弹匣",
+        "冻伤 + 瘟疫手枪（组病毒，自带腐蚀！）",
+        "火焰装填 Prime + 磁力威力"
+      ],
+      "arcane": "次要·阻碍（Secondary Encumber）或 次要·耀斑（直伤）",
+      "rivenPriority": "优先：多重射击 / 触发几率 / 射速 / 火焰；无伤负：暴击几率（纯触发流）",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Tysis"
+    },
+    {
+      "id": "build:coda-pox",
+      "english": "Coda Pox",
+      "nameZh": "终幕·脓痘",
+      "slot": "secondary",
+      "weaponClass": "投掷毒雾囊剥甲副手",
+      "archetype": "adversary",
+      "recommendedVariant": "终幕·脓痘（Coda Pox · 投掷持续毒雾团，群体剥甲+范围全异常上毒神器！）",
+      "progenitorElement": "电击（与自带毒直合腐蚀剥甲！）或 磁力/火焰",
+      "variants": [
+        {
+          "name": "终幕·脓痘（Coda Pox）",
+          "tag": "终幕首选",
+          "note": "大幅补强弹药储备、暴击与范围！往路口扔两颗持续毒雾就能自动剥光一票钢铁怪护甲！"
+        },
+        {
+          "name": "脓痘（Pox）",
+          "tag": "过渡版",
+          "note": "氏族生物实验室蓝图，有终幕版直接换终幕版。"
+        }
+      ],
+      "obtainHint": "霍瓦尼亚中央商场埃莉诺处用活体心肌细胞兑换",
+      "scenarios": [
+        "上毒与工具",
+        "钢铁清图"
+      ],
+      "scenarioSummary": "扔出去落地炸开一片持续 4 秒的毒雾云，持续高频挂元素异常！配电击基因直接变「群体腐蚀剥甲雾」，或插「次要·阻碍 / 耀斑」把路口变成绝命毒气室！",
+      "buildDirection": "范围剥甲毒雾上毒（次要·阻碍）或 新版爆炸/病毒火耀斑持续烧融",
+      "coreMods": [
+        "镀层扩散（Galvanized Diffusion）",
+        "镀层射术（Galvanized Shot）",
+        "致命洪流（Lethal Torrent）",
+        "暴风 Prime（扩大毒雾覆盖范围！）",
+        "冻伤 + 火焰装填 Prime（或电击合腐蚀）",
+        "手枪元素师 + 磁力威力"
+      ],
+      "arcane": "次要·阻碍（群体挂全异常）或 次要·耀斑（+480% 毒雾烧伤）",
+      "rivenPriority": "优先：多重射击 / 触发几率 / 火焰或电击 / 射速；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Coda_Pox"
+    },
+    {
+      "id": "build:kuva-chakkhurr",
+      "english": "Kuva Chakkhurr",
+      "nameZh": "赤毒·邪眼",
+      "slot": "primary",
+      "weaponClass": "高暴爆裂燧发步枪（俗称查库尔）",
+      "archetype": "adversary",
+      "recommendedVariant": "赤毒·邪眼（Kuva Chakkhurr / 俗称查库尔 · 自带强制冲击+50%基础暴率，内置出血一枪秒！）",
+      "progenitorElement": "毒素（单插冰合病毒）或 火焰/磁力",
+      "variants": [
+        {
+          "name": "赤毒·邪眼（Kuva Chakkhurr）",
+          "tag": "赤毒唯一",
+          "note": "击败赤毒玄骸获取，自带 50% 恐怖基础暴率 + 命中强制冲击 + 范围爆炸！"
+        }
+      ],
+      "obtainHint": "赤毒玄骸（Kuva Lich）击杀获取",
+      "scenarios": [
+        "单体与中断攻坚",
+        "钢铁清图",
+        "Boss与执刑官"
+      ],
+      "scenarioSummary": "玩家常叫「查库尔」。50% 基础暴率配合低射速 + 命中强制冲击，天生就是「内置出血（Internal Bleeding）」70% 强制切割的完美载体！一枪爆头红暴直接带走钢铁重甲与周边杂兵！",
+      "buildDirection": "内置出血 70% 强制切割（病毒）或 纯辐射爆头一枪秒 Boss",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "致命延迟（稳定红暴！）",
+        "弱点感应（Vital Sense）",
+        "内置出血（70% 强制冲击转天价切割！）",
+        "低温弹头 Prime（与毒基因合病毒）",
+        "膛线 + 步枪元素师 + 火焰风暴 Prime"
+      ],
+      "arcane": "主要·死首（Primary Deadhead · 极度契合高倍率爆头！）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 装填速度；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Kuva_Chakkhurr"
+    },
+    {
+      "id": "build:kuva-ogris",
+      "english": "Kuva Ogris",
+      "nameZh": "赤毒·食人女魔",
+      "slot": "primary",
+      "weaponClass": "火海核弹火箭筒（俗称奥格里斯）",
+      "archetype": "adversary",
+      "recommendedVariant": "赤毒·食人女魔（Kuva Ogris / 奥格里斯 · 必插「夜巡燃烧弹」集团卡！仲裁/防卫清屏真神）",
+      "progenitorElement": "火焰（强化燃烧弹火海！）或 磁力（破超宏）",
+      "variants": [
+        {
+          "name": "赤毒·食人女魔（Kuva Ogris）",
+          "tag": "赤毒首选",
+          "note": "仲裁开黑、生存刷材、防守图历史级核弹火箭筒！必须搭配「夜巡燃烧弹」！"
+        },
+        {
+          "name": "食人女魔（Ogris）",
+          "tag": "过渡版",
+          "note": "普通版水满即可，务必刷赤毒版。"
+        }
+      ],
+      "obtainHint": "赤毒玄骸（Kuva Lich）击杀获取",
+      "scenarios": [
+        "仲裁与生存",
+        "钢铁清图"
+      ],
+      "scenarioSummary": "玩家常叫「奥格里斯 / 吃人女魔」。灵魂在于专属集团卡「夜巡燃烧弹（Nightwatch Napalm）」：火箭弹炸完在地面留下持续 6 秒、范围超大且高额伤害的火海，怪刚刷出来就被烧死！",
+      "buildDirection": "夜巡燃烧弹火海清屏（配火焰风暴 Prime + 病毒/磁力）",
+      "coreMods": [
+        "夜巡燃烧弹（Nightwatch Napalm · 绝对灵魂核心！）",
+        "镀层膛室（Galvanized Chamber）",
+        "火焰风暴 Prime（极大扩大爆径与火海！）",
+        "重口径 + 膛线（纯基伤直接放大火海！）",
+        "步枪元素师（放大火海烧伤！）",
+        "低温弹头 Prime + 恶性力场（病毒）或 磁力弹容"
+      ],
+      "arcane": "主要·无情（Primary Merciless · 救换弹）",
+      "rivenPriority": "优先：多重射击 / 基础伤害 / 装填速度 / 火焰；无伤负：变焦 / 暴击几率",
+      "sourceUrl": "https://wiki.warframe.com/w/Kuva_Ogris"
+    },
+    {
+      "id": "build:kuva-zarr",
+      "english": "Kuva Zarr",
+      "nameZh": "赤毒·沙皇",
+      "slot": "primary",
+      "weaponClass": "加农集束核弹 / 霰弹双模",
+      "archetype": "adversary",
+      "recommendedVariant": "赤毒·沙皇（Kuva Zarr · 加农集束核弹清屏 + 中键切高暴霰弹，需配弹药续航！）",
+      "progenitorElement": "毒素（单插冰合病毒）或 磁力（1999 破超宏）",
+      "variants": [
+        {
+          "name": "赤毒·沙皇（Kuva Zarr）",
+          "tag": "赤毒首选",
+          "note": "极高单发集束爆炸伤害，给魅影/船员用无限弹药；自己用需带弹药转换或配弹药效率战甲。"
+        },
+        {
+          "name": "沙皇（Zarr）",
+          "tag": "过渡版",
+          "note": "水满 30 级即可，直接用赤毒版。"
+        }
+      ],
+      "obtainHint": "赤毒玄骸（Kuva Lich）击杀获取",
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
+      "scenarioSummary": "传奇集束炮！加农形态一发炸开多颗子母弹清屏，还能中键切换高伤霰弹近战防身。注意总备弹少，玩家自用必带「步枪弹药转换 Prime」（航道星舰船员拿它则是无限弹药天花板！）。",
+      "buildDirection": "集束病毒切割核弹（猎人战备 + 火焰风暴 Prime）或 1999 磁力爆炸",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "致命延迟 + 弱点感应",
+        "猎人战备（集束弹片满屏切割）",
+        "火焰风暴 Prime（超大范围）",
+        "低温弹头 Prime（与毒基因合病毒）",
+        "膛线 + 快速装填 Prime"
+      ],
+      "arcane": "主要·无情（Primary Merciless · 必带加速单发填弹！）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 装填速度；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Kuva_Zarr"
+    },
+    {
+      "id": "build:kuva-drakgoon",
+      "english": "Kuva Drakgoon",
+      "nameZh": "赤毒·龙骑兵",
+      "slot": "primary",
+      "weaponClass": "弹跳破片高射霰弹枪",
+      "archetype": "adversary",
+      "recommendedVariant": "赤毒·龙骑兵（Kuva Drakgoon · 配专属「裂隙碎片」弹跳弹片，磁妹吸泡经典神器！）",
+      "progenitorElement": "毒素（合病毒）或 磁力（破超宏）",
+      "variants": [
+        {
+          "name": "赤毒·龙骑兵（Kuva Drakgoon）",
+          "tag": "赤毒首选",
+          "note": "比原版多 2 发弹匣且暴率/装填大幅改善，配合磁妹 2 技能磁吸泡无限弹射绞肉！"
+        },
+        {
+          "name": "龙骑兵（Drakgoon）",
+          "tag": "合成前置/过渡",
+          "note": "注意普通龙骑兵是合成「沙皇」的前置材料，水满别卖！"
+        }
+      ],
+      "obtainHint": "赤毒玄骸（Kuva Lich）击杀获取",
+      "scenarios": [
+        "钢铁清图",
+        "单体与中断攻坚"
+      ],
+      "scenarioSummary": "发射可在墙面反复反弹的高切割破片弹丸！插专属特殊功能卡「裂隙碎片（Fomorian Accelerant）」后弹丸速度暴涨且多弹跳 4 次，射进磁妹 2 技能吸泡里直接变成无限切割绞肉机！",
+      "buildDirection": "磁妹吸泡无限弹跳切割流（配裂隙碎片 + 病毒火/新版爆炸）",
+      "coreMods": [
+        "裂隙碎片（Fomorian Accelerant · 特殊功能槽弹跳核心！）",
+        "镀层地狱 + 镀层精通",
+        "暴击减速 + 摧枯拉朽 Prime",
+        "冷酷冰霜 + 炽烈装填（病毒火/爆炸）",
+        "霰弹枪弹幕 / 磁力冲击"
+      ],
+      "arcane": "主要·无情（Primary Merciless）",
+      "rivenPriority": "优先：多重射击 / 暴击伤害 / 暴击几率 / 毒素；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Kuva_Drakgoon"
+    },
+    {
+      "id": "build:tenet-envoy",
+      "english": "Tenet Envoy",
+      "nameZh": "信条·典客",
+      "slot": "primary",
+      "weaponClass": "制导冰冻手提箱火箭筒（俗称使节）",
+      "archetype": "adversary",
+      "recommendedVariant": "信条·典客（Tenet Envoy / 俗称使节 · 自带冰冻核弹 + 收枪自动装填 + 开镜激光制导！）",
+      "progenitorElement": "毒素（与自带冰直合病毒！）或 火焰（直合新版爆炸！）",
+      "variants": [
+        {
+          "name": "信条·典客（Tenet Envoy）",
+          "tag": "信条唯一",
+          "note": "帕尔沃斯的姐妹获取，收枪 2 秒自动装满弹匣，手感极佳的大范围冰爆火箭筒！"
+        }
+      ],
+      "obtainHint": "帕尔沃斯的姐妹（Sisters of Parvos）击杀获取",
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
+      "scenarioSummary": "玩家常叫「信条使节」。平时是一个优雅的手提箱，收枪自动装填！发射自带冰冻伤害的巨型导弹，选毒素基因直接白嫖病毒腾出卡位，或选火焰基因直接走全屏新版爆炸！",
+      "buildDirection": "原生冰冻 + 毒基因省卡位病毒切（或 火基因新版爆炸核弹）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "致命延迟 + 弱点感应",
+        "猎人战备（大范围冰爆挂切割）",
+        "火焰风暴 Prime（极大扩大爆径！）",
+        "膛线 + 卑劣加速",
+        "磁力弹容 / 步枪元素师"
+      ],
+      "arcane": "主要·无情（Primary Merciless）或 主要·霜冻（留纯冰流）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 射速；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Tenet_Envoy"
+    },
+    {
+      "id": "build:tenet-quanta",
+      "english": "Tenet Quanta",
+      "nameZh": "信条·量子切割器",
+      "slot": "primary",
+      "weaponClass": "双模电光束 + 悬浮爆裂方块",
+      "archetype": "adversary",
+      "recommendedVariant": "信条·量子切割器（Tenet Quanta · Update 42《绘影者》新增信条变体！射爆方块双倍核爆）",
+      "progenitorElement": "磁力（破超宏+配电光束）或 火焰/毒素",
+      "variants": [
+        {
+          "name": "信条·量子切割器（Tenet Quanta）",
+          "tag": "Update 42 信条首选",
+          "note": "Update 42 新增信条升级版，主射精准电光束、副射释放悬浮能量方块，用光束引爆方块打出超高暴伤范围爆破！"
+        },
+        {
+          "name": "量子切割器·破坏者（Quanta Vandal）",
+          "tag": "过渡/怀旧版",
+          "note": "虚空商人出售，有 Update 42 信条版后直接投信条版。"
+        }
+      ],
+      "obtainHint": "帕尔沃斯的姐妹（Sisters of Parvos）击杀获取（Update 42 实装）",
+      "scenarios": [
+        "钢铁清图",
+        "双科研与长线"
+      ],
+      "scenarioSummary": "Update 42 刚刚实装的经典武器终极进化！主射为自带电击的高精准激光，副射抛出悬浮能量立方体，用主射引爆方块不仅范围炸裂，还能给穿过方块的光束叠加额外暴率与伤害！",
+      "buildDirection": "主副联动方块核爆（新版爆炸 / 病毒+电+磁力多异常直伤）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "致命延迟 + 弱点感应",
+        "白霜弹头 + 铝热焊弹（组新版爆炸！）",
+        "卑劣加速 + 磁力弹容"
+      ],
+      "arcane": "主要·无情（Primary Merciless）或 主要·关键（300%触发）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 暴击几率 / 射速；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Tenet_Quanta"
+    },
+    {
+      "id": "build:amprex",
+      "english": "Amprex",
+      "nameZh": "安培克斯",
+      "slot": "primary",
+      "weaponClass": "链式闪电暴击光束步枪",
+      "archetype": "special",
+      "recommendedVariant": "安培克斯（Amprex · 无 P 版，自带链式电击+32%高基础暴率，电链清图经典常青树！）",
+      "variants": [
+        {
+          "name": "安培克斯（Amprex）",
+          "tag": "唯一主力",
+          "note": "氏族能量实验室蓝图，自带 32% 基础暴率与多目标电弧连锁，日常/钢铁清图都顺手！"
+        }
+      ],
+      "obtainHint": "氏族能量实验室复制蓝图（MR10 解锁）",
+      "scenarios": [
+        "钢铁清图",
+        "仲裁与生存"
+      ],
+      "scenarioSummary": "开火即自动在附近多个敌人间弹跳的高暴击闪电光束！因为自带原生电击，只需单插毒卡即可合腐蚀，或插冰毒保留纯电同时走「病毒+电击」连锁清怪，插「磁力弹容」还能轻松破超宏！",
+      "buildDirection": "病毒+原生电击连锁猎人切割（或 腐蚀+新版爆炸/1999 磁力清图）",
+      "coreMods": [
+        "镀层膛室（Galvanized Chamber）",
+        "镀层才能（Galvanized Aptitude）",
+        "致命延迟 + 弱点感应",
+        "猎人战备（32%高暴全屏电链挂切割！）",
+        "低温弹头 Prime + 恶性力场（病毒+保留自带电！）",
+        "卑劣加速 / 磁力弹容"
+      ],
+      "arcane": "主要·无情（Primary Merciless）或 主要·关键（省弹药）",
+      "rivenPriority": "优先：暴击伤害 / 多重射击 / 毒素或冰冻 / 射速；无伤负：变焦",
+      "sourceUrl": "https://wiki.warframe.com/w/Amprex"
     }
   ]
 }

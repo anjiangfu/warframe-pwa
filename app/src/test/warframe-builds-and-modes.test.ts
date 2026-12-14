@@ -115,7 +115,7 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
   });
 
   it('generates switchable Arsenal Config A/B(/C) loadouts for every weapon and warframe', () => {
-    expect(ALL_WEAPON_BUILDS.length).toBeGreaterThanOrEqual(63);
+    expect(ALL_WEAPON_BUILDS.length).toBeGreaterThanOrEqual(88);
     for (const weapon of ALL_WEAPON_BUILDS) {
       // Every single curated flagship weapon must have a bespoke mechanism-driven preset (zero generic fallback)
       expect(BESPOKE_WEAPON_LOADOUTS[weapon.id], `missing bespoke preset for ${weapon.id}`).toBeDefined();
@@ -130,9 +130,14 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
       }
     }
 
-    // Verify 2025-2026 new-patch weapons exist with bespoke builds
+    // Verify 2025-2026 new-patch & completed flagship weapons exist with bespoke builds
     expect(findWeaponBuildGuide('终幕·低音爆囊', 'Coda Bassocyst')?.id).toBe('build:coda-bassocyst');
     expect(findWeaponBuildGuide('终幕·病囊飞刃', 'Coda Pathocyst')?.id).toBe('build:coda-pathocyst');
+    expect(findWeaponBuildGuide('终幕·突触生化枪', 'Coda Synapse')?.id).toBe('build:coda-synapse');
+    expect(findWeaponBuildGuide('席芭莉丝', 'Sybaris')?.id).toBe('build:sybaris');
+    expect(findWeaponBuildGuide('恶脓双斧', 'Dual Ichor')?.id).toBe('build:dual-ichor');
+    expect(findWeaponBuildGuide('赤毒·食人女魔', 'Kuva Ogris')?.id).toBe('build:kuva-ogris');
+    expect(findWeaponBuildGuide('信条·量子切割器', 'Tenet Quanta')?.id).toBe('build:tenet-quanta');
     expect(findWeaponBuildGuide('大力士', 'Thalys')?.id).toBe('build:thalys');
     expect(findWeaponBuildGuide('制胜者', 'Vinquibus')?.id).toBe('build:vinquibus');
     expect(findWeaponBuildGuide('绘墨', 'Enkaus')?.id).toBe('build:enkaus');
