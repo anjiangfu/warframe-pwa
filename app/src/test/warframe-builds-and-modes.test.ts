@@ -116,7 +116,10 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
 
   it('generates switchable Arsenal Config A/B(/C) loadouts for every weapon and warframe', () => {
     expect(ALL_WEAPON_BUILDS.length).toBeGreaterThanOrEqual(88);
+    const seenWeaponIds = new Set<string>();
     for (const weapon of ALL_WEAPON_BUILDS) {
+      expect(seenWeaponIds.has(weapon.id), `duplicate weapon id ${weapon.id}`).toBe(false);
+      seenWeaponIds.add(weapon.id);
       // Every single curated flagship weapon must have a bespoke mechanism-driven preset (zero generic fallback)
       expect(BESPOKE_WEAPON_LOADOUTS[weapon.id], `missing bespoke preset for ${weapon.id}`).toBeDefined();
       const cfgs = buildWeaponArsenalLoadouts(weapon);
@@ -127,6 +130,14 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
         expect(cfg.mods.length, `${weapon.id} config ${cfg.slot} mods`).toBeGreaterThanOrEqual(2);
         expect(cfg.arcane.length).toBeGreaterThan(0);
         expect(cfg.elementBadge.length).toBeGreaterThan(0);
+        const modText = cfg.mods.map(x => x.name).join(' ');
+        if (weapon.slot === 'primary') {
+          expect(/镀层扩散|镀层射术|匍匐靶心|弱点专精|致命洪流|近战·影响/.test(modText), `${weapon.id} slot mismatch`).toBe(false);
+        } else if (weapon.slot === 'secondary') {
+          expect(/镀层膛室|镀层才能|致命延迟|弱点感应|猎人战备|近战·影响/.test(modText), `${weapon.id} slot mismatch`).toBe(false);
+        } else if (weapon.slot === 'melee') {
+          expect(/镀层膛室|镀层扩散|致命延迟|弱点感应/.test(modText), `${weapon.id} slot mismatch`).toBe(false);
+        }
       }
     }
 
