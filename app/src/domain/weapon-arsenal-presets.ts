@@ -490,7 +490,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
         m('毒/电/火 90%单元素或紫卡', '放大直伤面板', 'element'),
       ],
       arcane: '近战·暴露（Melee Exposure · 放技能白嫖+240%腐蚀）',
-      summary: '全游戏最著名的震地重击核弹锤！跳起来往地上一砸就是十几米范围亿级红暴，配猴子/刀男直接砸穿钢铁！',
+      summary: '全游戏最著名的震地重击核弹锤！跳起来往地上一砸就是十几米范围亿级红暴，配猴子/刀哥直接砸穿钢铁！',
     },
     {
       slot: 'B',
@@ -1195,7 +1195,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
         m('炽烈装填', '基伤+火（组纯辐射）', 'element'),
         m('雷筒 / 暴伤紫卡', '提升单发爆发', 'crit'),
       ],
-      arcane: '主要·死首（或直接靠鬼甲/牛甲战吼贴脸秒）',
+      arcane: '主要·死首（或直接靠夜灵甲/牛甲战吼贴脸秒）',
       summary: '执刑官专用秒杀枪：不依赖击杀叠层！配「散射正义 + 贴脸四管齐发」直接打穿执刑官一阶段血条！',
     },
     {
@@ -1305,10 +1305,10 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
   'build:kuva-sobek': [
     {
       slot: 'A',
-      shortLabel: '配置 A · 毒妈/狙男酸性核弹',
+      shortLabel: '配置 A · 毒妈/老九酸性核弹',
       elementBadge: '🧪 酸性弹药 + 连锁毒爆',
       elementTone: 'corrosive-cold',
-      usageBadge: '毒妈 / 狙男 / 牛甲专配',
+      usageBadge: '毒妈 / 老九 / 牛甲专配',
       mods: [
         m('酸性弹药', '核心：45%最大血量爆炸！', 'augment'),
         m('镀层地狱', '多重射击', 'galv'),
@@ -2106,7 +2106,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
       shortLabel: '配置 A · 镰刀重击强制切割',
       elementBadge: '🩸 重击强制切割（苦痛）',
       elementTone: 'viral-slash',
-      usageBadge: '刀男绝配 · 一刀秒精英',
+      usageBadge: '刀哥绝配 · 一刀秒精英',
       mods: [
         m('镀层钢铁', '暴率+重击暴伤', 'crit'),
         m('镀层反射', '常驻高连击起手', 'galv'),
@@ -2118,7 +2118,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
         m('剧毒灾害', '60/60 毒（组病毒）', 'element'),
       ],
       arcane: '近战·苦痛（Melee Afflictions · 镰刀重击强制倒地再+6层流血！）',
-      summary: '镰刀重击自带强制切割 + 倒地效果，完美触发「近战·苦痛」一刀额外叠加 6 层超级流血，配刀男 3+1 秒全屏！',
+      summary: '镰刀重击自带强制切割 + 倒地效果，完美触发「近战·苦痛」一刀额外叠加 6 层超级流血，配刀哥 3+1 秒全屏！',
     },
     {
       slot: 'B',
@@ -2186,7 +2186,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
       shortLabel: '配置 A · 重击异常瞬爆核弹',
       elementBadge: '🩸 异常瞬结 + 苦痛',
       elementTone: 'viral-slash',
-      usageBadge: '刀男 / 狼妹 / 中断秒杀',
+      usageBadge: '刀哥 / 狼妹 / 中断秒杀',
       mods: [
         m('镀层钢铁', '暴率+重击暴伤', 'crit'),
         m('镀层反射', '起手常驻高连击', 'galv'),
@@ -2198,7 +2198,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
         m('阵营歧视 Prime', '异常双算独立乘区', 'utility'),
       ],
       arcane: '近战·苦痛（Melee Afflictions · 重击倒地先+6层再瞬间引爆！）',
-      summary: '和谐独有神级被动：重击瞬间把敌人身上所有持续异常一次性结算成千万级核爆直伤，配刀男 3+1 一刀清全屏！',
+      summary: '和谐独有神级被动：重击瞬间把敌人身上所有持续异常一次性结算成千万级核爆直伤，配刀哥 3+1 一刀清全屏！',
     },
     {
       slot: 'B',
@@ -2573,7 +2573,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
       shortLabel: '配置 B · 精准爆头直伤秒精英',
       elementBadge: '🧲 磁力 + 病毒爆头',
       elementTone: 'primer',
-      usageBadge: '狙男 / 隐身甲点杀',
+      usageBadge: '老九 / 隐身甲点杀',
       mods: [
         m('镀层扩散', '多重射击', 'galv'),
         m('镀层射术', '异况直伤', 'galv'),
@@ -2585,7 +2585,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
         m('致命洪流', '射速+多重', 'utility'),
       ],
       arcane: '次要·死首（Secondary Deadhead）',
-      summary: '配合狙男（Cyte-09）或弓妹隐身打纯弱点直伤，一枪一发秒杀 400 级爆破手与卓越者。',
+      summary: '配合老九（Cyte-09）或弓妹隐身打纯弱点直伤，一枪一发秒杀 400 级爆破手与卓越者。',
     },
   ],
   'build:thalys': [
@@ -2613,7 +2613,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
       shortLabel: '配置 B · 重型镰刀重击苦痛',
       elementBadge: '🩸 重击强切 + 碎片引爆',
       elementTone: 'viral-slash',
-      usageBadge: '刀男绝配秒杀流',
+      usageBadge: '刀哥绝配秒杀流',
       mods: [
         m('镀层钢铁', '暴率+重击暴伤', 'crit'),
         m('镀层反射', '常驻高初始连击', 'galv'),
@@ -3109,7 +3109,7 @@ export const BESPOKE_WEAPON_LOADOUTS: Record<string, WeaponArsenalLoadout[]> = {
       shortLabel: '配置 B · 镰刀重击苦痛秒杀',
       elementBadge: '🩸 重击强制切割（苦痛）',
       elementTone: 'viral-slash',
-      usageBadge: '刀男绝配秒精英',
+      usageBadge: '刀哥绝配秒精英',
       mods: [
         m('镀层钢铁', '暴率+重击暴伤', 'crit'),
         m('镀层反射', '常驻高连击', 'galv'),

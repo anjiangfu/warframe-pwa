@@ -61,8 +61,10 @@ describe('Warframe builds, bidirectional weapon synergy, and game mode guides', 
     expect(findWarframeBuild('小花')?.nameZh).toBe('花甲');
     expect(findWarframeBuild('摸尸')?.nameZh).toBe('摸尸');
     expect(findWarframeBuild('加速娃')?.english).toBe('Nova');
-    expect(findWarframeBuild('', 'Kullervo')?.nameZh).toBe('刀男');
+    expect(findWarframeBuild('', 'Kullervo')?.nameZh).toBe('刀哥');
     expect(findWarframeBuild('库勒沃')?.english).toBe('Kullervo');
+    expect(findWarframeBuild('夜灵甲')?.english).toBe('Revenant');
+    expect(findWarframeBuild('老九')?.english).toBe('Cyte-09');
     expect(findWarframeBuild('不存在的战甲')).toBeNull();
   });
 

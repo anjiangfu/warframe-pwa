@@ -142,13 +142,13 @@
     {
       "id": "wf:kullervo",
       "english": "Kullervo",
-      "nameZh": "刀男",
+      "nameZh": "刀哥",
       "aliases": [
         "库勒沃",
-        "酷乐沃",
+        "刑具甲",
         "红暴男"
       ],
-      "recommendedVariant": "刀男（Kullervo · 目前无 P 版，直接投入福马毕业）",
+      "recommendedVariant": "刀哥（Kullervo · 目前无 P 版，直接投入福马毕业）",
       "roles": [
         "刀架",
         "生存不死",
@@ -483,15 +483,14 @@
     {
       "id": "wf:revenant",
       "english": "Revenant",
-      "nameZh": "鬼甲",
+      "nameZh": "夜灵甲",
       "aliases": [
         "亡魂",
-        "龙王",
         "不死甲",
         "莱文南特",
         "Revenant Prime"
       ],
-      "recommendedVariant": "鬼甲 Prime（Revenant Prime · P 版优先，护盾与能量更高且易获取）",
+      "recommendedVariant": "夜灵甲 Prime（Revenant Prime · P 版优先，护盾与能量更高且易获取）",
       "roles": [
         "生存不死",
         "枪架"
@@ -1403,14 +1402,14 @@
     {
       "id": "wf:cyte09",
       "english": "Cyte-09",
-      "nameZh": "狙男",
+      "nameZh": "老九",
       "aliases": [
-        "赛特-09",
-        "狙击甲",
         "昆西",
+        "狙击甲",
+        "赛特-09",
         "1999狙"
       ],
-      "recommendedVariant": "狙男（Cyte-09 · 1999 版本新甲无 P 版，霍瓦尼亚赏金获取，直接投入）",
+      "recommendedVariant": "老九（Cyte-09 · 1999 版本新甲无 P 版，霍瓦尼亚赏金获取，直接投入）",
       "roles": [
         "枪架",
         "生存不死"

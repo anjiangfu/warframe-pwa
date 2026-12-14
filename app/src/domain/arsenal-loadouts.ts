@@ -603,7 +603,7 @@ const SIGNATURE_WARFRAME_LOADOUTS: Record<string, WarframeArsenalLoadout[]> = {
       ],
       arcanes: ['赋能·狂怒（+180% 近战伤害）', '熔融活力（+60% 强度）'],
       helminth: '4 技能位可保留叠连击，或换肥宅「滋养」（回蓝+全近战附病毒）',
-      shards: '5 颗紫源力石（近战暴伤翻倍！刀男终极毕业配置）或红石+1黄石',
+      shards: '5 颗紫源力石（近战暴伤翻倍！刀哥终极毕业配置）或红石+1黄石',
       summary: '一套通吃日常与钢铁：3 技能锁链连一群怪 + 1 技能瞬移重击必出超级红暴，打死 1 个怪全屏连锁暴毙！',
     },
     {
