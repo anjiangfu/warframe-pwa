@@ -2,7 +2,7 @@ name: Sync WFCD WorldState Mirror
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,22 +17,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Fetch WFCD PC worldstate (zh)
+        id: fetch
         shell: bash
         run: |
           mkdir -p out
-          curl -fsSL --retry 2 --max-time 20 "https://api.warframestat.us/pc/?language=zh" -o out/worldstate.json \
-            || curl -fsSL --retry 2 --max-time 20 "https://api.warframestat.us/pc/" -o out/worldstate.json
-          node -e "
+          if ! (curl -fsSL --retry 2 --retry-delay 3 --max-time 25 "https://api.warframestat.us/pc/?language=zh" -o out/worldstate.json \
+            || curl -fsSL --retry 2 --retry-delay 3 --max-time 25 "https://api.warframestat.us/pc/" -o out/worldstate.json); then
+            echo "::notice::WFCD upstream timed out or unreachable; keeping previous worldstate-data snapshot."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if node -e "
             const fs = require('node:fs');
             const data = JSON.parse(fs.readFileSync('out/worldstate.json', 'utf8'));
             if (!data || typeof data !== 'object' || !data.cetusCycle) {
-              throw new Error('Invalid WFCD worldstate payload');
+              process.exit(1);
             }
             data._mirrorFetchedAt = new Date().toISOString();
             fs.writeFileSync('out/worldstate.json', JSON.stringify(data));
-          "
+          "; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::WFCD returned an invalid or partial payload; keeping previous worldstate-data snapshot."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Publish single-commit orphan branch worldstate-data
+        if: steps.fetch.outputs.ok == 'true'
         shell: bash
         run: |
           cd out
